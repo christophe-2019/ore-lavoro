@@ -759,6 +759,26 @@ details.more .g2{margin-top:10px}
 td .fld.mood{width:130px}
 [data-theme=dark] .yphrase{background:var(--field);border-color:var(--line)}
 [data-theme=dark] .watch{border-color:var(--line)}
+
+/* ===================== v13: congedo parentale (celeste) ===================== */
+.p-Congedo{background:#E0F7FF;color:#0284C7;border:1px solid #9BE3FF}
+.cal .c.p-Congedo{background:#E0F7FF;color:#0284C7}
+.m-c{background:#38BDF8!important}
+.cal-leg .lg.m-c{color:#fff}
+.day.cong-full{border-color:#7DD3FC}
+.bar.cong>div{background:linear-gradient(90deg,#7DD3FC,#0EA5E9)}
+.congstrip{border-left:5px solid #38BDF8;color:var(--ink)}
+.remind.cong{background:#E0F7FF;color:#0369A1;border-color:#9BE3FF}
+.congore{margin-top:10px;background:#F0FBFF;border:1.5px solid #BAE6FD;border-radius:14px;padding:10px 12px}
+.congore.off{display:none}
+.congore .lab{color:#0284C7}
+.cgrow{display:flex;align-items:center;gap:10px}
+.cgrow .fld{max-width:110px}
+.cgrow span{font-size:12px}
+.fld.cgt{margin-top:6px;border-color:#BAE6FD;background:#F0FBFF}
+.congrow{background:#E0F7FF!important;border-color:#BAE6FD!important;color:#0369A1}
+.cper{border:1.5px solid #BAE6FD;background:#F0FBFF;border-radius:16px;padding:12px;margin-bottom:12px}
+[data-theme=dark] .p-Congedo,[data-theme=dark] .remind.cong,[data-theme=dark] .congore,[data-theme=dark] .cper,[data-theme=dark] .congrow{background:#0B3048!important;color:#7DD3FC;border-color:#145A80!important}
 </style>
 </head>
 <body>
@@ -868,6 +888,11 @@ td .fld.mood{width:130px}
       <h2 id="yTitle">Dashboard annuale</h2>
       <p class="yphrase" id="yPhrase"></p>
       <div class="grid g3 g6" id="kpiYear"></div>
+      <div id="congBox" hidden>
+        <h2 style="margin-top:24px">👶 Congedo Parentale</h2>
+        <div class="grid g3" id="congCards"></div>
+        <div class="card strip congstrip" id="congPer"></div>
+      </div>
       <h2 style="margin-top:24px">Ferie &amp; Permessi</h2>
       <div class="grid one3" id="kpiBal"></div>
       <div class="card strip" id="yStrip"></div>
@@ -928,7 +953,7 @@ td .fld.mood{width:130px}
       <h2 id="calTitle">Calendario</h2>
       <div class="card pad">
         <div class="cal" id="cal"></div>
-        <div class="cal-leg"><span class="p-Completo">Completo</span><span class="p-Incompleto">Incompleto</span><span class="p-Ferie">Ferie</span><span class="p-Permesso">Permesso</span><span class="p-Malattia">Malattia</span><span class="p-Assenza">Assenza</span><span class="p-Festivo">Festivo</span><span style="border:2px dashed #F87171;color:var(--danger)">Da compilare</span></div>
+        <div class="cal-leg"><span class="p-Completo">Completo</span><span class="p-Incompleto">Incompleto</span><span class="p-Ferie">Ferie</span><span class="p-Permesso">Permesso</span><span class="p-Malattia">Malattia</span><span class="p-Congedo">👶 Congedo</span><span class="p-Assenza">Assenza</span><span class="p-Festivo">Festivo</span><span style="border:2px dashed #F87171;color:var(--danger)">Da compilare</span></div>
       </div>
     </div>
 
@@ -1006,7 +1031,7 @@ td .fld.mood{width:130px}
       <p class="sub">Ogni quadratino è un giorno: tocca un giorno per aprirlo o il nome del mese per andarci.</p>
       <div class="card pad">
         <div class="ymap" id="ymap"></div>
-        <div class="cal-leg"><span class="lg m-v">Giorno buono</span><span class="lg m-r">Ritardo / uscita prima</span><span class="lg m-y">Giorno lungo</span><span class="lg m-o">Incompleto</span><span class="lg m-b">Ferie / permesso / malattia</span><span class="lg m-g">Riposo / festivo</span><span class="lg m-x">Da compilare</span></div>
+        <div class="cal-leg"><span class="lg m-v">Giorno buono</span><span class="lg m-r">Ritardo / uscita prima</span><span class="lg m-y">Giorno lungo</span><span class="lg m-o">Incompleto</span><span class="lg m-b">Ferie / permesso / malattia</span><span class="lg m-c">👶 Congedo</span><span class="lg m-g">Riposo / festivo</span><span class="lg m-x">Da compilare</span></div>
       </div>
     </div>
     <div class="sec">
@@ -1029,7 +1054,7 @@ td .fld.mood{width:130px}
       <p class="sub" id="payHint"></p>
       <div class="card tbl">
         <table id="yTable">
-          <thead><tr><th>Mese</th><th>Giorni</th><th>Ore totali</th><th>Ordinarie</th><th>Straord.</th><th>Obiettivo</th><th>Banca ore</th><th>Ferie</th><th>Permessi</th><th>Malattia</th><th>Assenze</th><th>Buoni pasto</th><th>Compenso stimato</th></tr></thead>
+          <thead><tr><th>Mese</th><th>Giorni</th><th>Ore totali</th><th>Ordinarie</th><th>Straord.</th><th>Obiettivo</th><th>Banca ore</th><th>Ferie</th><th>Permessi</th><th>Malattia</th><th>👶 Congedo</th><th>Assenze</th><th>Buoni pasto</th><th>Compenso stimato</th></tr></thead>
           <tbody id="yBody"></tbody><tfoot id="yFoot"></tfoot>
         </table>
       </div>
@@ -1121,6 +1146,21 @@ td .fld.mood{width:130px}
         <div><label class="lab">Santo patrono del tuo comune</label><input class="fld" type="date" data-s="patrono"><div class="hint">Basta giorno e mese, l'anno non conta. Lascia vuoto se non serve.</div></div>
       </div>
       <p class="small">Festività automatiche: Capodanno, Epifania, Pasqua e Pasquetta, 25 aprile, 1 maggio, 2 giugno, Ferragosto, San Francesco (4 ottobre, dal 2026), Ognissanti, Immacolata, Natale, Santo Stefano.</p></div>
+    </div>
+
+    <div class="sec" id="congSet">
+      <h2>👶 Congedo parentale</h2>
+      <div class="card pad"><div class="form">
+        <div><label class="lab">Giorni congedo parentale totali</label><input class="fld" type="number" min="0" step="1" data-s="congTot" placeholder="180"><div class="hint">Metti il tuo numero esatto (di solito fino a 6 mesi per genitore).</div></div>
+        <div><label class="lab">Percentuale retribuzione congedo (%)</label><input class="fld" type="number" min="0" max="100" data-s="congPct" placeholder="30"></div>
+        <div><label class="lab">Percentuale più alta (%)</label><input class="fld" type="number" min="0" max="100" data-s="congPctHi" placeholder="80"></div>
+        <div><label class="lab">Giorni pagati alla percentuale più alta</label><input class="fld" type="number" min="0" step="1" data-s="congHiDays" placeholder="30"><div class="hint">Es. 30 = primo mese all'80%. Metti 0 se non ti spetta.</div></div>
+        <label class="sw">Mostra sempre i contatori in dashboard<input type="checkbox" data-s="congShow"></label>
+      </div>
+      <p class="small">Le percentuali servono solo per la stima dello stipendio: la cifra vera la decide l'INPS. Controlla i tuoi mesi già usati nel portale INPS.</p></div>
+      <h2 style="margin-top:20px">Periodi di congedo</h2>
+      <p class="sub">I giorni lavorativi del periodo diventano congedo a giornata intera. Se un giorno lavori, apri quel giorno e metti lo stato «Lavoro» (o inserisci gli orari).</p>
+      <div class="card pad"><div id="congList"></div><button class="btn pri" id="bCongAdd" style="width:100%;margin-top:12px">+ Aggiungi periodo di congedo</button></div>
     </div>
 
     <div class="sec">
@@ -1370,12 +1410,12 @@ const MESI = ['Gennaio','Febbraio','Marzo','Aprile','Maggio','Giugno','Luglio','
 const MESI_B = ['Gen','Feb','Mar','Apr','Mag','Giu','Lug','Ago','Set','Ott','Nov','Dic'];
 const GIORNI = ['Domenica','Lunedì','Martedì','Mercoledì','Giovedì','Venerdì','Sabato'];
 const GIORNI_B = ['Dom','Lun','Mar','Mer','Gio','Ven','Sab'];
-const STATI_MANUALI = ['Assenza','Ferie','Ferie ½','Ferie ore','Malattia','Permesso','Festivo'];
+const STATI_MANUALI = ['Assenza','Ferie','Ferie ½','Ferie ore','Malattia','Permesso','Congedo','Festivo'];
 const DEFAULT_SETTINGS = {
   std:8, pausa:0, goal:176, start:'08:30', stdIn:'08:30', stdOut:'16:30', round:'0',
   autoGoal:true, sabato:false, patrono:'',
   ferieGg:26, ferieOre:'', permOre:32, oreSett:40, bancaStart:'', checkPausa:false,
-  rateOT:'', euroKm:0.40, objStr:'', job1Name:'Lavoro 1', job2Name:'', azLang:'it', famMode:false, viaggioMin:30, taxPct:'', altPay:'', altHours:'', lifeWhat:'', lifeCost:'', lifeMonthly:'', lifeSaved:'', turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
+  rateOT:'', euroKm:0.40, objStr:'', job1Name:'Lavoro 1', job2Name:'', azLang:'it', famMode:false, viaggioMin:30, taxPct:'', congTot:180, congPct:30, congPctHi:80, congHiDays:30, altPay:'', altHours:'', lifeWhat:'', lifeCost:'', lifeMonthly:'', lifeSaved:'', turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
   rate:'', pStr:25, pSab:0, pDom:50, pNot:0, firma:'',
   flex:true, week:{}, bpVal:'', bpMin:6, pin:'', pinLen:0, theme:'auto'
 };
@@ -1414,7 +1454,7 @@ function load(){
   if(!DB || !DB.days){ DB = { settings:{...DEFAULT_SETTINGS}, days: JSON.parse(JSON.stringify(PRELOAD)), monthNotes:{} }; }
   DB.settings = { ...DEFAULT_SETTINGS, ...DB.settings };
   DB.monthNotes = DB.monthNotes || {};
-  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || []; DB.swaps = DB.swaps || []; DB.signs = DB.signs || {}; DB.reminders = DB.reminders || [];
+  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || []; DB.swaps = DB.swaps || []; DB.signs = DB.signs || {}; DB.reminders = DB.reminders || []; DB.cong = DB.cong || { periods:[] }; DB.cong.periods = DB.cong.periods || [];
   DB.settings.turni = JSON.parse(JSON.stringify(DB.settings.turni || DEFAULT_SETTINGS.turni));
   // v7: contatori ferie in giorni, permessi 32h, ore contratto settimanali
   if(!DB.settings.v7){ const st=DB.settings; if(st.permOre===''||st.permOre==null) st.permOre=32;
@@ -1513,14 +1553,19 @@ function calcDay(k){
     let diff = tout - tin; if(diff<0){ diff += 1440; overnight = true; }
     span = diff; tot = Math.max(0, diff - pausa); night = nightMin(tin, tin+diff);
   }
-  // Nei giorni non lavorativi (domenica, festivi, sabato se non lavorativo) tutte le ore sono straordinario
-  const straord = info.work ? Math.max(0, tot - stdMin) : tot;
+  // Congedo parentale: giorno lavorativo dentro un periodo impostato (senza orari) = congedo a giornata intera
+  const virtCong = !d.stato && !d.in && !d.out && !d.noCong && info.work && inCongPeriod(k);
+  const manual = STATI_MANUALI.includes(d.stato) ? d.stato : (virtCong ? 'Congedo' : '');
+  const congFull = manual==='Congedo' && tin==null && tout==null && info.work;
+  const congMin = congFull ? stdMin : (info.work ? Math.max(0, Math.min(stdMin, Math.round((num(d.congOre)||0)*60))) : 0);
+  // Nei giorni non lavorativi (domenica, festivi, sabato se non lavorativo) tutte le ore sono straordinario.
+  // Con il congedo a ore le ore da fare in quel giorno scendono.
+  const straord = info.work ? Math.max(0, tot - Math.max(0, stdMin - (congFull ? 0 : congMin))) : tot;
   const ord = tot - straord;
-  const manual = STATI_MANUALI.includes(d.stato) ? d.stato : '';
   // Ritardo e uscita anticipata. Con la flessibilità l'entrata anticipata compensa l'uscita anticipata
   // e l'uscita posticipata compensa il ritardo.
   const st = toMin(ds.start), si = toMin(ds.in), so = toMin(ds.out);
-  const timed = info.work && !manual && rawIn!=null;
+  const timed = info.work && !manual && !congMin && rawIn!=null;
   const ritRaw = (timed && st!=null && rawIn>st) ? rawIn-st : 0;
   // turni a cavallo di mezzanotte (es. Notte 22–06): uscita e orario previsto vanno sul giorno dopo
   const shiftOver = si!=null && so!=null && so<si;
@@ -1535,7 +1580,7 @@ function calcDay(k){
   if(tin!=null && tout!=null) auto = 'Completo';
   else if(tin!=null || tout!=null) auto = 'Incompleto';
   else if(info.hol) auto = 'Festivo';
-  const stato = manual || auto;
+  const stato = (manual==='Congedo' && (tin!=null || tout!=null)) ? auto : (manual || auto);
   // Ferie (giornata, mezza, a ore) e permessi
   let perm = 0, ferie = 0, ferieGg = 0;
   if(info.work){
@@ -1549,18 +1594,18 @@ function calcDay(k){
   if(stato && stato!=='Incompleto' && !(stato==='Festivo' && !manual && tot===0)){
     counted = true;
     if(!info.work) saldo = tot;
-    else if(['Ferie','Malattia','Festivo'].includes(manual)) saldo = tot;
-    else if(['Permesso','Ferie ½','Ferie ore'].includes(manual)) saldo = tot + perm + ferie - stdMin;
-    else saldo = tot - stdMin;
+    else if(['Ferie','Malattia','Festivo'].includes(manual) || congFull) saldo = tot;
+    else if(['Permesso','Ferie ½','Ferie ore'].includes(manual)) saldo = tot + perm + ferie + congMin - stdMin;
+    else saldo = tot + congMin - stdMin;
   }
   // Buono pasto
   const bpMin = num(s.bpMin); 
-  const bp = (tot>0 && (!manual || ['Permesso','Ferie ½','Ferie ore'].includes(manual)) && tot >= (bpMin==null?6:bpMin)*60) ? 1 : 0;
+  const bp = (tot>0 && (!manual || ['Permesso','Ferie ½','Ferie ore','Congedo'].includes(manual)) && tot >= (bpMin==null?6:bpMin)*60) ? 1 : 0;
   // Secondo lavoro: orari separati (in2/out2/pausa2), non entrano in straordinario/banca/stipendio
   const job = d.job || '1', in2 = toMin(d.in2), out2 = toMin(d.out2);
   let tot2 = 0; if(in2!=null && out2!=null){ let df = out2 - in2; if(df<0) df += 1440; tot2 = Math.max(0, df - (Number(d.pausa2)||0)); }
   return { job, tot2, tot, ord, straord, ritardo, anticipo, ritRaw, antRaw, early, late, stato, auto, manual, pausa, pausaSet,
-           perm, ferie, ferieGg, saldo, counted, bp, night, span, overnight, info, ds, stdMin, tin:rawIn, tout:rawOut };
+           perm, ferie, ferieGg, congFull, congMin, saldo, counted, bp, night, span, overnight, info, ds, stdMin, tin:rawIn, tout:rawOut };
 }
 /* Compenso stimato di un giorno diviso in: ordinarie, straordinario, maggiorazioni festivi/notturno */
 function payParts(c){
@@ -1579,18 +1624,20 @@ function payDay(c){ const P = payParts(c); return P==null ? null : P.ord + P.str
 function monthStats(m, y=YEAR){
   const s = DB.settings, n = daysIn(m,y);
   const r = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, assenze:0, ferie:0, malattia:0, permessi:0, festivi:0, incompleti:0,
-              ferieMin:0, permMin:0, ferieParz:0, saldo:0, pay:null, workdays:0, goalAuto:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, tot2:0, giorni2:0, spese:0, nDays:n };
+              ferieMin:0, permMin:0, ferieParz:0, cong:0, saldo:0, pay:null, workdays:0, goalAuto:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, tot2:0, giorni2:0, spese:0, nDays:n };
   for(let d=1; d<=n; d++){
     const k = keyOf(m,d,y), c = calcDay(k);
     if(c.tot>0) r.giorni++;
     r.tot+=c.tot; r.ord+=c.ord; r.str+=c.straord; r.rit+=c.ritardo; r.ant+=c.anticipo;
     r.ferieMin+=c.ferie; r.permMin+=c.perm; r.saldo+=c.saldo; r.bp+=c.bp; r.ferie+=c.ferieGg;
     if(c.stato==='Assenza') r.assenze++; if(c.stato==='Malattia') r.malattia++;
+    if(c.congFull) r.cong += 1; else if(c.congMin) r.cong += c.congMin / (c.stdMin || 480);
     if(c.stato==='Permesso') r.permessi++; if(c.stato==='Festivo') r.festivi++; if(c.stato==='Incompleto') r.incompleti++;
     if(c.info.work){
       r.workdays++;
-      if(!['Ferie','Malattia','Festivo'].includes(c.manual)) r.goalAuto += c.stdMin;
+      if(!['Ferie','Malattia','Festivo'].includes(c.manual) && !c.congFull) r.goalAuto += c.stdMin;
       if(['Ferie ½','Ferie ore'].includes(c.manual)) r.ferieParz += c.ferie;
+      if(!c.congFull) r.ferieParz += c.congMin;
     }
     const P = payParts(c); if(P){ r.pay = (r.pay||0) + P.ord + P.str + P.fest; r.payOrd += P.ord; r.payStr += P.str; r.payFest += P.fest; }
     r.km += num((DB.days[k]||{}).km) || 0; r.tot2 += c.tot2; if(c.tot2) r.giorni2++; r.spese += spDay(DB.days[k]||{});
@@ -1603,8 +1650,8 @@ function monthStats(m, y=YEAR){
 }
 function yearStats(y=YEAR){
   const months = MESI.map((_,m)=>monthStats(m,y));
-  const Y = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, tot2:0, spese:0, assenze:0, ferie:0, malattia:0, permessi:0, incompleti:0, ferieMin:0, permMin:0, pay:null, months };
-  months.forEach(r=>{ for(const k of ['giorni','tot','ord','str','rit','ant','bp','km','payOrd','payStr','payFest','tot2','spese','assenze','ferie','malattia','permessi','incompleti','ferieMin','permMin']) Y[k]+=r[k];
+  const Y = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, tot2:0, spese:0, assenze:0, ferie:0, malattia:0, permessi:0, incompleti:0, ferieMin:0, permMin:0, cong:0, pay:null, months };
+  months.forEach(r=>{ for(const k of ['giorni','tot','ord','str','rit','ant','bp','km','payOrd','payStr','payFest','tot2','spese','assenze','ferie','malattia','permessi','incompleti','ferieMin','permMin','cong']) Y[k]+=r[k];
                       if(r.pay!=null) Y.pay = (Y.pay||0)+r.pay; });
   Y.media = Y.giorni ? Y.tot/Y.giorni : 0;
   const bv = num(DB.settings.bpVal); Y.bpEuro = bv!=null ? Y.bp*bv : null;
@@ -1708,13 +1755,14 @@ function renderReminder(){
   { const n = new Date(), tm = new Date(n); tm.setDate(n.getDate()+1);
     [[nowKey(),'Oggi'],[ymd(tm),'Domani']].forEach(([k,lab])=>{ const d = DB.days[k]||{};
       if(d.fam || d.famOut) items.push({ txt:`👨‍👧 ${lab}${d.famOut?` esci alle ${d.famOut}`:''}: ${d.fam||'impegno di famiglia'}`, btn:'Vedi', act:'go:'+k }); }); }
+  congBanners(items);
   (DB.reminders||[]).forEach(r=>{ const k = nextOcc(r), n = daysTo(k); if(n<0 || n>3 || r.seen===k) return;
     items.push({ txt:`${prIcon(r.text)} ${n===0?'Oggi':n===1?'Domani':`Tra ${n} giorni`}: ${esc(r.text)}`, btn:'Ok', act:`prok:${r.id}:${k}` }); });
   if(Object.keys(DB.days).length){
     const lb = DB.lastBackup, days = lb ? Math.floor((new Date(nowKey()) - new Date(lb))/864e5) : null;
     if(days==null || days>=7) items.push({ txt: days==null ? 'Non hai ancora fatto un backup dei dati: se cambi telefono li perdi.' : `Ultimo backup ${days} giorni fa: fanne uno nuovo.`, btn:'Backup', act:'backup' });
   }
-  $('reminder').innerHTML = items.map(i=>`<div class="remind">${svg('alert')}<span class="t">${i.txt}</span><button data-r="${i.act}">${i.btn}</button></div>`).join('');
+  $('reminder').innerHTML = items.map(i=>`<div class="remind ${i.cls||''}">${svg('alert')}<span class="t">${i.txt}</span><button data-r="${i.act}">${i.btn}</button></div>`).join('');
 }
 
 /* Timbratura veloce (sempre sul giorno di oggi) */
@@ -1804,11 +1852,11 @@ function renderWeeks(){
 /* ---------- Giorni ---------- */
 function pillHTML(stato){
   if(!stato) return `<span class="pill p-none">—</span>`;
-  return `<span class="pill p-${stato.split(' ')[0]}">${stato==='Completo'?svg('check'):''}${stato}</span>`;
+  return `<span class="pill p-${stato.split(' ')[0]}">${stato==='Completo'?svg('check'):''}${stato==='Congedo'?CONG_LABEL:stato}</span>`;
 }
 function statoSelect(data){
   return `<select class="fld sel" data-f="stato">` +
-    ['', ...STATI_MANUALI].map(s=>`<option value="${s}" ${(data.stato||'')===s?'selected':''}>${s||'Lavoro'}</option>`).join('') + `</select>`;
+    ['', ...STATI_MANUALI].map(s=>`<option value="${s}" ${(data.stato||'')===s?'selected':''}>${s==='Congedo'?CONG_LABEL:(s||'Lavoro')}</option>`).join('') + `</select>`;
 }
 function subLabel(info, short){
   let t = (short?GIORNI_B:GIORNI)[info.dow];
@@ -1837,6 +1885,10 @@ function cardHTML(d){
       <div><span class="lab">Umore</span>${moodSelect(data)}</div>
       <div><span class="lab">😴 Ore dormite</span><input class="fld" type="number" min="0" max="16" step="0.5" inputmode="decimal" data-f="sleep" value="${data.sleep??''}" placeholder="es. 7"></div>
     </div>
+    <div class="congore ${data.stato==='Congedo'||data.congOre||inCongPeriod(k)?'':'off'}"><span class="lab">👶 Congedo ore (congedo a ore)</span>
+      <div class="cgrow"><input class="fld" type="number" min="0" max="12" step="0.5" inputmode="decimal" data-f="congOre" value="${data.congOre??''}" placeholder="es. 4">
+      <span class="muted">ore di congedo + ore lavorate = giornata completa</span></div></div>
+    <button class="linkbtn congtog" data-a="congtog" ${data.stato==='Congedo'||data.congOre||inCongPeriod(k)?'hidden':''}>👶 Aggiungi congedo a ore</button>
     <input class="fld note why" data-f="moodWhy" value="${esc(data.moodWhy||'')}" placeholder="Perché? (facoltativo)">
     ${jobBlock(data)}
     <div class="prev c-prev"></div>
@@ -1865,7 +1917,7 @@ function rowHTML(d){
     <td>${turnoSelect(data)}${hasJob2()?jobSelect(data):''}<div class="c-prev prev"></div></td>
     <td><input class="fld t m1" type="time" data-f="in" value="${data.in||''}">${j2in(data,'in2')}</td>
     <td><input class="fld t m1" type="time" data-f="out" value="${data.out||''}">${j2in(data,'out2')}</td>
-    <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}" title="Pausa in minuti">${j2in(data,'pausa2')}</td>
+    <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}" title="Pausa in minuti"><input class="fld p cgt" type="number" min="0" max="12" step="0.5" data-f="congOre" value="${data.congOre??''}" placeholder="👶 h" title="Congedo parentale a ore">${j2in(data,'pausa2')}</td>
     <td class="c-tot"></td><td class="c-str"></td><td class="c-rit"></td><td class="c-ant"></td>
     <td><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${statoSelect(data)}<span class="c-pill"></span></div></td>
     <td>${moodSelect(data)}<input class="fld p" type="number" min="0" max="16" step="0.5" data-f="sleep" value="${data.sleep??''}" placeholder="😴 h" title="Ore dormite" style="margin-top:6px;width:80px"></td>
@@ -1902,6 +1954,7 @@ function updateDay(el){
   const cs = el.querySelector('.c-selfie'); if(cs) cs.textContent = data.foto ? '📸 Foto salvata come prova ✓' : '📸 Selfie prova';
   const cc = el.querySelector('.c-code'); if(cc){ const code = stampCode(el.dataset.k); cc.hidden = !code; cc.textContent = code ? '🔳 ' + code : ''; }
   const cf = el.querySelector('.c-fam'); if(cf){ const r = famRec(el.dataset.k, c), sp = spDay(data); cf.innerHTML = (r?`👨‍👧 Esci ${fmt(r)} prima del previsto: da recuperare.`:'') + (sp?` 💶 Spese del giorno: <b>${euro(sp)}</b>`:''); }
+  if(c.congMin && !c.congFull){ const pl = el.querySelector('.c-pill'); if(pl) pl.innerHTML += ` <span class="pill p-Congedo">👶 ${fmt(c.congMin)}</span>`; }
   const t2 = el.querySelector('.c-tot2'); if(t2) t2.textContent = c.tot2 ? `💼 ${j2()}: ${fmt(c.tot2)}` : '';
   const cw = el.querySelector('.c-warn'); if(cw) cw.innerHTML = dayWarns(el.dataset.k, c).map(w=>`<div class="wi ${w.lvl}">⚠️ ${w.txt}${w.okin?' <button class="okin" data-a="okin">Sì, confermo</button>':''}</div>`).join('');
   el.querySelector('[data-f=in]').classList.toggle('missing', c.stato==='Incompleto' && !data.in);
@@ -1917,6 +1970,7 @@ const FILTERS = [
   ['rit','Ritardo', c=>c.ritardo>0],
   ['ant','Uscita anticipata', c=>c.anticipo>0],
   ['abs','Ferie / permessi / malattia', c=>['Ferie','Ferie ½','Ferie ore','Permesso','Malattia','Assenza'].includes(c.manual)],
+  ['cong','👶 Congedo', c=>c.congFull || c.congMin>0],
   ['note','Con diario', (c,k)=>{ const d = DB.days[k]||{}; return !!(d.note || (d.tags||[]).length); }],
   ['km','Trasferte', (c,k)=>(num((DB.days[k]||{}).km)||0) > 0]
 ];
@@ -1983,11 +2037,11 @@ function renderYear(Y){
   $('yBody').innerHTML = Y.months.map((r,i)=>`<tr data-m="${i}" class="${i===curMonth?'cur':''}">
     <td><b>${MESI[i]}</b></td><td>${r.giorni}</td><td><b>${fmt(r.tot)}</b></td><td>${fmt(r.ord)}</td><td>${fmt(r.str)}</td>
     <td>${fmt(r.goal)}</td><td class="${r.saldo>0?'pos':r.saldo<0?'neg':''}">${fmtS(r.saldo)}</td>
-    <td>${r.ferie}</td><td>${fmt(r.permMin,'0')}</td><td>${r.malattia}</td><td>${r.assenze}</td><td>${r.bp}</td><td>${r.pay!=null?euro(r.pay):'—'}</td></tr>`).join('');
+    <td>${r.ferie}</td><td>${fmt(r.permMin,'0')}</td><td>${r.malattia}</td><td>${String(Math.round(r.cong*10)/10).replace('.',',')}</td><td>${r.assenze}</td><td>${r.bp}</td><td>${r.pay!=null?euro(r.pay):'—'}</td></tr>`).join('');
   const sal = Y.months.reduce((a,r)=>a+r.saldo,0);
   $('yFoot').innerHTML = `<tr><td>Totale anno</td><td>${Y.giorni}</td><td>${fmt(Y.tot)}</td><td>${fmt(Y.ord)}</td><td>${fmt(Y.str)}</td>
     <td>${fmt(Y.months.reduce((a,r)=>a+r.goal,0))}</td><td class="${sal>0?'pos':sal<0?'neg':''}">${fmtS(sal)}</td>
-    <td>${Y.ferie}</td><td>${fmt(Y.permMin,'0')}</td><td>${Y.malattia}</td><td>${Y.assenze}</td><td>${Y.bp}</td><td>${Y.pay!=null?euro(Y.pay):'—'}</td></tr>`;
+    <td>${Y.ferie}</td><td>${fmt(Y.permMin,'0')}</td><td>${Y.malattia}</td><td>${String(Math.round(Y.cong*10)/10).replace('.',',')}</td><td>${Y.assenze}</td><td>${Y.bp}</td><td>${Y.pay!=null?euro(Y.pay):'—'}</td></tr>`;
   $('payHint').textContent = (num(DB.settings.rate)!=null ? 'Compenso lordo stimato con le maggiorazioni impostate.' : 'Imposta la tariffa oraria in Impostazioni per vedere il compenso stimato.') + ' Tocca un mese per aprirlo.';
   renderStats();
 }
@@ -1997,7 +2051,7 @@ function renderStats(){
   const ins=[], outs=[], byDow={}; let antN=0, antM=0, maxStr=null, late=null, longest=null, puntuali=0, conEntrata=0, ritMese=Array(12).fill(0);
   for(const k of Object.keys(DB.days)){
     if(!k.startsWith(YEAR+'-')) continue;
-    const c = calcDay(k); if(c.tin==null) continue;
+    const c = calcDay(k); if(c.tin==null || c.congMin) continue;   // i giorni di congedo non entrano nelle medie
     conEntrata++; ins.push(c.tin); if(c.tout!=null) outs.push(c.tout);
     if(!c.ritardo) puntuali++;
     if(c.anticipo){ antN++; antM+=c.anticipo; }
@@ -2032,7 +2086,7 @@ function refresh(){
   renderSalary(Y); renderObj(Y.months[curMonth]); renderLog();
   renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   renderGame(); renderFamily(); renderYearMap(); renderYearCmp();
-  renderTips(); renderPromemoria(); renderFamView();
+  renderTips(); renderPromemoria(); renderFamView(); renderCong();
   renderYPhrase(Y); renderMood(); renderSleep(); renderLife(); renderAlt(Y);
   if($('v-archivio').classList.contains('on')) renderArchive();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
@@ -2075,7 +2129,8 @@ $('chart').addEventListener('click', openFromYear);
 $('checks').addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b) goDay(b.dataset.go); });
 $('reminder').addEventListener('click', e=>{
   const b=e.target.closest('[data-r]'); if(!b) return;
-  const a=b.dataset.r; if(a==='out') stamp('out'); else if(a==='backup') $('bBackup').click();
+  const a=b.dataset.r; if(a==='set:cong'){ showView('impostazioni'); setTimeout(()=>$('congSet').scrollIntoView({block:'start'}),60); return; }
+  if(a==='out') stamp('out'); else if(a==='backup') $('bBackup').click();
   else if(a.startsWith('prok:')){ const [,id,k] = a.split(':'); const r = DB.reminders.find(x=>x.id===+id); if(r){ r.seen = k; save(); renderReminder(); } }
   else goDay(a.slice(3));
 });
@@ -2084,7 +2139,7 @@ $('search').addEventListener('input', e=>{ query=e.target.value; applyFilter(); 
 
 /* Salva un valore di un giorno */
 const isEmpty = d => !d.in && !d.out && (d.pausa===''||d.pausa==null) && !d.stato && !d.note && !d.pIn && !d.turno && !d.km && !d.sede && !(d.tags||[]).length
-  && !d.in2 && !d.out2 && (d.job||'1')==='1' && !d.fam && !d.famOut && !SPESE.some(([f])=>d[f]) && !d.appt && !d.mood && !d.moodWhy && !d.sleep && !d.foto;
+  && !d.in2 && !d.out2 && (d.job||'1')==='1' && !d.fam && !d.famOut && !SPESE.some(([f])=>d[f]) && !d.appt && !d.mood && !d.moodWhy && !d.sleep && !d.foto && !d.congOre && !d.noCong;
 function setDay(k, patch){
   snap(k);
   // Storico: registra i cambi di entrata/uscita/stato/turno su un giorno già salvato
@@ -2100,8 +2155,11 @@ function onField(e){
   const el = e.target, f = el.dataset.f; if(!f) return;
   const box = el.closest('[data-k]'), k = box.dataset.k;
   if(isClosedKey(k)){ toast(closedMsg); redrawDay(box); return; }
-  setDay(k, { [f]: el.value });
+  const patch = { [f]: el.value };
+  if(f==='stato' && inCongPeriod(k)) patch.noCong = el.value !== 'Congedo';      // nel periodo: "Lavoro" toglie il congedo solo da quel giorno
+  setDay(k, patch);
   updateDay(box);
+  if(f==='stato') redrawDay(box);
   if(f==='turno' || f==='job') redrawDay(box);
   if(f==='in' || f==='out'){ const w = dayWarns(k, calcDay(k)); if(w.length) toast('⚠️ ' + w[0].txt); }
   if(!['note','sede','fam','moodWhy'].includes(f)) refresh();
@@ -2134,6 +2192,7 @@ $('daysBox').addEventListener('click', e=>{
   if(a==='swap'){ openSwap(k); return; }
   if(a==='code'){ openCode(k); return; }
   if(a==='selfie'){ openSelfie(k); return; }
+  if(a==='congtog'){ const cb = box.querySelector('.congore'); if(cb){ cb.classList.remove('off'); b.hidden = true; cb.querySelector('input').focus(); } return; }
   if(isClosedKey(k)){ toast(closedMsg); return; }
   if(a==='okin'){ setDay(k, { okIn:true }); redrawDay(box); refresh(); applyFilter(); toast('Ok, orario confermato'); return; }
   if(a==='clear'){
@@ -2427,7 +2486,7 @@ $('bUndo').onclick = ()=>{
 function renderCalendar(){
   $('calTitle').textContent = `Calendario · ${MESI[curMonth]}`;
   const first = (new Date(YEAR,curMonth,1).getDay()+6)%7, tk = nowKey(), fk = firstDataKey();
-  const AB = { Incompleto:'manca', Assenza:'Ass.', Ferie:'Ferie', 'Ferie ½':'½ Ferie', 'Ferie ore':'Ferie h', Malattia:'Mal.', Permesso:'Perm.', Festivo:'Fest.' };
+  const AB = { Congedo:'👶', Incompleto:'manca', Assenza:'Ass.', Ferie:'Ferie', 'Ferie ½':'½ Ferie', 'Ferie ore':'Ferie h', Malattia:'Mal.', Permesso:'Perm.', Festivo:'Fest.' };
   let h = ['Lun','Mar','Mer','Gio','Ven','Sab','Dom'].map(d=>`<div class="h">${d}</div>`).join('');
   for(let i=0; i<first; i++) h += '<div></div>';
   for(let d=1; d<=daysIn(curMonth); d++){
@@ -2647,10 +2706,10 @@ function renderContract(r){
   // ore che il contratto chiede fino a oggi (giorni lavorativi già passati, esclusi ferie/malattia/festivi)
   for(let d=1; d<=daysIn(curMonth); d++){
     const k = keyOf(curMonth,d), c = calcDay(k);
-    if(!c.info.work || ['Ferie','Malattia','Festivo'].includes(c.manual)) continue;
+    if(!c.info.work || ['Ferie','Malattia','Festivo'].includes(c.manual) || c.congFull) continue;
     if(fk && k < fk) continue;
     if(k < tk || (k===tk && c.stato==='Completo'))
-      exp += c.stdMin - c.perm - (['Ferie ½','Ferie ore'].includes(c.manual) ? c.ferie : 0);
+      exp += c.stdMin - c.perm - c.congMin - (['Ferie ½','Ferie ore'].includes(c.manual) ? c.ferie : 0);
   }
   const diff = r.tot - exp, diffM = r.tot - r.goal, sett = num(DB.settings.oreSett);
   const col = v => v>0 ? 'pos' : v<0 ? 'neg' : '';
@@ -2685,7 +2744,7 @@ function renderAzienda(r){
   const rows = azRows(curMonth);
   $('azBody').innerHTML = rows.length ? rows.map(({d,c,dd})=>`<tr><td><b>${pad(d)}/${pad(curMonth+1)}</b> <span class="muted">${L.days[c.info.dow]}</span></td>
       <td>${c.manual && !dd.in ? `<span class="pill p-${c.manual.split(' ')[0]}">${L.st[c.manual]||c.manual}</span>` : (dd.in||'—')}</td><td>${dd.out||'—'}</td>
-      <td><b>${c.tot?fmt(c.tot):'—'}</b></td><td>${c.straord?fmt(c.straord):'—'}</td></tr>`).join('')
+      <td><b>${c.tot?fmt(c.tot):'—'}</b>${c.congMin&&!c.congFull?` <span class="pill p-Congedo">${L.st.Congedo} ${fmt(c.congMin)}</span>`:''}</td><td>${c.straord?fmt(c.straord):'—'}</td></tr>`).join('')
     : `<tr><td colspan="5" class="muted" style="text-align:center;padding:20px">${L.none}</td></tr>`;
   $('azFoot').innerHTML = `<tr><td colspan="3">${L.totM}</td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td></tr>`
     + (r.km ? `<tr><td colspan="3">🚗 ${L.trips} ${kmF(r.km)} km × ${euro(eurKm())}</td><td colspan="2">${euro(r.km*eurKm())}</td></tr>` : '');
@@ -2715,7 +2774,7 @@ function restoreFrom(o){
   if(!o || !o.days) throw new Error('formato');
   if(!confirm('Sostituire i dati attuali con quelli del backup?')) return false;
   localStorage.setItem(KEY, JSON.stringify(o));
-  load(); applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderPinState(); renderAll();
+  load(); applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderCongSet(); renderPinState(); renderAll();
   toast('Backup ripristinato'); return true;
 }
 $('bBackupTxt').onclick = async ()=>{
@@ -2740,7 +2799,7 @@ function turnoSelect(data){
 }
 function tagsHTML(data){ const on = data.tags || []; return TAGS.map(t=>`<button class="tag ${on.includes(t)?'on':''}" data-tag="${t}">${t}</button>`).join(''); }
 function noteBtnHTML(data, info){
-  const txt = [data.foto?'📸':'', MOODE[data.mood]||'', data.fam?'👨‍👧 '+data.fam:'', ...(data.tags||[]), data.note, spDay(data)?'💶 '+euro(spDay(data)):''].filter(Boolean).join(', ');
+  const txt = [data.congOre?'👶 '+data.congOre+'h':'', data.foto?'📸':'', MOODE[data.mood]||'', data.fam?'👨‍👧 '+data.fam:'', ...(data.tags||[]), data.note, spDay(data)?'💶 '+euro(spDay(data)):''].filter(Boolean).join(', ');
   return txt ? '📝 ' + esc(txt.slice(0,28)) + (txt.length>28?'…':'') : `<span class="muted">${info.hol ? esc(info.hol) : '+ Nota'}</span>`;
 }
 /* Impostazioni turni: orari di Mattina / Pomeriggio / Notte */
@@ -2824,6 +2883,8 @@ function renderSalary(Y){
       ${tx ? `<div><span>Stipendio lordo stimato</span><b>${euro(r.pay||0)}</b></div>
       <div><span>🧾 Tasse stimate (${String(tx).replace('.',',')}%)</span><b class="neg">−${euro((r.pay||0)*tx/100)}</b></div>
       <div class="tot net"><span>Stipendio netto stimato${r.km?' + rimborsi':''}</span><b>${euro(netto + r.km*eurKm())}</b></div>` : ''}
+      ${(()=>{ const cm = congMonth(curMonth); if(!cm.full && !cm.min) return '';
+        return `<div class="congrow"><span>👶 Congedo Parentale: ${cm.full} ${cm.full===1?'giorno':'giorni'}${cm.min?` / ${fmt(cm.min)}`:''} – retribuzione stimata al ${s.congPct??30}%${num(s.congHiDays)?` (primi ${s.congHiDays} gg all'${s.congPctHi??80}%)`:''}</span><b>${cm.eur!=null?euro(cm.eur):'—'}</b></div>`; })()}
       ${r.spese ? `<div><span>💶 Spese lavoro (pranzo, caffè, benzina, parcheggio)</span><b class="neg">−${euro(r.spese)}</b></div>
       <div class="tot vero"><span>Stipendio vero = stipendio − spese</span><b>${euro(netto + r.km*eurKm() - r.spese)}</b></div>` : ''}
     </div>
@@ -2919,14 +2980,14 @@ const hasJob2 = () => !!(DB.settings.job2Name||'').trim();
 function avgEntry(exceptK){
   const v = [];
   for(const k of Object.keys(DB.days)){ if(k===exceptK) continue; const d = DB.days[k];
-    if(d.in && (!d.turno || d.turno==='Giorno')) v.push(toMin(d.in)); }
+    if(d.in && !d.congOre && d.stato!=='Congedo' && (!d.turno || d.turno==='Giorno')) v.push(toMin(d.in)); }
   return v.length >= 3 ? v.reduce((a,b)=>a+b,0)/v.length : null;
 }
 function dayWarns(k, c){
   const d = DB.days[k] || {}, w = [];
   if(c.overnight && !(toMin(c.ds.out) < toMin(c.ds.in))) w.push({ lvl:'warn2', txt:"Attenzione, l'uscita è prima dell'entrata (conteggiato come turno notturno)" });
   if(c.tot > 14*60) w.push({ lvl:'err', txt:`Totale molto alto (${fmt(c.tot)}), è giusto?` });
-  if(d.in && !d.okIn && (!d.turno || d.turno==='Giorno')){
+  if(d.in && !d.okIn && !c.congMin && (!d.turno || d.turno==='Giorno')){
     const a = avgEntry(k);
     if(a!=null && Math.abs(toMin(d.in) - a) > 120) w.push({ lvl:'warn2', txt:`Di solito entri alle ${toHHMM(a)}, qui ${d.in}: confermi?`, okin:true });
   }
@@ -2998,7 +3059,7 @@ function renderForecast(r){
   const tk = nowKey(); let rem = 0;
   for(let d=1; d<=daysIn(curMonth); d++){
     const k = keyOf(curMonth,d), c = calcDay(k);
-    if(!c.info.work || ['Ferie','Malattia','Festivo'].includes(c.manual)) continue;
+    if(!c.info.work || ['Ferie','Malattia','Festivo'].includes(c.manual) || c.congFull) continue;
     if(k>tk || (k===tk && c.stato!=='Completo')) rem++;
   }
   const avg = r.giorni ? r.tot/r.giorni : (Number(DB.settings.std)||8)*60;
@@ -3197,6 +3258,7 @@ function renderGame(){
 function dayColor(k, c, tk, fk){
   const d = DB.days[k]||{};
   if(k > tk) return 'f';
+  if(c.congFull || c.congMin) return 'c';
   if(['Ferie','Ferie ½','Ferie ore','Malattia','Permesso'].includes(c.manual)) return 'b';
   if(c.stato==='Incompleto') return 'o';
   if(c.tot>0){ if(c.ritardo>0 || c.anticipo>0) return 'r'; if(c.tot > c.stdMin + 60) return 'y'; return 'v'; }
@@ -3255,15 +3317,15 @@ $('bSigRedo').onclick = ()=>{ if(!confirm('Cancellare la firma di questo mese e 
 const AZL = {
   it:{ title:"Riepilogo per l'azienda", head:'RIEPILOGO ORE', emp:'Dipendente', per:'Periodo', date:'Data', in:'Entrata', out:'Uscita', tot:'Totale', str:'Straord.', strL:'Straordinario',
        totM:'Totale mese', totS:'Totale straordinario', sign:'Firma', none:'Nessun giorno inserito', trips:'Trasferte', months:MESI, days:GIORNI_B,
-       st:{Ferie:'Ferie','Ferie ½':'Ferie ½','Ferie ore':'Ferie a ore',Malattia:'Malattia',Permesso:'Permesso',Festivo:'Festivo',Assenza:'Assenza'} },
+       st:{Congedo:'Congedo Parentale',Ferie:'Ferie','Ferie ½':'Ferie ½','Ferie ore':'Ferie a ore',Malattia:'Malattia',Permesso:'Permesso',Festivo:'Festivo',Assenza:'Assenza'} },
   fr:{ title:"Récapitulatif pour l'entreprise", head:'RÉCAPITULATIF DES HEURES', emp:'Salarié', per:'Période', date:'Date', in:'Entrée', out:'Sortie', tot:'Total', str:'H. sup.', strL:'Heures sup.',
        totM:'Total du mois', totS:'Total heures sup.', sign:'Signature', none:'Aucun jour saisi', trips:'Déplacements',
        months:['Janvier','Février','Mars','Avril','Mai','Juin','Juillet','Août','Septembre','Octobre','Novembre','Décembre'], days:['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'],
-       st:{Ferie:'Congés','Ferie ½':'½ congé','Ferie ore':'Congé (heures)',Malattia:'Maladie',Permesso:'Absence autorisée',Festivo:'Férié',Assenza:'Absence'} },
+       st:{Congedo:'Congé parental',Ferie:'Congés','Ferie ½':'½ congé','Ferie ore':'Congé (heures)',Malattia:'Maladie',Permesso:'Absence autorisée',Festivo:'Férié',Assenza:'Absence'} },
   en:{ title:'Summary for the company', head:'WORKING HOURS SUMMARY', emp:'Employee', per:'Period', date:'Date', in:'In', out:'Out', tot:'Total', str:'Overtime', strL:'Overtime',
        totM:'Monthly total', totS:'Total overtime', sign:'Signature', none:'No days entered', trips:'Business trips',
        months:['January','February','March','April','May','June','July','August','September','October','November','December'], days:['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],
-       st:{Ferie:'Holiday','Ferie ½':'½ holiday','Ferie ore':'Holiday (hours)',Malattia:'Sick leave',Permesso:'Leave',Festivo:'Public holiday',Assenza:'Absence'} }
+       st:{Congedo:'Parental leave',Ferie:'Holiday','Ferie ½':'½ holiday','Ferie ore':'Holiday (hours)',Malattia:'Sick leave',Permesso:'Leave',Festivo:'Public holiday',Assenza:'Absence'} }
 };
 const azL = () => AZL[DB.settings.azLang] || AZL.it;
 $('azLang').addEventListener('click', e=>{ const b = e.target.closest('[data-lang]'); if(!b) return; DB.settings.azLang = b.dataset.lang; save(); renderAzienda(monthStats(curMonth)); });
@@ -3656,6 +3718,95 @@ $('arcBody').addEventListener('click', e=>{ const r = e.target.closest('[data-go
 $('bArchive').onclick = ()=>{ showView('archivio'); renderArchive(); };
 $('bArcBack').onclick = ()=>showView('anno');
 
+/* =========================== CONGEDO PARENTALE =========================== */
+/* Il congedo è una voce a parte: non è assenza, non dà ritardi e non fa risultare ore "mancanti".
+   Giornata intera = stato "Congedo" senza orari (o giorno lavorativo dentro un periodo impostato).
+   A ore = orari di lavoro + campo "Congedo ore": la giornata risulta completa. */
+const CONG_LABEL = '👶 Congedo Parentale';
+const congOf = () => DB.cong;
+function inCongPeriod(k){ return (DB.cong.periods||[]).some(p=>p.from && p.to && k>=p.from && k<=p.to); }
+const fmtDate = k => { if(!k) return ''; const [y,m,d] = k.split('-'); return `${+d} ${MESI[+m-1].toLowerCase()} ${y}`; };
+/* giorni di congedo usati (tutti i dati: il congedo vale per figlio fino ai 14 anni) */
+function congUsed(){
+  let days = 0, min = 0, full = 0;
+  const keys = new Set(Object.keys(DB.days));
+  (DB.cong.periods||[]).forEach(p=>{ if(!p.from || !p.to) return; for(let dt = new Date(p.from+'T12:00:00'); ymd(dt) <= p.to; dt.setDate(dt.getDate()+1)) keys.add(ymd(dt)); });
+  for(const k of keys){ const c = calcDay(k); if(c.congFull){ full++; days++; } else if(c.congMin){ min += c.congMin; days += c.congMin / ((Number(DB.settings.std)||8)*60); } }
+  return { days, full, min };
+}
+/* stima indennità: i primi N giorni all'% alta, poi all'% base. Calcolata in ordine di data. */
+function congPayMap(){
+  const s = DB.settings, rate = num(s.rate); if(rate==null) return null;
+  const hiDays = num(s.congHiDays) ?? 30, hi = (num(s.congPctHi) ?? 80)/100, lo = (num(s.congPct) ?? 30)/100, dayH = Number(s.std)||8;
+  const keys = new Set(Object.keys(DB.days));
+  (DB.cong.periods||[]).forEach(p=>{ if(!p.from || !p.to) return; for(let dt = new Date(p.from+'T12:00:00'); ymd(dt) <= p.to; dt.setDate(dt.getDate()+1)) keys.add(ymd(dt)); });
+  let used = 0; const map = {};
+  for(const k of [...keys].sort()){
+    const c = calcDay(k), g = c.congFull ? 1 : c.congMin ? c.congMin/(dayH*60) : 0; if(!g) continue;
+    const atHi = Math.max(0, Math.min(g, hiDays - used)), atLo = g - atHi; used += g;
+    map[k] = (atHi*hi + atLo*lo) * dayH * rate;
+  }
+  return map;
+}
+function congMonth(m, y=YEAR){
+  let full = 0, min = 0, eur = 0; const pm = congPayMap();
+  for(let d=1; d<=daysIn(m,y); d++){ const k = keyOf(m,d,y), c = calcDay(k); if(c.congFull) full++; else if(c.congMin) min += c.congMin; if(pm && pm[k]) eur += pm[k]; }
+  return { full, min, eur: pm ? eur : null };
+}
+function renderCong(){
+  const s = DB.settings, tot = num(s.congTot) ?? 180, u = congUsed(), left = Math.max(0, tot - u.days), gg = n => String(Math.round(n*10)/10).replace('.',',');
+  const tk = nowKey(), P = (DB.cong.periods||[]).filter(p=>p.from && p.to).sort((a,b)=>a.from<b.from?-1:1);
+  const cur = P.find(p=>p.from<=tk && tk<=p.to), next = P.find(p=>p.from>tk);
+  let per = '';
+  if(cur){ const n = daysTo(cur.to); per = `Sei in congedo parentale <b>dal ${fmtDate(cur.from)} al ${fmtDate(cur.to)}</b> · ${n===0?'oggi è l\'ultimo giorno':`mancano <b>${n} ${n===1?'giorno':'giorni'}</b> alla fine`}.`; }
+  else if(next) per = `Prossimo congedo: <b>dal ${fmtDate(next.from)} al ${fmtDate(next.to)}</b> (tra ${daysTo(next.from)} giorni).`;
+  const show = u.days || P.length || DB.settings.congShow;
+  $('congBox').hidden = !show;
+  if(!show) return;
+  $('congCards').innerHTML =
+      kpi('cal','sky','Giorni spettanti', gg(tot), 'modificabile in Impostazioni')
+    + kpi('check','sky','Giorni usati', gg(u.days), `${u.full} interi${u.min?` + ${fmt(u.min)} a ore`:''}`, `<div class="bar cong"><div style="width:${Math.min(100,u.days/tot*100)}%"></div></div>`)
+    + kpi('hour','sky','Giorni rimasti', gg(left), left ? `${Math.round(left/tot*100)}% ancora disponibile` : 'congedo esaurito');
+  $('congPer').innerHTML = per || 'Nessun periodo impostato: puoi segnare i giorni uno per uno con lo stato «👶 Congedo Parentale» oppure inserire il periodo in Impostazioni.';
+}
+/* Impostazioni: elenco periodi con domanda INPS */
+function renderCongSet(){
+  const P = DB.cong.periods || [];
+  $('congList').innerHTML = P.length ? P.map(p=>`<div class="cper" data-cp="${p.id}">
+      <div class="g2" style="margin-top:0"><div><span class="lab">Data inizio</span><input class="fld" type="date" data-cf="from" value="${p.from||''}"></div>
+        <div><span class="lab">Data fine</span><input class="fld" type="date" data-cf="to" value="${p.to||''}"></div></div>
+      <div class="g2"><div><span class="lab">Domanda presentata?</span><select class="fld sel" data-cf="domanda"><option value="">—</option><option value="si" ${p.domanda==='si'?'selected':''}>Sì</option><option value="no" ${p.domanda==='no'?'selected':''}>No</option></select></div>
+        <div><span class="lab">Data domanda</span><input class="fld" type="date" data-cf="dataDom" value="${p.dataDom||''}"></div></div>
+      <div style="margin-top:10px"><span class="lab">Numero protocollo INPS (facoltativo)</span><input class="fld note" data-cf="prot" value="${esc(p.prot||'')}" placeholder="es. INPS.0123.2026.0004567"></div>
+      ${p.domanda==='no' ? '<div class="wi" style="margin-top:8px">⚠️ Ricordati di presentare la domanda di congedo parentale</div>' : ''}
+      <button class="btn dan" data-cpdel style="width:100%;margin-top:10px">Elimina periodo</button></div>`).join('')
+    : '<div class="muted" style="font-size:14px">Nessun periodo. Esempio: dal 12/01/2027 al 26/02/2027.</div>';
+}
+$('bCongAdd').onclick = ()=>{ DB.cong.periods.push({ id: Date.now(), from:'', to:'', domanda:'', dataDom:'', prot:'' }); save(); renderCongSet(); };
+$('congList').addEventListener('change', e=>{
+  const el = e.target, box = el.closest('[data-cp]'); if(!box || !el.dataset.cf) return;
+  const p = DB.cong.periods.find(x=>x.id===+box.dataset.cp); if(!p) return;
+  p[el.dataset.cf] = el.value;
+  if(p.from && p.to && p.to < p.from){ toast('La data di fine è prima dell\'inizio: controlla'); }
+  save(); if(el.dataset.cf==='domanda') renderCongSet(); renderAll();
+});
+$('congList').addEventListener('click', e=>{ const b = e.target.closest('[data-cpdel]'); if(!b) return; if(!confirm('Eliminare questo periodo di congedo?')) return;
+  const id = +b.closest('[data-cp]').dataset.cp; DB.cong.periods = DB.cong.periods.filter(x=>x.id!==id); save(); renderCongSet(); renderAll(); });
+/* avvisi in alto: oggi in congedo, fine vicina, domanda da presentare */
+function congBanners(items){
+  const tk = nowKey(), P = (DB.cong.periods||[]).filter(p=>p.from && p.to);
+  const tc = calcDay(tk); if(tc.congFull) items.unshift({ txt:'👶 Oggi sei in congedo parentale', btn:'Vedi', act:'go:'+tk, cls:'cong' });
+  P.forEach(p=>{
+    const n = daysTo(p.to); if(n<0) return;
+    if(p.domanda==='no') items.push({ txt:`📄 Ricordati di presentare la domanda di congedo parentale (dal ${fmtDate(p.from)} al ${fmtDate(p.to)}).`, btn:'Apri', act:'set:cong' });
+    if(p.from > tk) return;                       // il periodo non è ancora iniziato
+    const back = new Date(p.to+'T12:00:00'); do{ back.setDate(back.getDate()+1); } while(!dayInfo(ymd(back)).work);
+    if(n===0) items.push({ txt:`👶 Oggi è l'ultimo giorno di congedo: il ${fmtDate(ymd(back))} torni al lavoro.`, btn:'Ok', act:'go:'+p.to, cls:'cong' });
+    else if(n===1) items.push({ txt:`👶 Domani (${fmtDate(p.to)}) finisce il congedo: il ${fmtDate(ymd(back))} torni al lavoro.`, btn:'Ok', act:'go:'+p.to, cls:'cong' });
+    else if(n<=7) items.push({ txt:`👶 Il tuo congedo finisce tra ${n} giorni (il ${fmtDate(p.to)}). Il ${fmtDate(ymd(back))} torni al lavoro.`, btn:'Vedi', act:'go:'+p.to, cls:'cong' });
+  });
+}
+
 /* Toast */
 let tt;
 function toast(msg){ const t=$('toast'); t.textContent=msg; t.classList.add('on'); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove('on'),2200); }
@@ -3681,7 +3832,7 @@ $('bInstall').onclick = doInstall; $('bInstall2').onclick = doInstall;
 /* =========================== AVVIO =========================== */
 load();
 (function(){ const n=new Date(); YEAR = n.getFullYear()<2026 ? 2026 : n.getFullYear(); curMonth = n.getFullYear()<2026 ? 11 : n.getMonth(); })();
-applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderPinState(); renderAll(); showInstall(); lockNow();
+applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderCongSet(); renderPinState(); renderAll(); showInstall(); lockNow();
 if(!canSave) toast('Attenzione: questo browser non permette il salvataggio');
 </script>
 </body>
