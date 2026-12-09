@@ -594,7 +594,11 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
 .t-Pomeriggio .fld.turno{background:#FFE8D6;color:#C2410C;border-color:#FDBA8C} .t-Notte .fld.turno{background:#EDE7FF;color:#5B21B6;border-color:#C4B5FD}
 .t-Riposo .fld.turno{background:#EEF2F6;color:#475569;border-color:#CBD5E1}
 .wrow.t-Mattina .wd{color:#B45309} .wrow.t-Pomeriggio .wd{color:#C2410C} .wrow.t-Notte .wd{color:#5B21B6}
-.ctr.ctr2{grid-template-columns:1fr 1fr}
+.ctr.ctr2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ctr{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.ctr.ctr2{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.ctr b{font-size:clamp(14px,4vw,20px)!important;overflow:hidden;text-overflow:ellipsis}
+.ctr div{padding:10px 9px!important}
 .sal{display:grid;gap:6px;margin-top:12px}
 .sal div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;font-weight:600;padding:9px 12px;border-radius:12px;background:#F3FAFF;border:1.5px solid #E3F2FF}
 .sal div b{font-family:'Sora',sans-serif;white-space:nowrap}
@@ -619,6 +623,53 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
 [data-theme=dark] .sal div,[data-theme=dark] .ocr-row .fld[readonly]{background:var(--field);border-color:var(--line)}
 [data-theme=dark] .sal .tot{background:var(--blue)}
 [data-theme=dark] .logi{border-color:var(--line)}
+
+/* ===================== v9: oggi, previsione, riposo, due lavori, messaggi ===================== */
+.qlive{margin-top:12px;font-size:14px;line-height:1.6;color:var(--ink);background:#F3FAFF;border:1.5px solid #DDEFFF;border-radius:14px;padding:10px 12px}
+.qlive .bar{margin-top:8px;height:8px}
+.talk{margin-top:12px;border-radius:16px;padding:12px 14px;background:linear-gradient(135deg,#EEF6FF,#E6FAF7);border:1.5px solid #CDE8FF}
+.talk-h{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-d)}
+.talk p{margin:6px 0 10px;font-size:14.5px;line-height:1.5}
+.tbtns,.tout{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tout{grid-template-columns:1fr auto auto}
+.tbtns .btn,.tout .btn{min-height:44px;font-size:13.5px}
+.fixb{font-size:12px;font-weight:800;color:var(--blue);white-space:nowrap}
+.chk{align-items:center}
+.cwarn:empty{display:none}
+.cwarn{margin-top:8px;display:grid;gap:6px}
+.wi{font-size:12.5px;font-weight:700;border-radius:10px;padding:7px 10px;background:#FFF4E5;color:#B45309;line-height:1.4}
+.wi.err{background:#FEE2E2;color:#B91C1C}
+.okin{margin-left:6px;border:1.5px solid currentColor;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:800;color:inherit;background:#fff}
+td .cwarn{max-width:190px} td .wi{font-size:11px;padding:4px 7px;white-space:normal}
+.g4b{grid-template-columns:1fr 1fr}
+.hmsg{margin-top:10px;border-radius:12px;padding:10px 12px;font-size:13.5px;font-weight:600}
+.hmsg.ok{background:#DCFCE7;color:#166534} .hmsg.warn{background:#FFF4E5;color:#B45309} .hmsg.bad{background:#FEE2E2;color:#B91C1C}
+.jobrow{margin-top:14px}
+.job2box{margin-top:12px;border:1.5px solid #C4B5FD;background:#F6F3FF;border-radius:16px;padding:12px}
+.job2box .lab{color:#6D28D9}
+.g3j{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) 64px;gap:8px;margin-top:6px}
+.g3j>div,.g2>div{min-width:0}
+.g3j .fld{padding:0 8px;font-size:14px;min-width:0}
+.tot2{margin-top:8px;font-weight:800;color:#6D28D9}
+.tot2s{font-size:12px;font-weight:800;color:#6D28D9;margin-top:2px}
+.fld.j2{border-color:#C4B5FD;background:#F6F3FF;margin-top:6px}
+td .fld.jobsel{width:130px;margin-top:6px}
+.only2 .mt{display:none}
+tr.only2 .m1{display:none}
+tr.only2 .fld.j2{margin-top:0}
+.ctr .j2c{background:#F6F3FF;border-color:#C4B5FD}
+.swi{display:grid;grid-template-columns:1fr 130px 36px;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid #E3F2FF}
+.swi:last-child{border-bottom:0}
+.swi small{display:block;color:var(--muted);font-size:12.5px;margin-top:2px}
+.swi .fld{height:40px;font-size:13px}
+.swi.s-Accettata .fld{background:#DCFCE7;color:#166534;border-color:#86EFAC}
+.swi.s-Rifiutata .fld{background:#FEE2E2;color:#B91C1C;border-color:#FCA5A5}
+.swi.s-Inattesa .fld{background:#FFF4E5;color:#B45309;border-color:#FBD9A9}
+.msgta{font-family:inherit!important;font-size:15px!important;min-height:150px!important;line-height:1.5;background:#fff!important;border:1.5px solid var(--line)!important}
+[data-theme=dark] .qlive,[data-theme=dark] .talk{background:var(--field);border-color:var(--line)}
+[data-theme=dark] .job2box{background:#1E1838;border-color:#4C3D8F}
+[data-theme=dark] .msgta{background:var(--card)!important;color:var(--ink)}
+[data-theme=dark] .okin{background:transparent}
 </style>
 </head>
 <body>
@@ -698,6 +749,8 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
         <div><div class="l">Uscita</div><div class="v" id="qOut">—</div></div>
         <div><div class="l">Totale</div><div class="v" id="qTot">—</div></div>
       </div>
+      <div class="qlive" id="qLive"></div>
+      <div class="talk" id="qTalk" hidden></div>
       <div class="qbtns">
         <button class="btn pri big" id="bIn"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Entro ora</button>
         <button class="btn green big" id="bOut"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Esco ora</button>
@@ -727,9 +780,12 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
         <div class="bar"><div id="pBar" style="width:0"></div></div>
         <div class="pnote" id="pNote"></div>
       </div>
+      <div class="card pad progress" id="forecast"></div>
       <div class="card pad progress" id="contract"></div>
       <div class="card pad progress" id="salary"></div>
       <div class="card pad progress" id="objStr"></div>
+      <div class="card pad progress" id="jobs" hidden></div>
+      <div class="card pad progress" id="health"></div>
       <div class="card pad checks" id="checks"></div>
 
       <div class="acts">
@@ -752,6 +808,12 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
         <div class="cal" id="cal"></div>
         <div class="cal-leg"><span class="p-Completo">Completo</span><span class="p-Incompleto">Incompleto</span><span class="p-Ferie">Ferie</span><span class="p-Permesso">Permesso</span><span class="p-Malattia">Malattia</span><span class="p-Assenza">Assenza</span><span class="p-Festivo">Festivo</span><span style="border:2px dashed #F87171;color:var(--danger)">Da compilare</span></div>
       </div>
+    </div>
+
+    <div class="sec">
+      <h2>🔁 Richieste di cambio</h2>
+      <p class="sub">Prepara il messaggio con «🔁 Chiedi cambio» sul giorno e segui qui com'è andata.</p>
+      <div class="card pad"><div id="swList"></div></div>
     </div>
 
     <div class="sec">
@@ -852,6 +914,7 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
         <button class="btn pri" id="bAzCopy"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copia riepilogo</button>
         <button class="btn" id="bAzPdf">PDF del mese</button>
         <button class="btn" id="bAzShare">Condividi PDF</button>
+        <button class="btn pri" id="bCapo">💬 Messaggio per il capo</button>
       </div>
     </div>
     <div class="sec">
@@ -918,6 +981,15 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
         <div><label class="lab">Maggiorazione notturno 22:00–06:00 (%)</label><input class="fld" type="number" min="0" data-s="pNot"></div>
       </div>
       <p class="small">Le percentuali dipendono dal tuo contratto (CCNL): controlla la busta paga e inserisci le tue. È una stima lorda sulle ore lavorate.</p></div>
+    </div>
+
+    <div class="sec">
+      <h2>💼 Due lavori</h2>
+      <p class="sub">Se hai un secondo lavoro scrivi il suo nome: in ogni giorno potrai scegliere Lavoro 1, Lavoro 2 o Entrambi.</p>
+      <div class="card pad"><div class="form">
+        <div><label class="lab">Nome lavoro 1</label><input class="fld" data-s="job1Name" placeholder="Lavoro 1"></div>
+        <div><label class="lab">Nome lavoro 2 (lascia vuoto se non c'è)</label><input class="fld" data-s="job2Name" placeholder="es. Secondo lavoro"></div>
+      </div></div>
     </div>
 
     <div class="sec">
@@ -999,6 +1071,30 @@ tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:f
 </div>
 
 <!-- Modale foto cartellino -->
+<div class="modal" id="msgModal">
+  <div class="box">
+    <div class="mrow"><h3 id="msgTitle">Messaggio</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <textarea id="msgTxt" class="msgta"></textarea>
+    <div class="mbtns"><button class="btn pri" id="msgCopy">Copia messaggio</button><button class="btn" id="msgEdit">✏️ Modifica testo</button>
+      <button class="btn" id="msgShare" hidden style="grid-column:1/-1">Condividi (WhatsApp, mail…)</button></div>
+  </div>
+</div>
+
+<div class="modal" id="swapModal">
+  <div class="box">
+    <div class="mrow"><h3 id="swTitle">Chiedi cambio</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="form" style="margin-top:12px">
+      <div><label class="lab">Con chi vuoi scambiare?</label><input class="fld" id="swChi" placeholder="es. Marco (vuoto = a tutti)"></div>
+      <div><label class="lab">Motivo</label><input class="fld" id="swMot" placeholder="es. visita medica"></div>
+      <div><label class="lab">Ti offro in cambio il giorno (facoltativo)</label><input class="fld" type="date" id="swAlt"></div>
+    </div>
+    <label class="lab" style="margin-top:12px">Messaggio pronto</label>
+    <textarea id="swTxt" class="msgta"></textarea>
+    <div class="mbtns"><button class="btn pri" id="swCopy">Copia messaggio</button><button class="btn" id="swSave">Salva richiesta</button>
+      <button class="btn" id="swShare" hidden style="grid-column:1/-1">Condividi (WhatsApp, mail…)</button></div>
+  </div>
+</div>
+
 <div class="modal" id="diaryModal">
   <div class="box">
     <div class="mrow"><h3 id="dyTitle">Diario</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -1049,7 +1145,7 @@ const DEFAULT_SETTINGS = {
   std:8, pausa:0, goal:176, start:'08:30', stdIn:'08:30', stdOut:'16:30', round:'0',
   autoGoal:true, sabato:false, patrono:'',
   ferieGg:26, ferieOre:'', permOre:32, oreSett:40, bancaStart:'', checkPausa:false,
-  rateOT:'', euroKm:0.40, objStr:'', turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
+  rateOT:'', euroKm:0.40, objStr:'', job1Name:'Lavoro 1', job2Name:'', turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
   rate:'', pStr:25, pSab:0, pDom:50, pNot:0, firma:'',
   flex:true, week:{}, bpVal:'', bpMin:6, pin:'', pinLen:0, theme:'auto'
 };
@@ -1088,7 +1184,7 @@ function load(){
   if(!DB || !DB.days){ DB = { settings:{...DEFAULT_SETTINGS}, days: JSON.parse(JSON.stringify(PRELOAD)), monthNotes:{} }; }
   DB.settings = { ...DEFAULT_SETTINGS, ...DB.settings };
   DB.monthNotes = DB.monthNotes || {};
-  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || [];
+  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || []; DB.swaps = DB.swaps || [];
   DB.settings.turni = JSON.parse(JSON.stringify(DB.settings.turni || DEFAULT_SETTINGS.turni));
   // v7: contatori ferie in giorni, permessi 32h, ore contratto settimanali
   if(!DB.settings.v7){ const st=DB.settings; if(st.permOre===''||st.permOre==null) st.permOre=32;
@@ -1230,7 +1326,10 @@ function calcDay(k){
   // Buono pasto
   const bpMin = num(s.bpMin); 
   const bp = (tot>0 && (!manual || ['Permesso','Ferie ½','Ferie ore'].includes(manual)) && tot >= (bpMin==null?6:bpMin)*60) ? 1 : 0;
-  return { tot, ord, straord, ritardo, anticipo, ritRaw, antRaw, early, late, stato, auto, manual, pausa, pausaSet,
+  // Secondo lavoro: orari separati (in2/out2/pausa2), non entrano in straordinario/banca/stipendio
+  const job = d.job || '1', in2 = toMin(d.in2), out2 = toMin(d.out2);
+  let tot2 = 0; if(in2!=null && out2!=null){ let df = out2 - in2; if(df<0) df += 1440; tot2 = Math.max(0, df - (Number(d.pausa2)||0)); }
+  return { job, tot2, tot, ord, straord, ritardo, anticipo, ritRaw, antRaw, early, late, stato, auto, manual, pausa, pausaSet,
            perm, ferie, ferieGg, saldo, counted, bp, night, span, overnight, info, ds, stdMin, tin:rawIn, tout:rawOut };
 }
 /* Compenso stimato di un giorno diviso in: ordinarie, straordinario, maggiorazioni festivi/notturno */
@@ -1250,7 +1349,7 @@ function payDay(c){ const P = payParts(c); return P==null ? null : P.ord + P.str
 function monthStats(m, y=YEAR){
   const s = DB.settings, n = daysIn(m,y);
   const r = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, assenze:0, ferie:0, malattia:0, permessi:0, festivi:0, incompleti:0,
-              ferieMin:0, permMin:0, ferieParz:0, saldo:0, pay:null, workdays:0, goalAuto:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, nDays:n };
+              ferieMin:0, permMin:0, ferieParz:0, saldo:0, pay:null, workdays:0, goalAuto:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, tot2:0, giorni2:0, nDays:n };
   for(let d=1; d<=n; d++){
     const k = keyOf(m,d,y), c = calcDay(k);
     if(c.tot>0) r.giorni++;
@@ -1264,7 +1363,7 @@ function monthStats(m, y=YEAR){
       if(['Ferie ½','Ferie ore'].includes(c.manual)) r.ferieParz += c.ferie;
     }
     const P = payParts(c); if(P){ r.pay = (r.pay||0) + P.ord + P.str + P.fest; r.payOrd += P.ord; r.payStr += P.str; r.payFest += P.fest; }
-    r.km += num((DB.days[k]||{}).km) || 0;
+    r.km += num((DB.days[k]||{}).km) || 0; r.tot2 += c.tot2; if(c.tot2) r.giorni2++;
   }
   r.goalAuto = Math.max(0, r.goalAuto - r.permMin - r.ferieParz);
   r.goal = s.autoGoal ? r.goalAuto : (Number(s.goal)||0)*60;
@@ -1274,8 +1373,8 @@ function monthStats(m, y=YEAR){
 }
 function yearStats(y=YEAR){
   const months = MESI.map((_,m)=>monthStats(m,y));
-  const Y = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, assenze:0, ferie:0, malattia:0, permessi:0, incompleti:0, ferieMin:0, permMin:0, pay:null, months };
-  months.forEach(r=>{ for(const k of ['giorni','tot','ord','str','rit','ant','bp','km','payOrd','payStr','payFest','assenze','ferie','malattia','permessi','incompleti','ferieMin','permMin']) Y[k]+=r[k];
+  const Y = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, tot2:0, assenze:0, ferie:0, malattia:0, permessi:0, incompleti:0, ferieMin:0, permMin:0, pay:null, months };
+  months.forEach(r=>{ for(const k of ['giorni','tot','ord','str','rit','ant','bp','km','payOrd','payStr','payFest','tot2','assenze','ferie','malattia','permessi','incompleti','ferieMin','permMin']) Y[k]+=r[k];
                       if(r.pay!=null) Y.pay = (Y.pay||0)+r.pay; });
   Y.media = Y.giorni ? Y.tot/Y.giorni : 0;
   const bv = num(DB.settings.bpVal); Y.bpEuro = bv!=null ? Y.bp*bv : null;
@@ -1299,12 +1398,11 @@ function monthChecks(m, y=YEAR){
     const k = keyOf(m,d,y), c = calcDay(k), data = DB.days[k]||{};
     const add = (lvl, txt) => out.push({ k, d, lvl, txt });
     if(c.stato==='Incompleto') add('warn2', data.in ? "Manca l'uscita" : "Manca l'entrata");
-    if(c.overnight && !(toMin(c.ds.out) < toMin(c.ds.in))) add('warn2', "Uscita prima dell'entrata: conteggiato come turno notturno");
-    if(c.span > 12*60) add('err', `Turno di ${fmt(c.span)}: oltre 12 ore, controlla gli orari`);
+    for(const w of dayWarns(k, c)) add(w.lvl, w.txt);
     if(DB.settings.checkPausa && c.tot>360 && c.pausa===0) add('warn2', 'Nessuna pausa su un turno oltre 6 ore');
     if(!c.info.work && c.tot>0) add('info', `Ore inserite di ${c.info.hol || GIORNI[c.info.dow].toLowerCase()}: verifica che sia giusto`);
     if(['Ferie','Malattia','Festivo','Assenza'].includes(c.manual) && c.tot>0) add('warn2', `Stato "${c.manual}" ma con orari inseriti`);
-    if(c.info.work && first && k>=first && k<tk && !data.in && !data.out && !c.manual) add('warn2', 'Giorno lavorativo senza dati');
+    if(c.info.work && first && k>=first && k<tk && !data.in && !data.out && !c.manual && !c.tot2) add('warn2', 'Giorno lavorativo senza dati');
   }
   return out;
 }
@@ -1362,7 +1460,7 @@ function renderHero(Y){
   $('heroTot').textContent = fmt(r.tot);
   $('heroSub').textContent = `Banca ore ${fmtS(bancaUntil(curMonth))} · ${r.workdays} giorni lavorativi · Totale = Uscita − Entrata − Pausa`;
   $('heroChips').innerHTML = [`${r.giorni} ${r.giorni===1?'giorno lavorato':'giorni lavorati'}`, `${fmt(r.str)} straordinario`,
-    `Media ${fmt(r.media)}`, r.bp ? `${r.bp} buoni pasto` : '', r.km ? `🚗 ${kmF(r.km)} km` : '', DB.closed[ck()] ? 'Mese chiuso' : ''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+    `Media ${fmt(r.media)}`, r.bp ? `${r.bp} buoni pasto` : '', r.km ? `🚗 ${kmF(r.km)} km` : '', r.tot2 ? `💼 ${hShort(r.tot2)} ${j2()}` : '', DB.closed[ck()] ? 'Mese chiuso' : ''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
   const C = 2*Math.PI*52; $('ringArc').style.strokeDasharray = `${C*pct/100} ${C}`;
   $('ringPct').textContent = Math.round(pct)+'%';
   $('heroGoal').textContent = fmt(r.goal); $('heroLeft').textContent = fmt(manca);
@@ -1396,6 +1494,7 @@ function renderQuick(){
   else if(c.pausaSet && c.pausa){ pt.hidden = false; pt.innerHTML = `Pausa di oggi: <b>${c.pausa} min</b>`; }
   else pt.hidden = true;
   $('bPause').innerHTML = svg('pause') + (d.pIn ? 'Fine pausa' : 'Inizio pausa');
+  renderLive(); renderTalk();
   $('bIn').innerHTML  = svg('login')  + (d.in  ? `Modifica entrata <small class="qsm">${d.in}</small>`  : '🟢 Entro ora');
   $('bOut').innerHTML = svg('logout') + (d.out ? `Modifica uscita <small class="qsm">${d.out}</small>` : '🔴 Esco ora');
 }
@@ -1422,7 +1521,7 @@ function renderDash(Y){
   const goalTxt = DB.settings.autoGoal
     ? `Obiettivo: <b>${r.workdays}</b> giorni lavorativi${r.ferie+r.malattia?` (meno ${r.ferie+r.malattia} di ferie/malattia)`:''} × ${DB.settings.std}h${r.permMin?` − ${fmt(r.permMin)} di permessi`:''} = <b>${fmt(r.goal)}</b>.`
     : `Obiettivo fisso: <b>${fmt(r.goal)}</b>.`;
-  $('pNote').innerHTML = `${goalTxt} ${manca ? `Mancano <b>${fmt(manca)}</b>.` : `<b>Obiettivo raggiunto!</b>`} Ritardo totale: <b>${r.rit} min</b> · Uscite anticipate: <b>${r.ant} min</b>.<br>${forecastTxt(r)}`;
+  $('pNote').innerHTML = `${goalTxt} ${manca ? `Mancano <b>${fmt(manca)}</b>.` : `<b>Obiettivo raggiunto!</b>`} Ritardo totale: <b>${r.rit} min</b> · Uscite anticipate: <b>${r.ant} min</b>.`;
 }
 
 /* Previsione fine mese */
@@ -1444,9 +1543,9 @@ function forecastTxt(r){
 function renderChecks(){
   const list = monthChecks(curMonth);
   $('checks').innerHTML = !list.length
-    ? `<div class="chk-h"><span class="t chk-ok">${svg('check')} Controllo errori: tutto a posto in ${mLow()}</span></div>`
-    : `<div class="chk-h"><span class="t">${svg('alert')} Controllo errori · ${list.length} ${list.length===1?'cosa':'cose'} da verificare</span></div>
-       <div class="chk-list">${list.slice(0,12).map(i=>`<button class="chk ${i.lvl}" data-go="${i.k}"><span class="d">${i.d} ${MESI_B[curMonth].toLowerCase()}</span><span>${i.txt}</span></button>`).join('')}
+    ? `<div class="chk-h"><span class="t chk-ok">${svg('check')} Avvisi: tutto a posto in ${mLow()}</span></div>`
+    : `<div class="chk-h"><span class="t">${svg('alert')} Avvisi · ${list.length} ${list.length===1?'cosa':'cose'} da verificare</span></div>
+       <div class="chk-list">${list.slice(0,12).map(i=>`<button class="chk ${i.lvl}" data-go="${i.k}"><span class="d">${i.d} ${MESI_B[curMonth].toLowerCase()}</span><span style="flex:1">${i.txt}</span><span class="fixb">Risolvi ›</span></button>`).join('')}
        ${list.length>12?`<div class="muted" style="font-size:13px">…e altre ${list.length-12}. Usa il filtro "Da sistemare".</div>`:''}</div>`;
 }
 
@@ -1483,14 +1582,14 @@ function subLabel(info, short){
 }
 function cardHTML(d){
   const k = keyOf(curMonth,d), data = DB.days[k]||{}, info = dayInfo(k), isT = k===nowKey();
-  return `<div class="card day ${info.we||info.hol?'we':''} ${isT?'today':''} ${data.turno?'t-'+data.turno:''}" data-k="${k}" id="d-${k}">
+  return `<div class="card day ${info.we||info.hol?'we':''} ${isT?'today':''} ${data.turno?'t-'+data.turno:''} ${data.job==='2'&&hasJob2()?'only2':''}" data-k="${k}" id="d-${k}">
     <div class="dhead"><div class="dnum">${d}</div><div style="flex:1;min-width:0"><div class="dtitle">${d} ${mLow()} ${isT?'<span class="oggi">Oggi</span>':''}</div>
       <div class="dsub">${subLabel(info)}</div></div><span class="c-pill"></span></div>
-    <div class="g2">
+    <div class="g2 mt">
       <div><span class="lab">Entrata</span><input class="fld" type="time" data-f="in" value="${data.in||''}"></div>
       <div><span class="lab">Uscita</span><input class="fld" type="time" data-f="out" value="${data.out||''}"></div>
     </div>
-    <div class="prow">
+    <div class="prow mt">
       <div><span class="lab">Pausa (min)</span><input class="fld" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}"></div>
       <div class="totbox"><div class="l">Totale</div><div class="v c-tot"></div>
         <div class="x">Straord. <b class="c-str"></b> · Ritardo <b class="c-rit2"></b><br>Uscita anticipata <b class="c-ant2"></b></div></div>
@@ -1499,7 +1598,9 @@ function cardHTML(d){
       <div><span class="lab">Stato</span>${statoSelect(data)}</div>
       <div><span class="lab">Turno</span>${turnoSelect(data)}</div>
     </div>
+    ${jobBlock(data)}
     <div class="prev c-prev"></div>
+    <div class="cwarn c-warn"></div>
     <div class="diary-box"><span class="lab">📝 Diario del giorno</span>
       <textarea class="fld note diary" data-f="note" rows="2" placeholder="${info.hol?esc(info.hol)+' · ':''}Cosa hai fatto oggi?">${esc(data.note||'')}</textarea>
       <div class="tags">${tagsHTML(data)}</div></div>
@@ -1507,27 +1608,29 @@ function cardHTML(d){
       <div><span class="lab">🚗 Km trasferta</span><input class="fld" type="number" min="0" step="0.1" inputmode="decimal" data-f="km" value="${data.km??''}" placeholder="0"></div>
       <div><span class="lab">Sede diversa</span><input class="fld note" data-f="sede" value="${esc(data.sede||'')}" placeholder="es. cliente, cantiere"></div>
     </div>
-    <div class="g3b">
+    <div class="g3b g4b">
       <button class="dbtn" data-a="copy">${svg('copy')}Copia ieri</button>
       <button class="dbtn" data-a="std">${svg('clock')}Orario std</button>
       <button class="dbtn" data-a="clear">${svg('reset')}Azzera</button>
+      <button class="dbtn" data-a="swap">🔁 Chiedi cambio</button>
     </div></div>`;
 }
 function rowHTML(d){
   const k = keyOf(curMonth,d), data = DB.days[k]||{}, info = dayInfo(k), isT = k===nowKey();
-  return `<tr class="${info.we||info.hol?'we':''} ${isT?'today':''} ${data.turno?'t-'+data.turno:''}" data-k="${k}" id="d-${k}">
-    <td><div class="dt">${d} ${mLow()}</div><div class="ds">${subLabel(info,true)}${isT?' <span class="oggi">Oggi</span>':''}</div></td>
-    <td>${turnoSelect(data)}<div class="c-prev prev"></div></td>
-    <td><input class="fld t" type="time" data-f="in" value="${data.in||''}"></td>
-    <td><input class="fld t" type="time" data-f="out" value="${data.out||''}"></td>
-    <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}" title="Pausa in minuti"></td>
+  return `<tr class="${info.we||info.hol?'we':''} ${isT?'today':''} ${data.turno?'t-'+data.turno:''} ${data.job==='2'&&hasJob2()?'only2':''}" data-k="${k}" id="d-${k}">
+    <td><div class="dt">${d} ${mLow()}</div><div class="ds">${subLabel(info,true)}${isT?' <span class="oggi">Oggi</span>':''}</div><div class="tot2s c-tot2"></div><div class="cwarn c-warn"></div></td>
+    <td>${turnoSelect(data)}${hasJob2()?jobSelect(data):''}<div class="c-prev prev"></div></td>
+    <td><input class="fld t m1" type="time" data-f="in" value="${data.in||''}">${j2in(data,'in2')}</td>
+    <td><input class="fld t m1" type="time" data-f="out" value="${data.out||''}">${j2in(data,'out2')}</td>
+    <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}" title="Pausa in minuti">${j2in(data,'pausa2')}</td>
     <td class="c-tot"></td><td class="c-str"></td><td class="c-rit"></td><td class="c-ant"></td>
     <td><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${statoSelect(data)}<span class="c-pill"></span></div></td>
     <td><input class="fld p" type="number" min="0" step="0.1" data-f="km" value="${data.km??''}" placeholder="0" title="Km trasferta${data.sede?' · '+esc(data.sede):''}"></td>
     <td><button class="notebtn" data-a="note" title="Apri il diario del giorno">${noteBtnHTML(data, info)}</button></td>
     <td style="white-space:nowrap"><button class="ib" data-a="copy" title="Copia giorno precedente">${svg('copy')}</button>
       <button class="ib" data-a="std" title="Orario standard / del turno">${svg('clock')}</button>
-      <button class="ib" data-a="clear" title="Azzera giorno">${svg('reset')}</button></td></tr>`;
+      <button class="ib" data-a="clear" title="Azzera giorno">${svg('reset')}</button>
+      <button class="ib" data-a="swap" title="Chiedi cambio">🔁</button></td></tr>`;
 }
 /* Aggiorna solo i valori calcolati (non perde il focus) */
 function updateDay(el){
@@ -1548,6 +1651,8 @@ function updateDay(el){
     else if(c.info.work) pv.innerHTML = `Previsto <b>${c.ds.in}–${c.ds.out}</b>${data.in||data.out?` · reale <b>${data.in||'--:--'}–${data.out||'--:--'}</b>`:''}${c.tot?` · diff. <b class="${c.tot-c.stdMin>=0?'pos':'neg'}">${fmtS(c.tot-c.stdMin)}</b>`:''}`;
     else pv.innerHTML = ''; }
   const nb = el.querySelector('.notebtn'); if(nb) nb.innerHTML = noteBtnHTML(data, c.info);
+  const t2 = el.querySelector('.c-tot2'); if(t2) t2.textContent = c.tot2 ? `💼 ${j2()}: ${fmt(c.tot2)}` : '';
+  const cw = el.querySelector('.c-warn'); if(cw) cw.innerHTML = dayWarns(el.dataset.k, c).map(w=>`<div class="wi ${w.lvl}">⚠️ ${w.txt}${w.okin?' <button class="okin" data-a="okin">Sì, confermo</button>':''}</div>`).join('');
   el.querySelector('[data-f=in]').classList.toggle('missing', c.stato==='Incompleto' && !data.in);
   el.querySelector('[data-f=out]').classList.toggle('missing', c.stato==='Incompleto' && !data.out);
 }
@@ -1674,6 +1779,7 @@ function refresh(){
   const Y = yearStats();
   renderHeader(Y); renderHero(Y); renderReminder(); renderQuick(); renderDash(Y); renderChecks(); renderCalendar(); renderWeeks(); renderPayslip(Y); renderContract(Y.months[curMonth]); renderAzienda(Y.months[curMonth]);
   renderSalary(Y); renderObj(Y.months[curMonth]); renderLog();
+  renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
   updUndo();
   renderFilters(); renderDaysFoot(Y.months[curMonth]); renderSign(Y); renderYear(Y);
@@ -1720,13 +1826,16 @@ $('filters').addEventListener('click', e=>{ const b=e.target.closest('[data-fl]'
 $('search').addEventListener('input', e=>{ query=e.target.value; applyFilter(); });
 
 /* Salva un valore di un giorno */
-const isEmpty = d => !d.in && !d.out && (d.pausa===''||d.pausa==null) && !d.stato && !d.note && !d.pIn && !d.turno && !d.km && !d.sede && !(d.tags||[]).length;
+const isEmpty = d => !d.in && !d.out && (d.pausa===''||d.pausa==null) && !d.stato && !d.note && !d.pIn && !d.turno && !d.km && !d.sede && !(d.tags||[]).length
+  && !d.in2 && !d.out2 && (d.job||'1')==='1';
 function setDay(k, patch){
   snap(k);
   // Storico: registra i cambi di entrata/uscita/stato/turno su un giorno già salvato
   const old = DB.days[k] || {}, had = !!(old.in || old.out || old.stato || old.turno);
   if(had) for(const f of ['in','out','stato','turno']) if(f in patch && (old[f]||'') !== (patch[f]||'')) logChange(k, f, old[f]||'', patch[f]||'');
   const d = DB.days[k] = { ...old, ...patch };
+  if(('in' in patch || 'out' in patch) && !('ok' in patch)) delete d.ok;          // orari cambiati: da riconfermare
+  if('in' in patch && !('okIn' in patch)) delete d.okIn;
   if(isEmpty(d)) delete DB.days[k];
   save();
 }
@@ -1736,7 +1845,8 @@ function onField(e){
   if(isClosedKey(k)){ toast(closedMsg); redrawDay(box); return; }
   setDay(k, { [f]: el.value });
   updateDay(box);
-  if(f==='turno') redrawDay(box);
+  if(f==='turno' || f==='job') redrawDay(box);
+  if(f==='in' || f==='out'){ const w = dayWarns(k, calcDay(k)); if(w.length) toast('⚠️ ' + w[0].txt); }
   if(!['note','sede'].includes(f)) refresh();
 }
 $('daysBox').addEventListener('change', onField);
@@ -1764,7 +1874,9 @@ $('daysBox').addEventListener('click', e=>{
   const b = e.target.closest('[data-a]'); if(!b) return;
   const box = b.closest('[data-k]'), k = box.dataset.k, a = b.dataset.a;
   if(a==='note'){ openDiary(k); return; }
+  if(a==='swap'){ openSwap(k); return; }
   if(isClosedKey(k)){ toast(closedMsg); return; }
+  if(a==='okin'){ setDay(k, { okIn:true }); redrawDay(box); refresh(); applyFilter(); toast('Ok, orario confermato'); return; }
   if(a==='clear'){
     if(!DB.days[k]) return; if(!confirm('Azzerare questo giorno?')) return;
     ['in','out','stato','turno'].forEach(f=>{ if(DB.days[k][f]) logChange(k, f, DB.days[k][f], ''); });
@@ -1857,6 +1969,7 @@ function exportMonth(m){
     if(c.anticipo) line += `  usc.ant. ${c.anticipo}m`;
     if(c.stato && c.stato!=='Completo') line += `  [${c.stato}${c.perm?' '+fmt(c.perm):''}]`;
     if(c.info.hol) line += `  ${c.info.hol}`;
+    if(c.tot2) line += `  +${j2()} ${fmt(c.tot2)}`;
     if(data && data.km) line += `  ${kmF(num(data.km)||0)}km${data.sede?' ('+data.sede+')':''}`;
     if(data && (data.note || (data.tags||[]).length)) line += `  – ${[...(data.tags||[]), data.note].filter(Boolean).join(', ')}`;
     L.push(line);
@@ -1904,10 +2017,10 @@ function downloadBlob(blob, name){
 /* Excel (CSV con ; e virgola decimale, si apre direttamente in Excel italiano) */
 function csvRows(keys){
   const q = v => `"${String(v??'').replace(/"/g,'""')}"`, dec = min => (min/60).toFixed(2).replace('.',',');
-  const head = ['Data','Giorno','Festività','Entrata','Uscita','Pausa (min)','Totale (h:mm)','Totale (ore)','Ordinarie (ore)','Straordinario (ore)','Ritardo (min)','Uscita anticipata (min)','Stato','Permesso (ore)','Banca ore (ore)','Buono pasto','Turno','Km','Sede','Tag','Note'];
+  const head = ['Data','Giorno','Festività','Entrata','Uscita','Pausa (min)','Totale (h:mm)','Totale (ore)','Ordinarie (ore)','Straordinario (ore)','Ritardo (min)','Uscita anticipata (min)','Stato','Permesso (ore)','Banca ore (ore)','Buono pasto','Turno','Km','Sede','Tag','Note','Lavoro 2 entrata','Lavoro 2 uscita','Lavoro 2 ore'];
   const rows = keys.map(k=>{ const c=calcDay(k), d=DB.days[k]||{}, [y,m,g]=k.split('-');
     return [`${g}/${m}/${y}`, GIORNI[c.info.dow], c.info.hol, d.in||'', d.out||'', c.tot||d.pausa?c.pausa:'', c.tot?hhmm(c.tot):'', c.tot?dec(c.tot):'',
-            c.tot?dec(c.ord):'', c.straord?dec(c.straord):'', c.ritardo||'', c.anticipo||'', c.stato, c.perm?dec(c.perm):'', c.counted?dec(c.saldo):'', c.bp?'1':'', d.turno||'', d.km?String(d.km).replace('.',','):'', d.sede||'', (d.tags||[]).join(', '), d.note||''].map(q).join(';'); });
+            c.tot?dec(c.ord):'', c.straord?dec(c.straord):'', c.ritardo||'', c.anticipo||'', c.stato, c.perm?dec(c.perm):'', c.counted?dec(c.saldo):'', c.bp?'1':'', d.turno||'', d.km?String(d.km).replace('.',','):'', d.sede||'', (d.tags||[]).join(', '), d.note||'', d.in2||'', d.out2||'', c.tot2?dec(c.tot2):''].map(q).join(';'); });
   return '﻿' + [head.map(q).join(';'), ...rows].join('\r\n');
 }
 $('bCsvM').onclick = ()=>{ const k=[]; for(let d=1; d<=daysIn(curMonth); d++) k.push(keyOf(curMonth,d)); download(csvRows(k), `Ore_${MESI[curMonth]}_${YEAR}.csv`, 'text/csv'); toast('File Excel scaricato'); };
@@ -2062,6 +2175,7 @@ function renderCalendar(){
     const k = keyOf(curMonth,d), c = calcDay(k);
     let cls = 'c', sub = '';
     if(c.stato){ cls += ' p-'+c.stato.split(' ')[0]; sub = c.tot ? hhmm(c.tot) : (AB[c.stato]||''); if(c.stato==='Incompleto') sub = 'manca'; }
+    else if(c.tot2){ cls += ' p-Ferie'; sub = 'L2 ' + hhmm(c.tot2); }
     else if(c.info.work && fk && k>=fk && k<tk){ cls += ' miss'; sub = 'vuoto'; }
     else if(!c.info.work) cls += ' wk';
     if(k===tk) cls += ' now';
@@ -2513,6 +2627,231 @@ $('ocrBody').addEventListener('click', e=>{
     curMonth = m; renderAll(); toast(`Inseriti ${todo.length} ${todo.length===1?'giorno':'giorni'} dalla foto`);
   }
 });
+
+/* =========================== PARTE 3: helper =========================== */
+const ymd = dt => `${dt.getFullYear()}-${pad(dt.getMonth()+1)}-${pad(dt.getDate())}`;
+const hShort = min => { min = Math.round(min); const h = Math.floor(min/60), m = min%60; return m ? `${h}h ${pad(m)}m` : `${h}h`; };
+const NOME = 'Christophe';
+const j1 = () => (DB.settings.job1Name||'').trim() || 'Lavoro 1';
+const j2 = () => (DB.settings.job2Name||'').trim() || 'Lavoro 2';
+const hasJob2 = () => !!(DB.settings.job2Name||'').trim();
+
+/* =========================== AVVISI SUL SINGOLO GIORNO =========================== */
+/* Entrata media (giorni con orario "normale", senza turni speciali) per capire se un orario è strano */
+function avgEntry(exceptK){
+  const v = [];
+  for(const k of Object.keys(DB.days)){ if(k===exceptK) continue; const d = DB.days[k];
+    if(d.in && (!d.turno || d.turno==='Giorno')) v.push(toMin(d.in)); }
+  return v.length >= 3 ? v.reduce((a,b)=>a+b,0)/v.length : null;
+}
+function dayWarns(k, c){
+  const d = DB.days[k] || {}, w = [];
+  if(c.overnight && !(toMin(c.ds.out) < toMin(c.ds.in))) w.push({ lvl:'warn2', txt:"Attenzione, l'uscita è prima dell'entrata (conteggiato come turno notturno)" });
+  if(c.tot > 14*60) w.push({ lvl:'err', txt:`Totale molto alto (${fmt(c.tot)}), è giusto?` });
+  if(d.in && !d.okIn && (!d.turno || d.turno==='Giorno')){
+    const a = avgEntry(k);
+    if(a!=null && Math.abs(toMin(d.in) - a) > 120) w.push({ lvl:'warn2', txt:`Di solito entri alle ${toHHMM(a)}, qui ${d.in}: confermi?`, okin:true });
+  }
+  return w;
+}
+
+/* =========================== OGGI: ore fatte, uscita prevista, riepilogo serale =========================== */
+let talkSnooze = 0, talkOutOpen = false;
+function renderLive(){
+  const tk = nowKey(), d = DB.days[tk] || {}, c = calcDay(tk), lv = $('qLive');
+  if(!d.in){ lv.innerHTML = '<span class="muted">Non hai ancora timbrato l\'entrata di oggi.</span>'; return; }
+  const std = c.stdMin || (Number(DB.settings.std)||8)*60;
+  if(d.out){ lv.innerHTML = `Giornata finita: <b>${fmt(c.tot)}</b>${c.tot>=std?' <b class="pos">✓ ore complete</b>':` · mancavano <b class="neg">${fmt(std-c.tot)}</b>`}`; return; }
+  const ti = toMin(d.in), now = nowMin(); let el = (now - ti + 1440) % 1440;
+  const pausaFatta = (Number(d.pausa)||0) + (d.pIn ? (now - toMin(d.pIn) + 1440) % 1440 : 0);
+  const done = Math.max(0, el - pausaFatta), manca = Math.max(0, std - done);
+  const pausaPrev = Math.max(Number(d.pausa)||0, Number(DB.settings.pausa)||0);
+  const exitAt = (ti + std + pausaPrev) % 1440;
+  lv.innerHTML = `Entrato <b>${d.in}</b> · Hai fatto <b>${fmt(done)}</b> · ${manca ? `Ti mancano <b>${fmt(manca)}</b>` : `<b class="pos">${hShort(std)} completate ✓</b>`} · Puoi uscire alle <b>${toHHMM(exitAt)}</b>
+    <div class="bar"><div style="width:${Math.min(100, done/std*100)}%"></div></div>`;
+  $('qTot').textContent = fmt(done);
+}
+function renderTalk(){
+  if(talkOutOpen) return;                              // non ridisegnare mentre scrivi l'ora
+  const tk = nowKey(), d = DB.days[tk] || {}, c = calcDay(tk), t = $('qTalk');
+  const head = '<div class="talk-h">🌙 Riepilogo di oggi</div>';
+  if(d.in && d.out){
+    t.hidden = false;
+    t.innerHTML = head + (d.ok ? `<p>✅ Giornata confermata: <b>${d.in}–${d.out}</b>, totale <b>${fmt(c.tot)}</b>.</p>`
+      : `<p>Oggi sei entrato alle <b>${d.in}</b> e uscito alle <b>${d.out}</b>, totale <b>${fmt(c.tot)}</b>. Giusto?</p>
+         <div class="tbtns"><button class="btn pri" data-tk="ok">✅ Sì, corretto</button><button class="btn" data-tk="fix">✏️ Correggi</button></div>`);
+  } else if(d.in && !d.out){
+    const fine = toMin(c.ds.out);
+    if(talkSnooze > Date.now() || (fine!=null && nowMin() < fine && !(toMin(d.in) > fine))){ t.hidden = true; return; }
+    t.hidden = false;
+    t.innerHTML = head + `<p>Oggi sei entrato alle <b>${d.in}</b>, non hai ancora messo l'uscita. Sei ancora al lavoro?</p>
+      <div class="tbtns"><button class="btn" data-tk="still">👷 Sono ancora al lavoro</button><button class="btn pri" data-tk="out">🚪 Sono uscito alle…</button></div>`;
+  } else if(!d.in && d.out){
+    t.hidden = false;
+    t.innerHTML = head + `<p>Hai l'uscita alle <b>${d.out}</b> ma manca l'entrata di oggi.</p><div class="tbtns"><button class="btn pri" data-tk="fix">✏️ Inserisci l'entrata</button></div>`;
+  } else t.hidden = true;
+}
+$('qTalk').addEventListener('click', e=>{
+  const b = e.target.closest('[data-tk]'); if(!b) return; const a = b.dataset.tk, tk = nowKey();
+  if(a==='ok'){ setDay(tk, { ok:true }); renderTalk(); toast('Grazie! Giornata confermata'); }
+  else if(a==='fix') goDay(tk);
+  else if(a==='still'){ talkSnooze = Date.now() + 3600e3; renderTalk(); toast('Ok, te lo richiedo tra un\'ora'); }
+  else if(a==='out'){
+    talkOutOpen = true;
+    b.closest('.tbtns').outerHTML = `<div class="tout"><input class="fld" type="time" id="tOutT" value="${toHHMM(nowMin())}"><button class="btn pri" data-tk="saveout">Salva uscita</button><button class="btn" data-tk="cancel">Annulla</button></div>`;
+  }
+  else if(a==='cancel'){ talkOutOpen = false; renderTalk(); }
+  else if(a==='saveout'){
+    const v = $('tOutT').value; if(!v){ toast('Scrivi l\'ora di uscita'); return; }
+    if(isClosedKey(tk)){ toast(closedMsg); return; }
+    talkOutOpen = false; setDay(tk, { out:v });
+    const box = document.getElementById('d-'+tk); if(box) redrawDay(box);
+    refresh(); applyFilter(); toast(`Timbratura salvata alle ${v}`);
+  }
+});
+
+/* =========================== PREVISIONE FINE MESE =========================== */
+function renderForecast(r){
+  const n = new Date(), past = YEAR<n.getFullYear() || (YEAR===n.getFullYear() && curMonth<n.getMonth());
+  const future = YEAR>n.getFullYear() || (YEAR===n.getFullYear() && curMonth>n.getMonth());
+  const head = '<div class="ptop"><span class="t">🔮 Previsione fine mese</span></div>';
+  if(past){ const d = r.tot - r.goal; $('forecast').innerHTML = head + `<div class="pnote">Mese chiuso: hai fatto <b>${fmt(r.tot)}</b> su ${fmt(r.goal)} — ${d>=0?`<b class="pos">sopra di ${fmt(d)}</b>`:`<b class="neg">sotto di ${fmt(-d)}</b>`}.</div>`; return; }
+  if(future){ $('forecast').innerHTML = head + '<div class="pnote">La previsione parte quando il mese inizia.</div>'; return; }
+  const tk = nowKey(); let rem = 0;
+  for(let d=1; d<=daysIn(curMonth); d++){
+    const k = keyOf(curMonth,d), c = calcDay(k);
+    if(!c.info.work || ['Ferie','Malattia','Festivo'].includes(c.manual)) continue;
+    if(k>tk || (k===tk && c.stato!=='Completo')) rem++;
+  }
+  const avg = r.giorni ? r.tot/r.giorni : (Number(DB.settings.std)||8)*60;
+  const proj = r.tot + rem*avg, diff = proj - r.goal, need = rem ? Math.max(0, (r.goal - r.tot)/rem) : 0;
+  $('forecast').innerHTML = head + `
+    <div class="ctr">
+      <div><span>Media al giorno</span><b>${fmt(avg)}</b><small>${r.giorni?`su ${r.giorni} giorni`:'stimata'}</small></div>
+      <div><span>Previsione</span><b>~${hShort(proj)}</b><small>a fine mese</small></div>
+      <div><span>${diff<0?'Ti mancano':'Sei sopra di'}</span><b class="${diff<0?'neg':'pos'}">${fmt(Math.abs(diff))}</b><small>vs obiettivo</small></div>
+    </div>
+    <div class="pnote">Se continui così, a fine mese farai circa <b>${fmt(proj)}</b> (${rem} giorni lavorativi rimasti).
+      ${r.tot>=r.goal ? '<b class="pos">🎉 Obiettivo già raggiunto!</b>' : rem ? `💡 Per arrivare all'obiettivo ti bastano <b>${fmt(need)}</b> al giorno.` : ''}</div>`;
+}
+
+/* =========================== IL TUO RIPOSO (salute) =========================== */
+function renderHealth(){
+  const tk = nowKey(), worked = k => { const c = calcDay(k), d = DB.days[k]||{}; return (c.tot + c.tot2) > 0 || !!d.in || !!d.in2; };
+  const hours = k => { const c = calcDay(k); return c.tot + c.tot2; };
+  const first = new Date(YEAR,curMonth,1), last = new Date(YEAR,curMonth,daysIn(curMonth));
+  // settimane lunedì–domenica che toccano il mese
+  const start = new Date(first); start.setDate(1 - ((first.getDay()+6)%7));
+  const weeks = [];
+  for(let w = new Date(start); w <= last; w.setDate(w.getDate()+7)){
+    let tot = 0; const from = new Date(w), to = new Date(w); to.setDate(to.getDate()+6);
+    for(let i=0; i<7; i++){ const dd = new Date(w); dd.setDate(w.getDate()+i); tot += hours(ymd(dd)); }
+    weeks.push({ from, to, tot, cur: ymd(from) <= tk && tk <= ymd(to) });
+  }
+  // giorni di fila senza riposo (anche a cavallo del mese precedente)
+  let run = 0, runFrom = null, worst = null;
+  const s0 = new Date(first); s0.setDate(s0.getDate()-6);
+  for(let dt = new Date(s0); dt <= last && ymd(dt) <= tk; dt.setDate(dt.getDate()+1)){
+    const k = ymd(dt);
+    if(worked(k)){ run++; if(run===1) runFrom = k; if(run>=7 && ymd(dt) >= ymd(first) && (!worst || run>worst.n)) worst = { n:run, from:runFrom, to:k }; }
+    else run = 0;
+  }
+  let streak = 0; { const dt = new Date(); if(!worked(ymd(dt))) dt.setDate(dt.getDate()-1); while(worked(ymd(dt)) && streak<60){ streak++; dt.setDate(dt.getDate()-1); } }
+  let riposi = 0; for(let d=1; d<=daysIn(curMonth); d++){ const k = keyOf(curMonth,d); if(k<=tk && !worked(k)) riposi++; }
+  const lab = k => { const [,m,d] = k.split('-'); return `${+d} ${MESI_B[+m-1].toLowerCase()}`; };
+  const heavy = weeks.filter(w=>w.tot > 48*60), cw = weeks.find(w=>w.cur);
+  const msgs = [];
+  heavy.forEach(w=>msgs.push(`<div class="hmsg warn">⚠️ Settimana pesante (${lab(ymd(w.from))} – ${lab(ymd(w.to))}): <b>${hShort(w.tot)}</b>, oltre 48h</div>`));
+  if(worst) msgs.push(`<div class="hmsg bad">🛑 Hai lavorato <b>${worst.n} giorni di fila</b> (dal ${lab(worst.from)} al ${lab(worst.to)}): prenditi un riposo</div>`);
+  if(!msgs.length) msgs.push(`<div class="hmsg ok">✅ Bravo, ${cw?'questa settimana':'questo mese'} sei in regola</div>`);
+  $('health').innerHTML = `<div class="ptop"><span class="t">⚕️ Il tuo riposo</span></div>
+    <div class="ctr">
+      <div><span>Ore settimana</span><b class="${cw&&cw.tot>48*60?'neg':''}">${cw?hShort(cw.tot):'—'}</b><small>limite 48h</small></div>
+      <div><span>Giorni di fila</span><b class="${streak>=7?'neg':''}">${streak}</b><small>fino a oggi</small></div>
+      <div><span>Giorni di riposo</span><b>${riposi}</b><small>a ${mLow()} finora</small></div>
+    </div>${msgs.join('')}`;
+}
+
+/* =========================== DUE LAVORI =========================== */
+function jobSelect(data){
+  const v = data.job || '1';
+  return `<select class="fld sel jobsel" data-f="job"><option value="1" ${v==='1'?'selected':''}>${esc(j1())}</option><option value="2" ${v==='2'?'selected':''}>${esc(j2())}</option><option value="both" ${v==='both'?'selected':''}>Entrambi</option></select>`;
+}
+function jobBlock(data){
+  if(!hasJob2()) return '';
+  const show2 = ['2','both'].includes(data.job);
+  return `<div class="jobrow"><span class="lab">💼 Lavoro del giorno</span>${jobSelect(data)}</div>` + (show2 ? `
+    <div class="job2box"><div class="lab">💼 ${esc(j2())}</div>
+      <div class="g3j">
+        <div><span class="lab">Entrata</span><input class="fld" type="time" data-f="in2" value="${data.in2||''}"></div>
+        <div><span class="lab">Uscita</span><input class="fld" type="time" data-f="out2" value="${data.out2||''}"></div>
+        <div><span class="lab">Pausa</span><input class="fld" type="number" min="0" inputmode="numeric" data-f="pausa2" value="${data.pausa2??''}" placeholder="0"></div>
+      </div><div class="tot2 c-tot2"></div></div>` : '');
+}
+const j2in = (data, f) => hasJob2() && ['2','both'].includes(data.job)
+  ? `<input class="fld ${f==='pausa2'?'p':'t'} j2" ${f==='pausa2'?'type="number" min="0" placeholder="0"':'type="time"'} data-f="${f}" value="${data[f]??''}" title="${esc(j2())}">` : '';
+function renderJobs(r){
+  const el = $('jobs'); el.hidden = !hasJob2(); if(!hasJob2()) return;
+  el.innerHTML = `<div class="ptop"><span class="t">💼 Due lavori</span><span class="n">${MESI[curMonth]}</span></div>
+    <div class="ctr">
+      <div><span>${esc(j1())}</span><b>${fmt(r.tot)}</b><small>${r.giorni} giorni</small></div>
+      <div class="j2c"><span>${esc(j2())}</span><b>${fmt(r.tot2)}</b><small>${r.giorni2} giorni</small></div>
+      <div><span>Ore totali</span><b>${fmt(r.tot + r.tot2)}</b><small>i due lavori</small></div>
+    </div>
+    <div class="pnote">Straordinario, banca ore e stipendio stimato riguardano solo <b>${esc(j1())}</b>.</div>`;
+}
+
+/* =========================== MESSAGGIO PER IL CAPO =========================== */
+function capoText(m){
+  const r = monthStats(m), gg = n => String(n).replace('.',',');
+  let t = `Ciao, a ${MESI[m]} ho fatto ${hShort(r.ord)} di ordinario + ${hShort(r.str)} di straordinario. Totale ${hShort(r.tot)}.`;
+  t += ` Ferie usate: ${gg(r.ferie)}, Malattia: ${r.malattia}`;
+  if(r.permMin) t += `, Permessi: ${hShort(r.permMin)}`;
+  t += '.';
+  if(r.km) t += ` Trasferte: ${kmF(r.km)} km.`;
+  if(r.incompleti) t += ` (Devo ancora completare ${r.incompleti} ${r.incompleti===1?'giorno':'giorni'}.)`;
+  return t + `\nGrazie, ${NOME}`;
+}
+function openMsgModal(title, text){
+  $('msgTitle').textContent = title; $('msgTxt').value = text; $('msgTxt').readOnly = true;
+  $('msgEdit').textContent = '✏️ Modifica testo'; $('msgShare').hidden = !navigator.share; $('msgModal').classList.add('on');
+}
+$('bCapo').onclick = ()=>openMsgModal(`💬 Messaggio per il capo · ${MESI[curMonth]}`, capoText(curMonth));
+$('msgEdit').onclick = ()=>{ const t = $('msgTxt'); t.readOnly = !t.readOnly; $('msgEdit').textContent = t.readOnly ? '✏️ Modifica testo' : '✓ Fatto'; if(!t.readOnly) t.focus(); };
+$('msgCopy').onclick = async ()=>{ const t = $('msgTxt'); try{ await navigator.clipboard.writeText(t.value); }catch(e){ t.readOnly=false; t.select(); document.execCommand('copy'); } toast('Messaggio copiato'); };
+$('msgShare').onclick = ()=>navigator.share({ text: $('msgTxt').value }).catch(()=>{});
+
+/* =========================== SCAMBIO TURNI =========================== */
+const SW_STATI = ['In attesa','Accettata','Rifiutata'];
+let swKey = null;
+const dLab = k => { const [y,m,d] = k.split('-'); return `${+d} ${MESI[+m-1].toLowerCase()}`; };
+function swapText(){
+  const chi = $('swChi').value.trim(), mot = $('swMot').value.trim(), alt = $('swAlt').value;
+  return `Ciao${chi?' '+chi:''}, il ${dLab(swKey)} non posso${mot?' ('+mot+')':''}, ${chi?'puoi':'qualcuno può'} coprirmi?`
+    + (alt ? ` Faccio cambio il ${dLab(alt)} se vuoi.` : '') + `\nGrazie, ${NOME}`;
+}
+function openSwap(k){
+  swKey = k; $('swTitle').textContent = `🔁 Chiedi cambio · ${dLab(k)}`;
+  $('swChi').value = ''; $('swMot').value = ''; $('swAlt').value = ''; $('swTxt').value = swapText();
+  $('swShare').hidden = !navigator.share; $('swapModal').classList.add('on');
+}
+['swChi','swMot','swAlt'].forEach(id=>$(id).addEventListener('input', ()=>{ $('swTxt').value = swapText(); }));
+$('swCopy').onclick = async ()=>{ try{ await navigator.clipboard.writeText($('swTxt').value); toast('Messaggio copiato'); }catch(e){ $('swTxt').select(); document.execCommand('copy'); toast('Messaggio copiato'); } };
+$('swShare').onclick = ()=>navigator.share({ text: $('swTxt').value }).catch(()=>{});
+$('swSave').onclick = ()=>{
+  DB.swaps.push({ id: Date.now(), k: swKey, chi: $('swChi').value.trim(), motivo: $('swMot').value.trim(), alt: $('swAlt').value, stato:'In attesa', msg: $('swTxt').value });
+  save(); $('swapModal').classList.remove('on'); renderSwaps(); toast('Richiesta salvata in "Richieste di cambio"');
+};
+function renderSwaps(){
+  const L = [...DB.swaps].sort((a,b)=>a.k<b.k?1:-1);
+  $('swList').innerHTML = L.length ? L.map(s=>`<div class="swi s-${s.stato.replace(' ','')}">
+      <div><b>${dLab(s.k)}${s.alt?` ↔ ${dLab(s.alt)}`:''}</b><small>${s.chi?'con '+esc(s.chi):'a chiunque'}${s.motivo?' · '+esc(s.motivo):''}</small></div>
+      <select class="fld sel" data-sw="${s.id}">${SW_STATI.map(x=>`<option ${x===s.stato?'selected':''}>${x}</option>`).join('')}</select>
+      <button class="ib" data-swdel="${s.id}" title="Elimina">${svg('reset')}</button></div>`).join('')
+    : '<div class="muted">Nessuna richiesta. Usa «🔁 Chiedi cambio» su un giorno per prepararne una.</div>';
+}
+$('swList').addEventListener('change', e=>{ const id = +e.target.dataset.sw; if(!id) return; const s = DB.swaps.find(x=>x.id===id); if(s){ s.stato = e.target.value; save(); renderSwaps(); toast(`Richiesta: ${s.stato}`); } });
+$('swList').addEventListener('click', e=>{ const b = e.target.closest('[data-swdel]'); if(!b) return; if(!confirm('Eliminare questa richiesta?')) return; DB.swaps = DB.swaps.filter(x=>x.id!==+b.dataset.swdel); save(); renderSwaps(); });
 
 /* Toast */
 let tt;
