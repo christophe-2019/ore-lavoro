@@ -12,7 +12,7 @@
 <link rel="icon" type="image/png" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;600;700;800&family=Sora:wght@600;700;800&display=swap" rel="stylesheet">
 <style>
 /* ===================== PALETTE & BASE ===================== */
 :root{
@@ -391,6 +391,166 @@ button.chip-save:disabled{opacity:.45;cursor:default}
 [data-theme=dark] #yTable tbody tr:hover td{background:var(--field)}
 [data-theme=dark] .fld.sel{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23E5E7EB' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")}
 [data-theme=dark] .fld:focus,[data-theme=dark] .sign textarea:focus{background:var(--card)}
+
+/* =====================================================================
+   GRAFICA "AZZURRA" (v6) – sostituisce colori e forme della grafica precedente
+   ===================================================================== */
+:root{
+  --surface:#EAF6FF; --card:#FFFFFF; --ink:#0A2A4D; --muted:#5A7A9B; --line:#CDE8FF;
+  --field:#F3FAFF; --field-h:#E3F2FF; --blue:#0077FF; --blue-d:#0057C8; --cyan:#00C2FF; --teal:#00B8A6;
+  --success:#16A34A; --success-soft:#D9F5EE; --beige:#F6FBFF; --today:#D6F0FF;
+  --blue-soft:#D6F0FF; --sky:#0077FF; --sky-soft:#D6F0FF; --amber-soft:#FFF0D1;
+  --shadow:0 10px 30px -18px rgba(0,87,200,.35);
+}
+html,body{font-family:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif}
+h1,h2,h3,.disp,.kpi .v,.wk .v,.totbox .v,.qclock,.qdate,.dtitle,.sigline .n,.lname{font-family:'Sora','Manrope',sans-serif;letter-spacing:-.02em}
+::selection{background:#0077FF;color:#fff}
+::-webkit-scrollbar{width:9px;height:9px} ::-webkit-scrollbar-thumb{background:#9ED4FF;border-radius:999px} ::-webkit-scrollbar-track{background:transparent}
+
+/* Header */
+header{background:rgba(255,255,255,.94);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:12px}
+.avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#0077FF,#00C2FF);color:#fff;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;font-size:15px;box-shadow:0 6px 16px -6px rgba(0,119,255,.6);flex-shrink:0}
+.bname{font-weight:800;font-size:16px;letter-spacing:.06em}
+.bsub{font-size:12.5px;color:var(--muted);font-weight:600}
+.selwrap select{background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+.selwrap.dark select{background:var(--blue-soft);color:var(--blue);border-color:var(--blue-soft)}
+.selwrap.dark svg{color:var(--blue)}
+.chip-save{background:#fff;border:1.5px solid var(--line);color:var(--ink);font-weight:700}
+.chip-save i{background:#10B981;animation:pulseDot 1.8s ease-in-out infinite}
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.7}}
+.warn{background:#FFF4E5;color:#B45309;border:1.5px solid #FBD9A9}
+.mchips button{background:#fff;border:1.5px solid var(--line);color:var(--muted);font-weight:700}
+.mchips button:hover{border-color:var(--blue);color:var(--blue);background:#fff}
+.mchips button.on{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 6px 14px -6px rgba(0,119,255,.7)}
+
+/* Hero */
+.hero{position:relative;margin:18px 0 6px;border-radius:26px;overflow:hidden;color:#fff;
+  background:linear-gradient(135deg,#0077FF 0%,#0A8BFF 45%,#00C2FF 100%);box-shadow:0 24px 44px -22px rgba(0,119,255,.7);animation:rise .45s cubic-bezier(.22,1,.36,1) both}
+.hero-in{display:flex;flex-direction:column;gap:18px;padding:22px 20px 58px;position:relative;z-index:1}
+@media(min-width:768px){.hero-in{flex-direction:row;justify-content:space-between;align-items:center;padding:28px 30px 64px}}
+.hk{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;opacity:.85}
+.hero h1{font-size:clamp(2rem,7.5vw,2.9rem);font-weight:800;line-height:1.05;margin-top:8px}
+.htot{font-size:16px;font-weight:700;margin-top:10px}
+.htot b{font-family:'Sora',sans-serif;font-size:26px;font-weight:800}
+.hsub{font-size:13px;opacity:.88;margin-top:6px;line-height:1.5;font-weight:600}
+.hchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.hchips span{background:rgba(255,255,255,.2);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:800}
+.hero-side{display:flex;align-items:center;gap:16px}
+.ring{position:relative;width:124px;height:124px;flex-shrink:0}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .rb{fill:rgba(255,255,255,.12);stroke:rgba(255,255,255,.28);stroke-width:9}
+.ring .ra{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;transition:stroke-dasharray .6s cubic-bezier(.22,1,.36,1)}
+.ring .rt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.ring .rt b{font-family:'Sora',sans-serif;font-size:27px;font-weight:800;line-height:1}
+.ring .rt span{font-size:9px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.9;line-height:1.35;margin-top:4px}
+.hboxes{display:grid;gap:10px}
+.hboxes div{background:rgba(255,255,255,.18);border-radius:16px;padding:10px 16px;min-width:126px}
+.hboxes span{display:block;font-size:12px;font-weight:700;opacity:.9}
+.hboxes b{font-family:'Sora',sans-serif;font-size:19px;font-weight:800}
+.wave{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:48px}
+.wave path{fill:var(--surface)}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+
+/* Schede e card */
+.card{border:1.5px solid #DDEFFF;box-shadow:var(--shadow);border-radius:20px}
+.seg{background:#fff;border:1.5px solid var(--line)}
+.seg button{color:var(--muted)}
+.seg button.on{background:var(--blue);color:#fff;box-shadow:0 6px 14px -6px rgba(0,119,255,.7)}
+.sec h2{font-size:clamp(1.35rem,4.6vw,1.6rem);font-weight:800}
+.kpi{border-top:5px solid var(--blue);transition:transform .15s}
+.kpi:hover{transform:translateY(-2px)}
+.grid>.kpi:nth-child(6n+2){border-top-color:var(--cyan)} .grid>.kpi:nth-child(6n+3){border-top-color:#FF8A00}
+.grid>.kpi:nth-child(6n+4){border-top-color:#8B5CF6} .grid>.kpi:nth-child(6n+5){border-top-color:var(--teal)} .grid>.kpi:nth-child(6n+6){border-top-color:#16A34A}
+.ico,.ico.blue,.ico.green,.ico.sky,.ico.orange,.ico.purple,.ico.amber{width:40px;height:40px;border-radius:12px;background:var(--blue-soft);color:var(--blue)}
+.ico.red{border-radius:12px}
+.kpi .l{font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.kpi .v{font-weight:800}
+.kpi .h{color:var(--muted);font-weight:600}
+.strip{color:var(--muted);font-weight:600}
+.bar{background:#E3F2FF}
+.bar>div{background:linear-gradient(90deg,#0077FF,#00C2FF)}
+.bar.purple>div{background:linear-gradient(90deg,#8B5CF6,#C084FC)}
+.progress .bar{overflow:visible;height:10px}
+.progress .bar>div{position:relative;min-width:10px}
+.progress .bar>div::after{content:'';position:absolute;right:-8px;top:50%;width:16px;height:16px;border-radius:50%;background:var(--blue);border:3px solid #fff;transform:translateY(-50%);box-shadow:0 2px 8px rgba(0,119,255,.5)}
+.ptop .t{font-family:'Sora',sans-serif;font-size:17px;font-weight:800}
+.ptop .n b:last-child{font-family:'Sora',sans-serif;font-size:26px;color:var(--blue)}
+
+/* Pulsanti */
+.btn{border-radius:999px;border:1.5px solid var(--line);color:var(--blue-d);background:#fff;box-shadow:0 6px 18px -14px rgba(0,87,200,.6);transition:transform .15s,background .15s}
+.btn:hover{background:#F3FAFF;border-color:var(--blue);transform:translateY(-1px)}
+.btn.pri{background:var(--blue);border-color:var(--blue);color:#fff;box-shadow:0 10px 22px -12px rgba(0,119,255,.9)}
+.btn.pri:hover{background:var(--blue-d)}
+#bPdf,#bSharePdf,.btn.green{background:var(--teal);border-color:var(--teal);color:#fff}
+#bPdf:hover,#bSharePdf:hover,.btn.green:hover{background:#009B8C}
+.btn.dan{color:#E11D48;border-color:#FBCFD8}
+.btn.dan:hover{border-color:#FB7185;background:#FFF5F7}
+.dbtn{background:#fff;border:1.5px solid var(--line);color:var(--blue-d)}
+.dbtn:hover{border-color:var(--blue);background:#F3FAFF}
+.remind{background:#FFF4E5;color:#B45309;border:1.5px solid #FBD9A9}
+.remind button{background:var(--blue)}
+.quick .qtimes>div{background:#F3FAFF;border:1.5px solid #DDEFFF}
+
+/* Campi */
+.fld{background:#fff;border:1.5px solid var(--line);border-radius:12px;color:var(--ink)}
+.fld:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,119,255,.15);background:#fff}
+.fld.missing{background:#FFF8EC;border-color:#FBC97A}
+.fld::placeholder,.search::placeholder{color:#8FAECF}
+.lab{font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.search{border:1.5px solid var(--line)}
+.search:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,119,255,.15)}
+.sign textarea{background:#fff;border:1.5px solid var(--line)}
+.sign textarea:focus{border-color:var(--blue);box-shadow:0 0 0 4px rgba(0,119,255,.15)}
+.sw{background:#F3FAFF;border:1.5px solid #DDEFFF}
+.sw input{accent-color:#0077FF}
+.filters button{border:1.5px solid var(--line);color:var(--muted)}
+.filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+
+/* Giorni */
+.dhead{align-items:center;gap:12px}
+.dnum{width:46px;height:46px;border-radius:50%;background:var(--blue-soft);color:var(--blue);display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;font-size:17px;flex-shrink:0}
+.day.today{border-left:0;background:#DDF0FF;border-color:#9ED4FF}
+.day.today .dnum{background:var(--blue);color:#fff}
+.oggi{background:var(--blue);letter-spacing:.08em;text-transform:uppercase;font-size:10px}
+.totbox .v{color:var(--blue)}
+tr.today td{background:#E3F2FF}
+tr.today td:first-child{box-shadow:inset 4px 0 0 var(--blue)}
+th{background:#F3FAFF;color:var(--blue-d);text-transform:uppercase;letter-spacing:.08em;font-size:11.5px;border-bottom:2px solid var(--blue)}
+td{border-bottom-color:#E3F2FF}
+.ib{background:#fff;border:1.5px solid var(--line);color:var(--blue-d)}
+.ib:hover{border-color:var(--blue);background:#F3FAFF}
+.p-Completo{background:var(--success-soft);color:#0F766E;border:1px solid #A7E6D7}
+.pill{padding:4px 11px}
+.chk{background:#F3FAFF}
+.chart .b{background:linear-gradient(180deg,#00C2FF,#0077FF)}
+.chart .b .st{background:#00B8A6}
+.chart .col.on .b{background:linear-gradient(180deg,#0057C8,#0A2A4D)}
+.cal .c{background:#F3FAFF;border:1.5px solid #E3F2FF}
+.cal .c.now{outline-color:var(--blue)}
+.mbtns .btn{background:#F3FAFF}
+.mbtns .btn.pri{background:var(--blue)}
+.wk .v{color:var(--ink)}
+.foot{color:var(--blue-d)}
+
+/* Tema scuro con la stessa palette */
+[data-theme=dark]{--surface:#061426;--card:#0D2138;--ink:#EAF6FF;--muted:#8FAECF;--line:#1B3A5C;--field:#12304F;--field-h:#18406A;
+  --blue-soft:#12345A;--beige:#0B1C31;--today:#103254;--success-soft:#0F3A33}
+[data-theme=dark] header{background:rgba(6,20,38,.92)}
+[data-theme=dark] .card,[data-theme=dark] .btn,[data-theme=dark] .seg,[data-theme=dark] .fld,[data-theme=dark] .dbtn,[data-theme=dark] .ib,
+[data-theme=dark] .chip-save,[data-theme=dark] .selwrap select,[data-theme=dark] .mchips button,[data-theme=dark] .filters button,[data-theme=dark] .search,
+[data-theme=dark] .sign textarea{background:var(--card);border-color:var(--line);color:var(--ink)}
+[data-theme=dark] .btn,[data-theme=dark] .dbtn,[data-theme=dark] .ib{color:#9ED4FF}
+[data-theme=dark] .btn.pri,[data-theme=dark] .seg button.on,[data-theme=dark] .mchips button.on,[data-theme=dark] .filters button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+[data-theme=dark] #bPdf,[data-theme=dark] #bSharePdf,[data-theme=dark] .btn.green{background:var(--teal);border-color:var(--teal);color:#fff}
+[data-theme=dark] .selwrap.dark select{background:var(--blue-soft);color:#9ED4FF}
+[data-theme=dark] .selwrap.dark svg{color:#9ED4FF}
+[data-theme=dark] th{background:#0A1B2F;color:#9ED4FF}
+[data-theme=dark] .day.today{background:#103254;border-color:#1E5A92}
+[data-theme=dark] .quick .qtimes>div,[data-theme=dark] .sw,[data-theme=dark] .chk,[data-theme=dark] .cal .c,[data-theme=dark] .mbtns .btn{background:var(--field);border-color:var(--line)}
+[data-theme=dark] .warn,[data-theme=dark] .remind{background:#33260B;border-color:#5C4510;color:#FBBF24}
+[data-theme=dark] .hero{background:linear-gradient(135deg,#0057C8 0%,#0077FF 55%,#00A6E0 100%)}
+[data-theme=dark] .bar{background:#18406A}
 </style>
 </head>
 <body>
@@ -399,10 +559,9 @@ button.chip-save:disabled{opacity:.45;cursor:default}
 <header>
   <div class="wrap">
     <div class="htop">
-      <div>
-        <div class="kicker" id="hKicker">Ore lavoro</div>
-        <h1 class="hname">ASSI CHRISTOPHE</h1>
-        <div class="hmonth" id="hMonth"></div>
+      <div class="brand">
+        <div class="avatar">AC</div>
+        <div><div class="bname">ASSI CHRISTOPHE</div><div class="bsub" id="hKicker">Ore lavoro</div></div>
       </div>
       <div class="hctrl">
         <div class="selwrap">
@@ -425,6 +584,25 @@ button.chip-save:disabled{opacity:.45;cursor:default}
 </header>
 
 <main class="wrap">
+  <!-- Riepilogo del mese (hero) -->
+  <section class="hero">
+    <div class="hero-in">
+      <div class="hero-txt">
+        <div class="hk">Riepilogo mese</div>
+        <h1 id="hMonth">—</h1>
+        <div class="htot">Ore totali: <b id="heroTot">—</b></div>
+        <div class="hsub" id="heroSub"></div>
+        <div class="hchips" id="heroChips"></div>
+      </div>
+      <div class="hero-side">
+        <div class="ring"><svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="rb"/><circle cx="60" cy="60" r="52" class="ra" id="ringArc"/></svg>
+          <div class="rt"><b id="ringPct">0%</b><span>Obiettivo<br>mese</span></div></div>
+        <div class="hboxes"><div><span>Obiettivo</span><b id="heroGoal">—</b></div><div><span>Mancano</span><b id="heroLeft">—</b></div></div>
+      </div>
+    </div>
+    <svg class="wave" viewBox="0 0 1200 80" preserveAspectRatio="none"><path d="M0,42 C180,86 380,4 600,32 C820,60 1010,6 1200,38 L1200,80 L0,80 Z"/></svg>
+  </section>
+
   <div class="tabsrow">
     <div class="seg" id="seg">
       <button data-view="mese" class="on">Mese</button>
@@ -1009,7 +1187,7 @@ function balanceHTML(Y){
             `anno: ${Y.bp}${Y.bpEuro!=null?' ('+euro(Y.bpEuro)+')':''} · giorni da ${s.bpMin||6}h in su${num(s.bpVal)==null?' · valore in Impostazioni':''}`);
 }
 function renderHeader(Y){
-  $('hKicker').textContent = `Ore lavoro ${YEAR}`;
+  $('hKicker').textContent = `Ore lavoro · Anno ${YEAR}`;
   $('hMonth').textContent = `${MESI[curMonth]} ${YEAR}`;
   document.title = `Ore Lavoro ${YEAR} – ASSI CHRISTOPHE`;
   $('mSel').value = curMonth; $('ySel').value = YEAR;
@@ -1021,6 +1199,17 @@ function renderHeader(Y){
 }
 
 /* Promemoria: uscite dimenticate */
+/* Riquadro blu in alto: riepilogo del mese */
+function renderHero(Y){
+  const r = Y.months[curMonth], pct = r.goal ? Math.min(100, r.tot/r.goal*100) : 0, manca = Math.max(0, r.goal - r.tot);
+  $('heroTot').textContent = fmt(r.tot);
+  $('heroSub').textContent = `Banca ore ${fmtS(bancaUntil(curMonth))} · ${r.workdays} giorni lavorativi · Totale = Uscita − Entrata − Pausa`;
+  $('heroChips').innerHTML = [`${r.giorni} ${r.giorni===1?'giorno lavorato':'giorni lavorati'}`, `${fmt(r.str)} straordinario`,
+    `Media ${fmt(r.media)}`, r.bp ? `${r.bp} buoni pasto` : '', DB.closed[ck()] ? 'Mese chiuso' : ''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+  const C = 2*Math.PI*52; $('ringArc').style.strokeDasharray = `${C*pct/100} ${C}`;
+  $('ringPct').textContent = Math.round(pct)+'%';
+  $('heroGoal').textContent = fmt(r.goal); $('heroLeft').textContent = fmt(manca);
+}
 function renderReminder(){
   const tk = nowKey(), t = DB.days[tk] || {}, items = [];
   const after = toMin(dayStd(dayInfo(tk)).out);
@@ -1135,7 +1324,7 @@ function subLabel(info, short){
 function cardHTML(d){
   const k = keyOf(curMonth,d), data = DB.days[k]||{}, info = dayInfo(k), isT = k===nowKey();
   return `<div class="card day ${info.we||info.hol?'we':''} ${isT?'today':''}" data-k="${k}" id="d-${k}">
-    <div class="dhead"><div><div class="dtitle">${d} ${mLow()} ${isT?'<span class="oggi">Oggi</span>':''}</div>
+    <div class="dhead"><div class="dnum">${d}</div><div style="flex:1;min-width:0"><div class="dtitle">${d} ${mLow()} ${isT?'<span class="oggi">Oggi</span>':''}</div>
       <div class="dsub">${subLabel(info)}</div></div><span class="c-pill"></span></div>
     <div class="g2">
       <div><span class="lab">Entrata</span><input class="fld" type="time" data-f="in" value="${data.in||''}"></div>
@@ -1303,7 +1492,7 @@ function renderStats(){
 /* Ricalcola tutto tranne la lista giorni */
 function refresh(){
   const Y = yearStats();
-  renderHeader(Y); renderReminder(); renderQuick(); renderDash(Y); renderChecks(); renderCalendar(); renderWeeks(); renderPayslip(Y);
+  renderHeader(Y); renderHero(Y); renderReminder(); renderQuick(); renderDash(Y); renderChecks(); renderCalendar(); renderWeeks(); renderPayslip(Y);
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
   updUndo();
   renderFilters(); renderDaysFoot(Y.months[curMonth]); renderSign(Y); renderYear(Y);
