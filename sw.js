@@ -1,7 +1,7 @@
 /* Service worker – Ore Lavoro
    Fa funzionare l'app anche senza internet e la rende installabile.
    Quando carichi una nuova versione dell'app, cambia il numero qui sotto (v1 → v2). */
-const CACHE = 'ore-lavoro-v3';
+const CACHE = 'ore-lavoro-v4';
 const ASSETS = ['./', './index.html', './manifest.webmanifest',
   './icons/icon-192.png', './icons/icon-512.png', './icons/maskable-512.png', './icons/apple-touch-icon.png'];
 

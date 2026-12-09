@@ -572,6 +572,53 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
 .hk2{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
 #impTxt{font-family:ui-monospace,Menlo,monospace}
 [data-theme=dark] .ctr div{background:var(--field);border-color:var(--line)}
+
+/* ===================== v8: turni, diario, stipendio, storico, foto ===================== */
+.fld.diary{height:auto;min-height:74px;border-radius:14px;padding:10px 14px;resize:vertical;line-height:1.45;font-size:15px;font-weight:500}
+.diary-box{margin-top:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.tag{border:1.5px solid var(--line);background:#fff;color:var(--muted);border-radius:999px;padding:6px 11px;font-size:12.5px;font-weight:700}
+.tag.on{background:var(--blue);border-color:var(--blue);color:#fff}
+.prev{font-size:12.5px;color:var(--muted);margin-top:8px;font-weight:600;line-height:1.45}
+.prev b{color:var(--ink);font-weight:800} .prev b.pos{color:var(--success)} .prev b.neg{color:#E11D48}
+td .prev{margin-top:4px;font-size:11.5px;white-space:normal;max-width:170px}
+.notebtn{max-width:170px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border:1.5px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;font-size:13px;font-weight:600;color:var(--ink)}
+.notebtn:hover{border-color:var(--blue)}
+.fld.turno{font-weight:700}
+td .fld.turno{width:130px}
+.day.t-Giorno{border-left:6px solid #0077FF} .day.t-Mattina{border-left:6px solid #F59E0B} .day.t-Pomeriggio{border-left:6px solid #EA580C}
+.day.t-Notte{border-left:6px solid #6D28D9} .day.t-Riposo{border-left:6px solid #94A3B8}
+tr.t-Giorno td:first-child{box-shadow:inset 5px 0 0 #0077FF} tr.t-Mattina td:first-child{box-shadow:inset 5px 0 0 #F59E0B}
+tr.t-Pomeriggio td:first-child{box-shadow:inset 5px 0 0 #EA580C} tr.t-Notte td:first-child{box-shadow:inset 5px 0 0 #6D28D9} tr.t-Riposo td:first-child{box-shadow:inset 5px 0 0 #94A3B8}
+.t-Giorno .fld.turno{background:#D6F0FF;color:#0057C8;border-color:#9ED4FF} .t-Mattina .fld.turno{background:#FFF4D6;color:#B45309;border-color:#FCD98A}
+.t-Pomeriggio .fld.turno{background:#FFE8D6;color:#C2410C;border-color:#FDBA8C} .t-Notte .fld.turno{background:#EDE7FF;color:#5B21B6;border-color:#C4B5FD}
+.t-Riposo .fld.turno{background:#EEF2F6;color:#475569;border-color:#CBD5E1}
+.wrow.t-Mattina .wd{color:#B45309} .wrow.t-Pomeriggio .wd{color:#C2410C} .wrow.t-Notte .wd{color:#5B21B6}
+.ctr.ctr2{grid-template-columns:1fr 1fr}
+.sal{display:grid;gap:6px;margin-top:12px}
+.sal div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;font-weight:600;padding:9px 12px;border-radius:12px;background:#F3FAFF;border:1.5px solid #E3F2FF}
+.sal div b{font-family:'Sora',sans-serif;white-space:nowrap}
+.sal .tot{background:var(--blue);border-color:var(--blue);color:#fff}
+.objrow{margin:10px 0 6px} .objrow .fld{max-width:200px}
+.psl{margin-top:6px}
+.logi{display:grid;grid-template-columns:70px 1fr;gap:2px 10px;padding:10px 0;border-bottom:1px solid #E3F2FF;font-size:13.5px}
+.logi:last-child{border-bottom:0}
+.logi small{grid-column:2;color:var(--muted);font-size:12px}
+.ocr-warn{background:#FFF4E5;border:1.5px solid #FBD9A9;color:#B45309;border-radius:12px;padding:10px 12px;font-size:13px;margin-top:12px;line-height:1.45}
+.ocr-rows{display:grid;gap:8px;margin:12px 0}
+.ocr-row{display:grid;grid-template-columns:26px 74px 1fr 1fr;gap:8px;align-items:center}
+.ocr-h span{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ocr-row .fld{height:42px;font-size:15px;padding:0 10px}
+.ocr-row .fld[readonly]{background:#F3FAFF}
+.ocr-row.unsure .fld{border-color:#FB923C;background:#FFF8EC}
+.ocr-row input[type=checkbox]{width:20px;height:20px;accent-color:#0077FF}
+.ocr-raw-d summary{font-size:13px;color:var(--muted);cursor:pointer;margin-top:12px}
+#dyTxt{font-family:inherit;font-size:15px;min-height:140px;background:#fff;border:1.5px solid var(--line)}
+[data-theme=dark] .tag,[data-theme=dark] .notebtn,[data-theme=dark] #dyTxt{background:var(--card);border-color:var(--line);color:var(--ink)}
+[data-theme=dark] .tag.on{background:var(--blue);color:#fff}
+[data-theme=dark] .sal div,[data-theme=dark] .ocr-row .fld[readonly]{background:var(--field);border-color:var(--line)}
+[data-theme=dark] .sal .tot{background:var(--blue)}
+[data-theme=dark] .logi{border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -658,7 +705,7 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
       <div class="qbtns2">
         <button class="dbtn" id="bStdToday"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Orario standard</button>
         <button class="dbtn" id="bPause">Inizio pausa</button>
-        <button class="dbtn" id="bPhoto"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>Foto cartellino (beta)</button>
+        <button class="dbtn" id="bPhoto"><svg class="i" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/></svg>📸 Foto cartellino</button>
         <input type="file" id="fPhoto" accept="image/*" capture="environment" hidden>
       </div>
       <div class="pnote" id="qPauseTxt" hidden></div>
@@ -681,6 +728,8 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
         <div class="pnote" id="pNote"></div>
       </div>
       <div class="card pad progress" id="contract"></div>
+      <div class="card pad progress" id="salary"></div>
+      <div class="card pad progress" id="objStr"></div>
       <div class="card pad checks" id="checks"></div>
 
       <div class="acts">
@@ -805,6 +854,12 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
         <button class="btn" id="bAzShare">Condividi PDF</button>
       </div>
     </div>
+    <div class="sec">
+      <h2>🕓 Storico modifiche</h2>
+      <p class="sub">Ogni cambio di entrata, uscita, stato o turno di un giorno già salvato resta registrato qui (ultime 30): è la prova che gli orari non sono stati ritoccati.</p>
+      <div class="card pad"><div id="logList"></div></div>
+      <div class="acts" style="grid-template-columns:1fr"><button class="btn" id="bLogCopy">Copia storico</button></div>
+    </div>
   </section>
 
   <section class="view" id="v-impostazioni">
@@ -853,15 +908,30 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
     </div>
 
     <div class="sec">
-      <h2>Compenso stimato</h2>
+      <h2>💰 Stipendio stimato</h2>
       <div class="card pad"><div class="form">
-        <div><label class="lab">Tariffa oraria lorda (€)</label><input class="fld" type="number" step="0.01" min="0" data-s="rate" placeholder="es. 10,50"></div>
+        <div><label class="lab">Paga oraria ordinaria (€)</label><input class="fld" type="number" step="0.01" min="0" data-s="rate" placeholder="es. 12"></div>
+        <div><label class="lab">Paga oraria straordinario (€)</label><input class="fld" type="number" step="0.01" min="0" data-s="rateOT" placeholder="es. 15"><div class="hint">Se la lasci vuota usa la paga ordinaria + la maggiorazione % qui sotto.</div></div>
         <div><label class="lab">Maggiorazione straordinario feriale (%)</label><input class="fld" type="number" min="0" data-s="pStr"></div>
         <div><label class="lab">Maggiorazione sabato (%)</label><input class="fld" type="number" min="0" data-s="pSab"><div class="hint">Solo se il sabato non è giorno lavorativo.</div></div>
         <div><label class="lab">Maggiorazione domenica e festivi (%)</label><input class="fld" type="number" min="0" data-s="pDom"></div>
         <div><label class="lab">Maggiorazione notturno 22:00–06:00 (%)</label><input class="fld" type="number" min="0" data-s="pNot"></div>
       </div>
       <p class="small">Le percentuali dipendono dal tuo contratto (CCNL): controlla la busta paga e inserisci le tue. È una stima lorda sulle ore lavorate.</p></div>
+    </div>
+
+    <div class="sec">
+      <h2>Turni</h2>
+      <p class="sub">Scegli il turno di ogni giorno nella sua scheda. "Giorno" usa il tuo orario standard, "Riposo" non conta come giorno lavorativo.</p>
+      <div class="card pad"><div class="wrow"><span></span><span class="lab" style="margin:0">Inizio</span><span class="lab" style="margin:0">Fine</span></div><div id="turniSet"></div></div>
+    </div>
+
+    <div class="sec">
+      <h2>🚗 Trasferte</h2>
+      <div class="card pad"><div class="form">
+        <div><label class="lab">Rimborso per km (€)</label><input class="fld" type="number" step="0.01" min="0" data-s="euroKm" placeholder="0,40"></div>
+      </div>
+      <p class="small">Nel riepilogo del mese: km totali × € per km. Se non inserisci km non compare nulla.</p></div>
     </div>
 
     <div class="sec">
@@ -929,6 +999,16 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
 </div>
 
 <!-- Modale foto cartellino -->
+<div class="modal" id="diaryModal">
+  <div class="box">
+    <div class="mrow"><h3 id="dyTitle">Diario</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="tags" id="dyTags" style="margin-top:12px"></div>
+    <textarea id="dyTxt" placeholder="Cosa hai fatto oggi?"></textarea>
+    <label class="lab">Sede diversa</label><input class="fld note" id="dySede" placeholder="es. cliente, cantiere" style="margin-bottom:14px">
+    <div class="mbtns"><button class="btn pri" id="dySave">Salva</button><button class="btn" data-close>Annulla</button></div>
+  </div>
+</div>
+
 <div class="modal" id="impModal">
   <div class="box">
     <div class="mrow"><h3>Importa backup da testo</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -939,7 +1019,7 @@ tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
 
 <div class="modal" id="ocrModal">
   <div class="box">
-    <div class="mrow"><h3>Foto cartellino (beta)</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="mrow"><h3>📸 Foto cartellino</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <div id="ocrBody"></div>
   </div>
 </div>
@@ -969,6 +1049,7 @@ const DEFAULT_SETTINGS = {
   std:8, pausa:0, goal:176, start:'08:30', stdIn:'08:30', stdOut:'16:30', round:'0',
   autoGoal:true, sabato:false, patrono:'',
   ferieGg:26, ferieOre:'', permOre:32, oreSett:40, bancaStart:'', checkPausa:false,
+  rateOT:'', euroKm:0.40, objStr:'', turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
   rate:'', pStr:25, pSab:0, pDom:50, pNot:0, firma:'',
   flex:true, week:{}, bpVal:'', bpMin:6, pin:'', pinLen:0, theme:'auto'
 };
@@ -1007,7 +1088,8 @@ function load(){
   if(!DB || !DB.days){ DB = { settings:{...DEFAULT_SETTINGS}, days: JSON.parse(JSON.stringify(PRELOAD)), monthNotes:{} }; }
   DB.settings = { ...DEFAULT_SETTINGS, ...DB.settings };
   DB.monthNotes = DB.monthNotes || {};
-  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {};
+  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || [];
+  DB.settings.turni = JSON.parse(JSON.stringify(DB.settings.turni || DEFAULT_SETTINGS.turni));
   // v7: contatori ferie in giorni, permessi 32h, ore contratto settimanali
   if(!DB.settings.v7){ const st=DB.settings; if(st.permOre===''||st.permOre==null) st.permOre=32;
     if(num(st.ferieOre)!=null && !st.ferieGgSet) st.ferieGg = +(num(st.ferieOre)/(Number(st.std)||8)).toFixed(1);
@@ -1066,8 +1148,11 @@ function holidays(y){
 function dayInfo(k){
   const [y,m,d] = k.split('-').map(Number), dow = new Date(y,m-1,d).getDay();
   const hol = holidays(y)[k.slice(5)] || '';
-  const work = !hol && dow!==0 && (dow!==6 || !!DB.settings.sabato);
-  return { y, m:m-1, d, dow, hol, work, we: dow===0||dow===6 };
+  const turno = (DB.days[k]||{}).turno || '';
+  // Turno impostato = giorno lavorativo previsto (salvo festività); Riposo = giorno libero
+  let work = turno && turno!=='Riposo' ? !hol : (!hol && dow!==0 && (dow!==6 || !!DB.settings.sabato));
+  if(turno==='Riposo') work = false;
+  return { y, m:m-1, d, dow, hol, work, we: dow===0||dow===6, turno };
 }
 
 /* ---------- Calcolo di un singolo giorno ---------- */
@@ -1076,7 +1161,13 @@ function nightMin(a,b){                              // minuti tra 22:00 e 06:00
 }
 /* Orario standard del giorno (settimana tipo o standard globale) */
 function dayStd(info){
-  const s = DB.settings, w = (s.week||{})[info.dow] || {};
+  const s = DB.settings, T = (s.turni||{})[info.turno];
+  // Turni Mattina / Pomeriggio / Notte: orario previsto del turno (anche a cavallo di mezzanotte)
+  if(T && T.in && T.out){
+    const a = toMin(T.in), b = toMin(T.out), span = ((b - a + 1440) % 1440) || 1440;
+    return { in:T.in, out:T.out, min:Math.max(0, span - (Number(s.pausa)||0)), start:T.in };
+  }
+  const w = (s.week||{})[info.dow] || {};
   const custom = !!(w.in || w.out);
   const i = w.in || s.stdIn, o = w.out || s.stdOut;
   let min = (Number(s.std)||0)*60;
@@ -1105,9 +1196,13 @@ function calcDay(k){
   const st = toMin(ds.start), si = toMin(ds.in), so = toMin(ds.out);
   const timed = info.work && !manual && rawIn!=null;
   const ritRaw = (timed && st!=null && rawIn>st) ? rawIn-st : 0;
-  const antRaw = (timed && rawOut!=null && !overnight && so!=null && rawOut<so) ? so-rawOut : 0;
-  const early  = (timed && si!=null && rawIn<si) ? si-rawIn : 0;
-  const late   = (timed && rawOut!=null && !overnight && so!=null && rawOut>so) ? rawOut-so : 0;
+  // turni a cavallo di mezzanotte (es. Notte 22–06): uscita e orario previsto vanno sul giorno dopo
+  const shiftOver = si!=null && so!=null && so<si;
+  const outA = rawOut==null ? null : (overnight || (shiftOver && rawOut<si)) ? rawOut+1440 : rawOut;
+  const soA  = so==null ? null : shiftOver ? so+1440 : so;
+  const antRaw = (timed && outA!=null && soA!=null && outA<soA) ? soA-outA : 0;
+  const early  = (timed && si!=null && rawIn<si && !(shiftOver && rawIn<so)) ? si-rawIn : 0;
+  const late   = (timed && outA!=null && soA!=null && outA>soA) ? outA-soA : 0;
   const ritardo  = s.flex ? Math.max(0, ritRaw - late)  : ritRaw;
   const anticipo = s.flex ? Math.max(0, antRaw - early) : antRaw;
   let auto = '';
@@ -1138,22 +1233,24 @@ function calcDay(k){
   return { tot, ord, straord, ritardo, anticipo, ritRaw, antRaw, early, late, stato, auto, manual, pausa, pausaSet,
            perm, ferie, ferieGg, saldo, counted, bp, night, span, overnight, info, ds, stdMin, tin:rawIn, tout:rawOut };
 }
-function payDay(c){
+/* Compenso stimato di un giorno diviso in: ordinarie, straordinario, maggiorazioni festivi/notturno */
+function payParts(c){
   const s = DB.settings, r = num(s.rate); if(r==null) return null;
-  if(!c.tot) return 0;
-  const p = x => (Number(x)||0)/100, i = c.info;
-  let v;
-  if(i.dow===0 || i.hol) v = c.tot/60*r*(1+p(s.pDom));
-  else if(i.dow===6 && !s.sabato) v = c.tot/60*r*(1+p(s.pSab));
-  else v = c.ord/60*r + c.straord/60*r*(1+p(s.pStr));
-  return v + c.night/60*r*p(s.pNot);
+  const P = { ord:0, str:0, fest:0 }; if(!c.tot) return P;
+  const p = x => (Number(x)||0)/100, h = x => x/60, i = c.info, rOT = num(s.rateOT);
+  if(i.dow===0 || i.hol){ P.str = h(c.tot)*r; P.fest = h(c.tot)*r*p(s.pDom); }
+  else if(i.dow===6 && !i.work){ P.str = h(c.tot)*r; P.fest = h(c.tot)*r*p(s.pSab); }
+  else { P.ord = h(c.ord)*r; P.str = rOT!=null ? h(c.straord)*rOT : h(c.straord)*r*(1+p(s.pStr)); }
+  P.fest += h(c.night)*r*p(s.pNot);
+  return P;
 }
+function payDay(c){ const P = payParts(c); return P==null ? null : P.ord + P.str + P.fest; }
 
 /* ---------- Statistiche mese / anno ---------- */
 function monthStats(m, y=YEAR){
   const s = DB.settings, n = daysIn(m,y);
   const r = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, assenze:0, ferie:0, malattia:0, permessi:0, festivi:0, incompleti:0,
-              ferieMin:0, permMin:0, ferieParz:0, saldo:0, pay:null, workdays:0, goalAuto:0, bp:0, nDays:n };
+              ferieMin:0, permMin:0, ferieParz:0, saldo:0, pay:null, workdays:0, goalAuto:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, nDays:n };
   for(let d=1; d<=n; d++){
     const k = keyOf(m,d,y), c = calcDay(k);
     if(c.tot>0) r.giorni++;
@@ -1166,7 +1263,8 @@ function monthStats(m, y=YEAR){
       if(!['Ferie','Malattia','Festivo'].includes(c.manual)) r.goalAuto += c.stdMin;
       if(['Ferie ½','Ferie ore'].includes(c.manual)) r.ferieParz += c.ferie;
     }
-    const p = payDay(c); if(p!=null) r.pay = (r.pay||0) + p;
+    const P = payParts(c); if(P){ r.pay = (r.pay||0) + P.ord + P.str + P.fest; r.payOrd += P.ord; r.payStr += P.str; r.payFest += P.fest; }
+    r.km += num((DB.days[k]||{}).km) || 0;
   }
   r.goalAuto = Math.max(0, r.goalAuto - r.permMin - r.ferieParz);
   r.goal = s.autoGoal ? r.goalAuto : (Number(s.goal)||0)*60;
@@ -1176,8 +1274,8 @@ function monthStats(m, y=YEAR){
 }
 function yearStats(y=YEAR){
   const months = MESI.map((_,m)=>monthStats(m,y));
-  const Y = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, bp:0, assenze:0, ferie:0, malattia:0, permessi:0, incompleti:0, ferieMin:0, permMin:0, pay:null, months };
-  months.forEach(r=>{ for(const k of ['giorni','tot','ord','str','rit','ant','bp','assenze','ferie','malattia','permessi','incompleti','ferieMin','permMin']) Y[k]+=r[k];
+  const Y = { giorni:0, tot:0, ord:0, str:0, rit:0, ant:0, bp:0, km:0, payOrd:0, payStr:0, payFest:0, assenze:0, ferie:0, malattia:0, permessi:0, incompleti:0, ferieMin:0, permMin:0, pay:null, months };
+  months.forEach(r=>{ for(const k of ['giorni','tot','ord','str','rit','ant','bp','km','payOrd','payStr','payFest','assenze','ferie','malattia','permessi','incompleti','ferieMin','permMin']) Y[k]+=r[k];
                       if(r.pay!=null) Y.pay = (Y.pay||0)+r.pay; });
   Y.media = Y.giorni ? Y.tot/Y.giorni : 0;
   const bv = num(DB.settings.bpVal); Y.bpEuro = bv!=null ? Y.bp*bv : null;
@@ -1201,7 +1299,7 @@ function monthChecks(m, y=YEAR){
     const k = keyOf(m,d,y), c = calcDay(k), data = DB.days[k]||{};
     const add = (lvl, txt) => out.push({ k, d, lvl, txt });
     if(c.stato==='Incompleto') add('warn2', data.in ? "Manca l'uscita" : "Manca l'entrata");
-    if(c.overnight) add('warn2', "Uscita prima dell'entrata: conteggiato come turno notturno");
+    if(c.overnight && !(toMin(c.ds.out) < toMin(c.ds.in))) add('warn2', "Uscita prima dell'entrata: conteggiato come turno notturno");
     if(c.span > 12*60) add('err', `Turno di ${fmt(c.span)}: oltre 12 ore, controlla gli orari`);
     if(DB.settings.checkPausa && c.tot>360 && c.pausa===0) add('warn2', 'Nessuna pausa su un turno oltre 6 ore');
     if(!c.info.work && c.tot>0) add('info', `Ore inserite di ${c.info.hol || GIORNI[c.info.dow].toLowerCase()}: verifica che sia giusto`);
@@ -1264,7 +1362,7 @@ function renderHero(Y){
   $('heroTot').textContent = fmt(r.tot);
   $('heroSub').textContent = `Banca ore ${fmtS(bancaUntil(curMonth))} · ${r.workdays} giorni lavorativi · Totale = Uscita − Entrata − Pausa`;
   $('heroChips').innerHTML = [`${r.giorni} ${r.giorni===1?'giorno lavorato':'giorni lavorati'}`, `${fmt(r.str)} straordinario`,
-    `Media ${fmt(r.media)}`, r.bp ? `${r.bp} buoni pasto` : '', DB.closed[ck()] ? 'Mese chiuso' : ''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
+    `Media ${fmt(r.media)}`, r.bp ? `${r.bp} buoni pasto` : '', r.km ? `🚗 ${kmF(r.km)} km` : '', DB.closed[ck()] ? 'Mese chiuso' : ''].filter(Boolean).map(t=>`<span>${t}</span>`).join('');
   const C = 2*Math.PI*52; $('ringArc').style.strokeDasharray = `${C*pct/100} ${C}`;
   $('ringPct').textContent = Math.round(pct)+'%';
   $('heroGoal').textContent = fmt(r.goal); $('heroLeft').textContent = fmt(manca);
@@ -1385,7 +1483,7 @@ function subLabel(info, short){
 }
 function cardHTML(d){
   const k = keyOf(curMonth,d), data = DB.days[k]||{}, info = dayInfo(k), isT = k===nowKey();
-  return `<div class="card day ${info.we||info.hol?'we':''} ${isT?'today':''}" data-k="${k}" id="d-${k}">
+  return `<div class="card day ${info.we||info.hol?'we':''} ${isT?'today':''} ${data.turno?'t-'+data.turno:''}" data-k="${k}" id="d-${k}">
     <div class="dhead"><div class="dnum">${d}</div><div style="flex:1;min-width:0"><div class="dtitle">${d} ${mLow()} ${isT?'<span class="oggi">Oggi</span>':''}</div>
       <div class="dsub">${subLabel(info)}</div></div><span class="c-pill"></span></div>
     <div class="g2">
@@ -1399,7 +1497,15 @@ function cardHTML(d){
     </div>
     <div class="g2">
       <div><span class="lab">Stato</span>${statoSelect(data)}</div>
-      <div><span class="lab">Nota</span><input class="fld note" data-f="note" value="${esc(data.note||'')}" placeholder="${info.hol?esc(info.hol):'Nota'}"></div>
+      <div><span class="lab">Turno</span>${turnoSelect(data)}</div>
+    </div>
+    <div class="prev c-prev"></div>
+    <div class="diary-box"><span class="lab">📝 Diario del giorno</span>
+      <textarea class="fld note diary" data-f="note" rows="2" placeholder="${info.hol?esc(info.hol)+' · ':''}Cosa hai fatto oggi?">${esc(data.note||'')}</textarea>
+      <div class="tags">${tagsHTML(data)}</div></div>
+    <div class="g2">
+      <div><span class="lab">🚗 Km trasferta</span><input class="fld" type="number" min="0" step="0.1" inputmode="decimal" data-f="km" value="${data.km??''}" placeholder="0"></div>
+      <div><span class="lab">Sede diversa</span><input class="fld note" data-f="sede" value="${esc(data.sede||'')}" placeholder="es. cliente, cantiere"></div>
     </div>
     <div class="g3b">
       <button class="dbtn" data-a="copy">${svg('copy')}Copia ieri</button>
@@ -1409,16 +1515,18 @@ function cardHTML(d){
 }
 function rowHTML(d){
   const k = keyOf(curMonth,d), data = DB.days[k]||{}, info = dayInfo(k), isT = k===nowKey();
-  return `<tr class="${info.we||info.hol?'we':''} ${isT?'today':''}" data-k="${k}" id="d-${k}">
+  return `<tr class="${info.we||info.hol?'we':''} ${isT?'today':''} ${data.turno?'t-'+data.turno:''}" data-k="${k}" id="d-${k}">
     <td><div class="dt">${d} ${mLow()}</div><div class="ds">${subLabel(info,true)}${isT?' <span class="oggi">Oggi</span>':''}</div></td>
+    <td>${turnoSelect(data)}<div class="c-prev prev"></div></td>
     <td><input class="fld t" type="time" data-f="in" value="${data.in||''}"></td>
     <td><input class="fld t" type="time" data-f="out" value="${data.out||''}"></td>
-    <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}"> <span style="font-size:13px;color:var(--muted)">min</span></td>
+    <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}" title="Pausa in minuti"></td>
     <td class="c-tot"></td><td class="c-str"></td><td class="c-rit"></td><td class="c-ant"></td>
     <td><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${statoSelect(data)}<span class="c-pill"></span></div></td>
-    <td><input class="fld note" data-f="note" value="${esc(data.note||'')}" placeholder="${info.hol?esc(info.hol):'Nota'}"></td>
+    <td><input class="fld p" type="number" min="0" step="0.1" data-f="km" value="${data.km??''}" placeholder="0" title="Km trasferta${data.sede?' · '+esc(data.sede):''}"></td>
+    <td><button class="notebtn" data-a="note" title="Apri il diario del giorno">${noteBtnHTML(data, info)}</button></td>
     <td style="white-space:nowrap"><button class="ib" data-a="copy" title="Copia giorno precedente">${svg('copy')}</button>
-      <button class="ib" data-a="std" title="Orario standard">${svg('clock')}</button>
+      <button class="ib" data-a="std" title="Orario standard / del turno">${svg('clock')}</button>
       <button class="ib" data-a="clear" title="Azzera giorno">${svg('reset')}</button></td></tr>`;
 }
 /* Aggiorna solo i valori calcolati (non perde il focus) */
@@ -1435,6 +1543,11 @@ function updateDay(el){
   const ca = el.querySelector('.c-ant'); if(ca) ca.style.color = c.anticipo ? '' : 'var(--muted)';
   el.querySelector('.c-pill').innerHTML = pillHTML(c.stato);
   el.classList.toggle('inc', c.stato==='Incompleto');
+  const pv = el.querySelector('.c-prev');
+  if(pv){ if(c.info.turno==='Riposo') pv.innerHTML = '😴 Riposo';
+    else if(c.info.work) pv.innerHTML = `Previsto <b>${c.ds.in}–${c.ds.out}</b>${data.in||data.out?` · reale <b>${data.in||'--:--'}–${data.out||'--:--'}</b>`:''}${c.tot?` · diff. <b class="${c.tot-c.stdMin>=0?'pos':'neg'}">${fmtS(c.tot-c.stdMin)}</b>`:''}`;
+    else pv.innerHTML = ''; }
+  const nb = el.querySelector('.notebtn'); if(nb) nb.innerHTML = noteBtnHTML(data, c.info);
   el.querySelector('[data-f=in]').classList.toggle('missing', c.stato==='Incompleto' && !data.in);
   el.querySelector('[data-f=out]').classList.toggle('missing', c.stato==='Incompleto' && !data.out);
 }
@@ -1448,7 +1561,8 @@ const FILTERS = [
   ['rit','Ritardo', c=>c.ritardo>0],
   ['ant','Uscita anticipata', c=>c.anticipo>0],
   ['abs','Ferie / permessi / malattia', c=>['Ferie','Ferie ½','Ferie ore','Permesso','Malattia','Assenza'].includes(c.manual)],
-  ['note','Con note', (c,k)=>!!(DB.days[k]||{}).note]
+  ['note','Con diario', (c,k)=>{ const d = DB.days[k]||{}; return !!(d.note || (d.tags||[]).length); }],
+  ['km','Trasferte', (c,k)=>(num((DB.days[k]||{}).km)||0) > 0]
 ];
 function renderFilters(){
   const chk = new Set(monthChecks(curMonth).map(i=>i.k)), cnt = {};
@@ -1475,8 +1589,8 @@ function renderDays(){
   let h = '';
   if(mq.matches){
     for(let d=1; d<=n; d++) h += rowHTML(d);
-    $('daysBox').innerHTML = `<div class="card tbl"><table><thead><tr><th>Data</th><th>Entrata</th><th>Uscita</th><th>Pausa</th>
-      <th>Totale</th><th>Straord.</th><th>Ritardo</th><th>Anticipo</th><th>Stato</th><th>Nota</th><th>Azioni</th></tr></thead>
+    $('daysBox').innerHTML = `<div class="card tbl"><table><thead><tr><th>Data</th><th>Turno</th><th>Entrata</th><th>Uscita</th><th>Pausa</th>
+      <th>Totale</th><th>Straord.</th><th>Ritardo</th><th>Anticipo</th><th>Stato</th><th>Km</th><th>Diario</th><th>Azioni</th></tr></thead>
       <tbody>${h}</tbody><tfoot id="tfoot"></tfoot></table></div>`;
   } else {
     for(let d=1; d<=n; d++) h += cardHTML(d);
@@ -1487,10 +1601,10 @@ function renderDays(){
   applyFilter();
 }
 function renderDaysFoot(r){
-  $('dFootNote').innerHTML = `Totale ${mLow()}: <b>${fmt(r.tot)}</b> · Ordinarie <b>${fmt(r.ord)}</b> · Straordinario <b>${fmt(r.str)}</b> · Ritardi <b>${r.rit} min</b> · Uscite anticipate <b>${r.ant} min</b> · Banca ore mese <b>${fmtS(r.saldo)}</b> · Buoni pasto <b>${r.bp}</b>`;
+  $('dFootNote').innerHTML = `Totale ${mLow()}: <b>${fmt(r.tot)}</b> · Ordinarie <b>${fmt(r.ord)}</b> · Straordinario <b>${fmt(r.str)}</b> · Ritardi <b>${r.rit} min</b> · Uscite anticipate <b>${r.ant} min</b> · Banca ore mese <b>${fmtS(r.saldo)}</b> · Buoni pasto <b>${r.bp}</b>${r.km?` · Trasferte <b>${kmF(r.km)} km</b> = <b>${euro(r.km*eurKm())}</b>`:''}`;
   const tf = $('tfoot');
-  if(tf) tf.innerHTML = `<tr><td>Totale · ${r.giorni} gg</td><td></td><td></td><td></td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td>
-    <td class="c-rit">${r.rit} min</td><td class="c-ant">${r.ant} min</td><td colspan="3" style="font-weight:600;color:var(--muted)">Ord. ${fmt(r.ord)} · Banca ${fmtS(r.saldo)}${r.pay!=null?' · '+euro(r.pay):''}</td></tr>`;
+  if(tf) tf.innerHTML = `<tr><td>Totale · ${r.giorni} gg</td><td></td><td></td><td></td><td></td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td>
+    <td class="c-rit">${r.rit} min</td><td class="c-ant">${r.ant} min</td><td></td><td>${r.km?kmF(r.km):''}</td><td colspan="2" style="font-weight:600;color:var(--muted)">Ord. ${fmt(r.ord)} · Banca ${fmtS(r.saldo)}${r.pay!=null?' · '+euro(r.pay):''}</td></tr>`;
 }
 
 function renderSign(Y){
@@ -1559,6 +1673,7 @@ function renderStats(){
 function refresh(){
   const Y = yearStats();
   renderHeader(Y); renderHero(Y); renderReminder(); renderQuick(); renderDash(Y); renderChecks(); renderCalendar(); renderWeeks(); renderPayslip(Y); renderContract(Y.months[curMonth]); renderAzienda(Y.months[curMonth]);
+  renderSalary(Y); renderObj(Y.months[curMonth]); renderLog();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
   updUndo();
   renderFilters(); renderDaysFoot(Y.months[curMonth]); renderSign(Y); renderYear(Y);
@@ -1605,10 +1720,13 @@ $('filters').addEventListener('click', e=>{ const b=e.target.closest('[data-fl]'
 $('search').addEventListener('input', e=>{ query=e.target.value; applyFilter(); });
 
 /* Salva un valore di un giorno */
-const isEmpty = d => !d.in && !d.out && (d.pausa===''||d.pausa==null) && !d.stato && !d.note && !d.pIn;
+const isEmpty = d => !d.in && !d.out && (d.pausa===''||d.pausa==null) && !d.stato && !d.note && !d.pIn && !d.turno && !d.km && !d.sede && !(d.tags||[]).length;
 function setDay(k, patch){
   snap(k);
-  const d = DB.days[k] = { ...(DB.days[k]||{}), ...patch };
+  // Storico: registra i cambi di entrata/uscita/stato/turno su un giorno già salvato
+  const old = DB.days[k] || {}, had = !!(old.in || old.out || old.stato || old.turno);
+  if(had) for(const f of ['in','out','stato','turno']) if(f in patch && (old[f]||'') !== (patch[f]||'')) logChange(k, f, old[f]||'', patch[f]||'');
+  const d = DB.days[k] = { ...old, ...patch };
   if(isEmpty(d)) delete DB.days[k];
   save();
 }
@@ -1618,10 +1736,11 @@ function onField(e){
   if(isClosedKey(k)){ toast(closedMsg); redrawDay(box); return; }
   setDay(k, { [f]: el.value });
   updateDay(box);
-  if(f!=='note') refresh();
+  if(f==='turno') redrawDay(box);
+  if(!['note','sede'].includes(f)) refresh();
 }
 $('daysBox').addEventListener('change', onField);
-$('daysBox').addEventListener('input', e=>{ if(e.target.dataset.f==='note') onField(e); });
+$('daysBox').addEventListener('input', e=>{ if(['note','sede'].includes(e.target.dataset.f)) onField(e); });
 
 /* Pulsanti del giorno: copia ieri / orario standard / azzera */
 function prevWithTimes(k){
@@ -1637,11 +1756,18 @@ function redrawDay(box){
   if(isClosedKey(k)) nw.querySelectorAll('input,select,button').forEach(e=>e.disabled=true);
 }
 $('daysBox').addEventListener('click', e=>{
+  // tag rapidi del diario
+  const tg = e.target.closest('[data-tag]');
+  if(tg){ const bx = tg.closest('[data-k]'), kk = bx.dataset.k; if(isClosedKey(kk)){ toast(closedMsg); return; }
+    const cur = (DB.days[kk]||{}).tags || [], t = tg.dataset.tag;
+    setDay(kk, { tags: cur.includes(t) ? cur.filter(x=>x!==t) : [...cur, t] }); tg.classList.toggle('on'); renderFilters(); applyFilter(); return; }
   const b = e.target.closest('[data-a]'); if(!b) return;
   const box = b.closest('[data-k]'), k = box.dataset.k, a = b.dataset.a;
+  if(a==='note'){ openDiary(k); return; }
   if(isClosedKey(k)){ toast(closedMsg); return; }
   if(a==='clear'){
     if(!DB.days[k]) return; if(!confirm('Azzerare questo giorno?')) return;
+    ['in','out','stato','turno'].forEach(f=>{ if(DB.days[k][f]) logChange(k, f, DB.days[k][f], ''); });
     delete DB.days[k]; save(); toast('Giorno azzerato');
   } else if(a==='std'){
     const d = DB.days[k]||{};
@@ -1649,7 +1775,7 @@ $('daysBox').addEventListener('click', e=>{
     const ds = dayStd(dayInfo(k)); setDay(k, { in:ds.in, out:ds.out }); toast(`Inserito ${ds.in}–${ds.out}`);
   } else {
     const src = prevWithTimes(k); if(!src){ toast('Nessun giorno precedente con orari'); return; }
-    setDay(k, { in:src.in||'', out:src.out||'', pausa:src.pausa??'' }); toast('Orari copiati');
+    setDay(k, { in:src.in||'', out:src.out||'', pausa:src.pausa??'', turno:src.turno||'' }); toast('Orari copiati');
   }
   redrawDay(box); refresh(); applyFilter();
 });
@@ -1689,6 +1815,7 @@ $('bClrM').onclick = ()=>{
   if(!confirm(`Azzerare tutti i dati di ${MESI[curMonth]} ${YEAR}?`)) return;
   snap();
   const pre = `${YEAR}-${pad(curMonth+1)}-`;
+  if(Object.keys(DB.days).some(k=>k.startsWith(pre))) logChange(`${YEAR}-${pad(curMonth+1)}-01`, 'mese', '', '');
   Object.keys(DB.days).forEach(k=>{ if(k.startsWith(pre)) delete DB.days[k]; });
   save(); renderAll(); toast('Mese azzerato');
 };
@@ -1730,7 +1857,8 @@ function exportMonth(m){
     if(c.anticipo) line += `  usc.ant. ${c.anticipo}m`;
     if(c.stato && c.stato!=='Completo') line += `  [${c.stato}${c.perm?' '+fmt(c.perm):''}]`;
     if(c.info.hol) line += `  ${c.info.hol}`;
-    if(data && data.note) line += `  – ${data.note}`;
+    if(data && data.km) line += `  ${kmF(num(data.km)||0)}km${data.sede?' ('+data.sede+')':''}`;
+    if(data && (data.note || (data.tags||[]).length)) line += `  – ${[...(data.tags||[]), data.note].filter(Boolean).join(', ')}`;
     L.push(line);
   }
   L.push('-'.repeat(44), `Giorni lavorati:  ${r.giorni} su ${r.workdays} lavorativi`, `Ore totali:       ${fmt(r.tot)}`, `Ore ordinarie:    ${fmt(r.ord)}`,
@@ -1776,10 +1904,10 @@ function downloadBlob(blob, name){
 /* Excel (CSV con ; e virgola decimale, si apre direttamente in Excel italiano) */
 function csvRows(keys){
   const q = v => `"${String(v??'').replace(/"/g,'""')}"`, dec = min => (min/60).toFixed(2).replace('.',',');
-  const head = ['Data','Giorno','Festività','Entrata','Uscita','Pausa (min)','Totale (h:mm)','Totale (ore)','Ordinarie (ore)','Straordinario (ore)','Ritardo (min)','Uscita anticipata (min)','Stato','Permesso (ore)','Banca ore (ore)','Buono pasto','Note'];
+  const head = ['Data','Giorno','Festività','Entrata','Uscita','Pausa (min)','Totale (h:mm)','Totale (ore)','Ordinarie (ore)','Straordinario (ore)','Ritardo (min)','Uscita anticipata (min)','Stato','Permesso (ore)','Banca ore (ore)','Buono pasto','Turno','Km','Sede','Tag','Note'];
   const rows = keys.map(k=>{ const c=calcDay(k), d=DB.days[k]||{}, [y,m,g]=k.split('-');
     return [`${g}/${m}/${y}`, GIORNI[c.info.dow], c.info.hol, d.in||'', d.out||'', c.tot||d.pausa?c.pausa:'', c.tot?hhmm(c.tot):'', c.tot?dec(c.tot):'',
-            c.tot?dec(c.ord):'', c.straord?dec(c.straord):'', c.ritardo||'', c.anticipo||'', c.stato, c.perm?dec(c.perm):'', c.counted?dec(c.saldo):'', c.bp?'1':'', d.note||''].map(q).join(';'); });
+            c.tot?dec(c.ord):'', c.straord?dec(c.straord):'', c.ritardo||'', c.anticipo||'', c.stato, c.perm?dec(c.perm):'', c.counted?dec(c.saldo):'', c.bp?'1':'', d.turno||'', d.km?String(d.km).replace('.',','):'', d.sede||'', (d.tags||[]).join(', '), d.note||''].map(q).join(';'); });
   return '﻿' + [head.map(q).join(';'), ...rows].join('\r\n');
 }
 $('bCsvM').onclick = ()=>{ const k=[]; for(let d=1; d<=daysIn(curMonth); d++) k.push(keyOf(curMonth,d)); download(csvRows(k), `Ore_${MESI[curMonth]}_${YEAR}.csv`, 'text/csv'); toast('File Excel scaricato'); };
@@ -1809,7 +1937,7 @@ $('bPdf').onclick = ()=>{
       <div>Obiettivo<b>${fmt(r.goal)}</b></div><div>Banca ore mese<b>${fmtS(r.saldo)}</b></div>
       <div>Ferie / Malattia<b>${r.ferie} / ${r.malattia} gg</b></div><div>Permessi<b>${fmt(r.permMin)}</b></div>
       <div>Buoni pasto<b>${r.bp}${r.bpEuro!=null?' · '+euro(r.bpEuro):''}</b></div><div>Uscite anticipate<b>${r.ant} min</b></div>
-      <div>Ritardi<b>${r.rit} min</b></div><div>Banca ore progressiva<b>${fmtS(bancaUntil(m))}</b></div>
+      <div>Ritardi<b>${r.rit} min</b></div><div>Banca ore progressiva<b>${fmtS(bancaUntil(m))}</b></div>${r.km?`<div>Trasferte<b>${kmF(r.km)} km · ${euro(r.km*eurKm())}</b></div>`:''}
     </div>
     ${note?`<div style="margin-top:6px"><b>Note:</b> ${esc(note)}</div>`:''}
     <div class="sig"><div>Firma del dipendente<br><b>${esc(s.firma || 'ASSI CHRISTOPHE')}</b></div><div>Firma del responsabile<br>&nbsp;</div></div>
@@ -1850,6 +1978,10 @@ $('fPhoto').onchange = async e=>{
       s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js'; s.onload=res; s.onerror=()=>rej(new Error('net')); document.head.appendChild(s); });
     const res = await Tesseract.recognize(f, 'eng', { logger:m=>{ const b=$('ocrBar'); if(b && m.progress) b.style.width = Math.max(5,m.progress*100)+'%'; } });
     ocr.raw = res.data.text || '';
+    // Prima prova a leggere più giorni (righe con giorno + orari), altrimenti modalità un giorno solo
+    ocr.m = curMonth; ocr.rows = parseCard(ocr.raw, curMonth); ocr.edit = ocr.rows.some(r=>!r.sure);
+    if(ocr.rows.filter(r=>r.day).length >= 2){ renderOcrMulti(); return; }
+    if(!/\d\s?[:.,h]\s?\d/.test(ocr.raw)){ ocr.rows = [1,2,3].map(()=>({ day:null, in:'', out:'', sure:false, use:true })); ocr.edit = true; renderOcrMulti(); return; }
     const re = /\b([01]?\d|2[0-3])\s?[:.,h]\s?([0-5]\d)\b/g, seen = new Set(); let mt;
     while((mt = re.exec(ocr.raw))){ const t = `${pad(mt[1])}:${mt[2]}`; if(!seen.has(t)){ seen.add(t); ocr.times.push(t); } }
     if(ocr.times[0]) ocr.in = ocr.times[0];
@@ -1953,9 +2085,10 @@ function renderPayslip(Y){
     $('psRes').innerHTML = `Secondo l'app: ordinarie + ferie + permessi <b>${fmt(appOrd)}</b>, straordinario <b>${fmt(r.str)}</b>.`; return;
   }
   const line = (lab, app, paid) => { if(paid==null) return ''; const d = paid - app;
-    return `<div>${lab}: app <b>${fmt(app)}</b> · busta <b>${fmt(paid)}</b> → ${Math.abs(d)<1 ? '<b class="pos">tutto torna ✓</b>'
-      : d<0 ? `<b class="neg">mancano ${fmt(-d)}</b>` : `<b class="pos">${fmt(d)} in più</b>`}</div>`; };
+    return `<div class="psl">${lab}: fatte da me <b>${fmt(app)}</b> · in busta <b>${fmt(paid)}</b> → ${Math.abs(d)<1 ? '<b class="pos">Tutto ok ✅</b>'
+      : `<b class="neg">Differenza: ${fmtS(d)} – Controlla!</b>`}</div>`; };
   $('psRes').innerHTML = line('Ordinarie (+ ferie e permessi)', appOrd, po) + line('Straordinario', r.str, pst)
+    + (po!=null && pst!=null ? line('<b>Totale ore</b>', appOrd + r.str, po + pst) : '')
     + `<div style="margin-top:6px">Festività e malattia spesso sono pagate in voci separate: se non torna, controlla anche quelle.</div>`;
 }
 ['psOrd','psStr'].forEach(id=>$(id).addEventListener('input', e=>{
@@ -2026,7 +2159,7 @@ function drawReport(m){
   y += 24;
   const boxes = [['Giorni lavorati',`${r.giorni} / ${r.workdays}`],['Ore totali',fmt(r.tot)],['Ore ordinarie',fmt(r.ord)],['Straordinario',fmt(r.str)],
     ['Obiettivo',fmt(r.goal)],['Banca ore mese',fmtS(r.saldo)],['Ferie / Malattia',`${String(r.ferie).replace('.',',')} / ${r.malattia} gg`],['Permessi',fmt(r.permMin)],
-    ['Buoni pasto',`${r.bp}${r.bpEuro!=null?' · '+euro(r.bpEuro):''}`],['Uscite anticipate',`${r.ant} min`],['Ritardi',`${r.rit} min`],['Banca progressiva',fmtS(bancaUntil(m))]];
+    ['Buoni pasto',`${r.bp}${r.bpEuro!=null?' · '+euro(r.bpEuro):''}`],['Uscite anticipate',`${r.ant} min`],['Ritardi',`${r.rit} min`],['Banca progressiva',fmtS(bancaUntil(m))], ...(r.km?[['Trasferte',`${kmF(r.km)} km · ${euro(r.km*eurKm())}`]]:[])];
   const bw = (RR-L-3*14)/4, bh = 74;
   boxes.forEach((b,i)=>{ const bx = L+(i%4)*(bw+14), by = y+Math.floor(i/4)*(bh+12);
     x.strokeStyle = '#D1D5DB'; x.strokeRect(bx+.5, by+.5, bw, bh);
@@ -2171,7 +2304,8 @@ function renderAzienda(r){
       <td>${c.manual && !dd.in ? `<span class="pill p-${c.manual.split(' ')[0]}">${c.manual}</span>` : (dd.in||'—')}</td><td>${dd.out||'—'}</td>
       <td><b>${c.tot?fmt(c.tot):'—'}</b></td><td>${c.straord?fmt(c.straord):'—'}</td></tr>`).join('')
     : `<tr><td colspan="5" class="muted" style="text-align:center;padding:20px">Nessun giorno inserito in ${mLow()}</td></tr>`;
-  $('azFoot').innerHTML = `<tr><td colspan="3">Totale mese</td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td></tr>`;
+  $('azFoot').innerHTML = `<tr><td colspan="3">Totale mese</td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td></tr>`
+    + (r.km ? `<tr><td colspan="3">🚗 Trasferte ${kmF(r.km)} km × ${euro(eurKm())}</td><td colspan="2">${euro(r.km*eurKm())}</td></tr>` : '');
   $('azFirma').textContent = DB.settings.firma || 'ASSI CHRISTOPHE';
   $('azData').textContent = new Date().toLocaleDateString('it-IT');
 }
@@ -2180,7 +2314,7 @@ function azText(m){
     `${'Data'.padEnd(10)}${'Entrata'.padEnd(10)}${'Uscita'.padEnd(9)}${'Totale'.padEnd(10)}Straordinario`, '-'.repeat(50)];
   for(const {d,c,dd} of azRows(m))
     L.push(`${(pad(d)+'/'+pad(m+1)+' '+GIORNI_B[c.info.dow]).padEnd(10)}${((c.manual&&!dd.in)?c.manual:(dd.in||'—')).padEnd(10)}${(dd.out||'—').padEnd(9)}${(c.tot?fmt(c.tot):'—').padEnd(10)}${c.straord?fmt(c.straord):'—'}`);
-  L.push('-'.repeat(50), `Totale mese:          ${fmt(r.tot)}`, `Totale straordinario: ${fmt(r.str)}`, '',
+  L.push('-'.repeat(50), `Totale mese:          ${fmt(r.tot)}`, `Totale straordinario: ${fmt(r.str)}`, ...(r.km?[`Trasferte:            ${kmF(r.km)} km = ${euro(r.km*eurKm())}`]:[]), '',
     `Firma: ${DB.settings.firma || 'ASSI CHRISTOPHE'}`, `Data: ${new Date().toLocaleDateString('it-IT')}`);
   return L.join('\n');
 }
@@ -2197,7 +2331,7 @@ function restoreFrom(o){
   if(!o || !o.days) throw new Error('formato');
   if(!confirm('Sostituire i dati attuali con quelli del backup?')) return false;
   localStorage.setItem(KEY, JSON.stringify(o));
-  load(); applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderPinState(); renderAll();
+  load(); applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderPinState(); renderAll();
   toast('Backup ripristinato'); return true;
 }
 $('bBackupTxt').onclick = async ()=>{
@@ -2211,6 +2345,174 @@ $('bImpGo').onclick = ()=>{
   try{ if(restoreFrom(JSON.parse($('impTxt').value.trim()))) $('impModal').classList.remove('on'); }
   catch(e){ toast('Testo non valido: incolla tutto il backup, dalla prima all\'ultima parentesi'); }
 };
+
+/* =========================== TURNI, TRASFERTE, DIARIO (v8) =========================== */
+const TURNI = ['Giorno','Mattina','Pomeriggio','Notte','Riposo'];
+const TAGS = ['Inventario','Riunione','Sostituito collega','Trasferta','Formazione','Straordinario richiesto'];
+const kmF = n => String(Math.round(n*10)/10).replace('.',',');
+const eurKm = () => { const v = num(DB.settings.euroKm); return v==null ? 0.4 : v; };
+function turnoSelect(data){
+  return `<select class="fld sel turno" data-f="turno">` + ['', ...TURNI].map(t=>`<option value="${t}" ${(data.turno||'')===t?'selected':''}>${t||'Turno —'}</option>`).join('') + `</select>`;
+}
+function tagsHTML(data){ const on = data.tags || []; return TAGS.map(t=>`<button class="tag ${on.includes(t)?'on':''}" data-tag="${t}">${t}</button>`).join(''); }
+function noteBtnHTML(data, info){
+  const txt = [...(data.tags||[]), data.note].filter(Boolean).join(', ');
+  return txt ? '📝 ' + esc(txt.slice(0,28)) + (txt.length>28?'…':'') : `<span class="muted">${info.hol ? esc(info.hol) : '+ Nota'}</span>`;
+}
+/* Impostazioni turni: orari di Mattina / Pomeriggio / Notte */
+function renderTurniSet(){
+  const T = DB.settings.turni || {};
+  $('turniSet').innerHTML = ['Mattina','Pomeriggio','Notte'].map(t=>`<div class="wrow t-${t}"><span class="wd">${t}</span>
+    <input class="fld" type="time" data-tu="${t}" data-tf="in" value="${(T[t]||{}).in||''}">
+    <input class="fld" type="time" data-tu="${t}" data-tf="out" value="${(T[t]||{}).out||''}"></div>`).join('')
+    + `<p class="small">"Giorno" usa il tuo orario standard (${DB.settings.stdIn}–${DB.settings.stdOut}).</p>`;
+}
+$('turniSet').addEventListener('change', e=>{
+  const el = e.target; if(!el.dataset.tu) return;
+  const T = DB.settings.turni = DB.settings.turni || {};
+  T[el.dataset.tu] = { ...(T[el.dataset.tu]||{}), [el.dataset.tf]: el.value };
+  save(); renderAll(); toast(`Turno ${el.dataset.tu} aggiornato`);
+});
+
+/* Diario: finestra di dettaglio (usata dalla tabella su PC) */
+let dyKey = null, dyTags = [];
+function openDiary(k){
+  dyKey = k; const d = DB.days[k] || {}, i = dayInfo(k); dyTags = [...(d.tags||[])];
+  $('dyTitle').textContent = `📝 ${i.d} ${MESI[i.m].toLowerCase()} ${i.y}${i.hol ? ' · '+i.hol : ''}`;
+  $('dyTxt').value = d.note || ''; $('dySede').value = d.sede || ''; drawDyTags();
+  $('diaryModal').classList.add('on');
+}
+function drawDyTags(){ $('dyTags').innerHTML = TAGS.map(t=>`<button class="tag ${dyTags.includes(t)?'on':''}" data-dt="${t}">${t}</button>`).join(''); }
+$('dyTags').addEventListener('click', e=>{ const b = e.target.closest('[data-dt]'); if(!b) return; const t = b.dataset.dt;
+  dyTags = dyTags.includes(t) ? dyTags.filter(x=>x!==t) : [...dyTags, t]; drawDyTags(); });
+$('dySave').onclick = ()=>{
+  if(isClosedKey(dyKey)){ toast(closedMsg); return; }
+  setDay(dyKey, { note:$('dyTxt').value, sede:$('dySede').value, tags:dyTags });
+  $('diaryModal').classList.remove('on');
+  const box = document.getElementById('d-'+dyKey); if(box) redrawDay(box);
+  refresh(); applyFilter(); toast('Diario salvato');
+};
+
+/* =========================== STORICO MODIFICHE =========================== */
+const FLAB = { in:'Entrata', out:'Uscita', stato:'Stato', turno:'Turno', mese:'Mese' };
+function logChange(k, f, from, to){
+  DB.log = DB.log || [];
+  DB.log.push({ k, f, from, to, at: new Date().toISOString() });
+  if(DB.log.length > 500) DB.log.splice(0, DB.log.length-500);
+}
+function logLine(e){
+  const [y,m,d] = e.k.split('-'), at = new Date(e.at);
+  const when = `il ${at.toLocaleDateString('it-IT')} alle ${pad(at.getHours())}:${pad(at.getMinutes())}`;
+  if(e.f==='mese') return { day:`${MESI[+m-1]} ${y}`, txt:'Azzerato tutto il mese', when };
+  const v = x => x || (e.f==='stato' ? 'Lavoro' : e.f==='turno' ? 'nessuno' : 'vuoto');
+  return { day:`${+d} ${MESI_B[+m-1].toLowerCase()}${+y!==YEAR?' '+y:''}`, txt:`${FLAB[e.f]} da ${v(e.from)} a ${v(e.to)}`, when };
+}
+function renderLog(){
+  const L = (DB.log||[]).slice(-30).reverse();
+  $('logList').innerHTML = L.length ? L.map(e=>{ const l = logLine(e); return `<div class="logi"><b>${l.day}</b><span>${l.txt}</span><small>${l.when}</small></div>`; }).join('')
+    : '<div class="muted">Nessuna modifica registrata finora: l\'elenco si riempie quando cambi un orario già salvato.</div>';
+}
+$('bLogCopy').onclick = ()=>copyText(['STORICO MODIFICHE – ASSI CHRISTOPHE',
+  ...(DB.log||[]).slice(-30).reverse().map(e=>{ const l = logLine(e); return `${l.day} – ${l.txt} – ${l.when}`; })].join('\n'), 'Storico modifiche', 'Storico_modifiche.txt');
+
+/* =========================== STIPENDIO STIMATO =========================== */
+function renderSalary(Y){
+  const r = Y.months[curMonth], s = DB.settings, rate = num(s.rate), rOT = num(s.rateOT);
+  if(rate==null){
+    $('salary').innerHTML = `<div class="ptop"><span class="t">💰 Stipendio stimato</span></div>
+      <div class="pnote">Inserisci la <b>paga oraria</b> in Impostazioni per vedere quanto guadagni nel mese e nell'anno.</div>
+      <button class="btn" id="bGoPay" style="margin-top:12px;width:100%">Imposta la paga oraria</button>`;
+    $('bGoPay').onclick = ()=>{ showView('impostazioni'); setTimeout(()=>{ const i=document.querySelector('[data-s=rate]'); if(i){ i.scrollIntoView({block:'center'}); i.focus(); } },80); };
+    return;
+  }
+  const strRate = rOT!=null ? rOT : rate*(1+(Number(s.pStr)||0)/100);
+  $('salary').innerHTML = `<div class="ptop"><span class="t">💰 Stipendio stimato</span><span class="n">lordo</span></div>
+    <div class="ctr ctr2"><div><span>${MESI[curMonth]}</span><b>${euro(r.pay||0)}</b></div><div><span>Anno ${YEAR}</span><b>${euro(Y.pay||0)}</b></div></div>
+    <div class="sal">
+      <div><span>Ore ordinarie ${fmt(r.ord)} × ${euro(rate)}</span><b>${euro(r.payOrd)}</b></div>
+      <div><span>Straordinario ${fmt(r.str)} × ${euro(strRate)}${r.payFest?'*':''}</span><b>${euro(r.payStr)}</b></div>
+      ${r.payFest ? `<div><span>Maggiorazioni festivi / sabato / notturno</span><b>${euro(r.payFest)}</b></div>` : ''}
+      ${r.km ? `<div><span>Rimborso trasferte ${kmF(r.km)} km × ${euro(eurKm())}</span><b>${euro(r.km*eurKm())}</b></div>` : ''}
+      <div class="tot"><span>Totale ${mLow()}${r.km?' (con rimborsi)':''}</span><b>${euro((r.pay||0) + r.km*eurKm())}</b></div>
+    </div>
+    <div class="pnote">⚠️ <b>Stima, non è la busta paga ufficiale</b>: tasse, contributi, ratei e voci del contratto non sono considerati.${r.payFest?' *Le ore di domenica e festivi sono pagate a paga base più la maggiorazione.':''}</div>`;
+}
+
+/* =========================== OBIETTIVO STRAORDINARIO =========================== */
+function renderObj(r){
+  const o = num(DB.settings.objStr), done = r.str, goal = (o||0)*60;
+  $('objStr').innerHTML = `<div class="ptop"><span class="t">🎯 Il mio obiettivo</span><span class="n">straordinario di ${mLow()}</span></div>
+    <div class="objrow"><label class="lab" for="objIn">Obiettivo straordinario mese (ore)</label>
+      <input class="fld" id="objIn" type="number" min="0" step="0.5" inputmode="decimal" value="${o??''}" placeholder="es. 10"></div>
+    ${o ? `<div class="bar"><div style="width:${Math.min(100, done/goal*100)}%"></div></div>
+      <div class="pnote">${done>=goal ? `<b class="pos">Obiettivo raggiunto! 🎉</b> Hai fatto ${fmt(done)} di ${fmt(goal)}.`
+        : `Hai fatto <b>${fmt(done)}</b> di <b>${fmt(goal)}</b> · Ti mancano <b>${fmt(goal-done)}</b>`}</div>`
+      : '<div class="pnote">Scrivi quante ore di straordinario vuoi fare questo mese.</div>'}`;
+}
+$('objStr').addEventListener('change', e=>{ if(e.target.id!=='objIn') return; DB.settings.objStr = e.target.value; save(); renderObj(monthStats(curMonth)); });
+
+/* =========================== FOTO CARTELLINO: PIÙ GIORNI =========================== */
+/* Cerca nelle righe del testo letto: un numero di giorno (1-31) prima degli orari, poi entrata e uscita.
+   Se il giorno non si capisce lascia il campo vuoto: non inventa mai dati. */
+function parseCard(text, m){
+  const rows = [], seen = new Set(), timeRe = /\b([01]?\d|2[0-3])\s?[:.,h]\s?([0-5]\d)\b/g;
+  for(const raw of String(text).split(/\n+/)){
+    const line = raw.trim(); if(!line) continue;
+    const times = []; let mt; timeRe.lastIndex = 0;
+    while((mt = timeRe.exec(line))) times.push({ t:`${pad(mt[1])}:${mt[2]}`, i:mt.index });
+    if(!times.length) continue;
+    const dm = line.slice(0, times[0].i).match(/(?:^|\D)(3[01]|[12]\d|0?[1-9])(?!\d)/);
+    const day = dm ? +dm[1] : null;
+    const ok = day && day <= daysIn(m) && !seen.has(day);
+    if(ok) seen.add(day);
+    rows.push({ day: ok ? day : null, in: times[0].t, out: times.length>1 ? times[times.length-1].t : '', sure: !!ok && times.length>=2, use: !!ok });
+  }
+  return rows;
+}
+function renderOcrMulti(){
+  const m = ocr.m, sure = ocr.rows.filter(r=>r.day && r.in);
+  const summary = sure.map(r=>`${r.day} ${MESI_B[m]} ${r.in}${r.out?' – '+r.out:''}`).join(', ');
+  const ro = ocr.edit ? '' : 'readonly';
+  $('ocrBody').innerHTML = `
+    <div class="ocr-warn">⚠️ La lettura è una <b>stima</b>: controlla sempre ogni orario con il cartellino prima di confermare.</div>
+    <label class="lab" style="margin-top:12px">Mese del cartellino</label>
+    <select class="fld sel" id="ocrMonth">${MESI.map((n,i)=>`<option value="${i}" ${i===m?'selected':''}>${n} ${YEAR}</option>`).join('')}</select>
+    <p class="pnote">${summary ? `Ho letto: <b>${summary}</b>. Confermi?` : 'Non sono sicuro di aver letto bene: compila o correggi i campi qui sotto.'}
+      ${ocr.rows.some(r=>!r.sure) ? '<br><span style="color:#B45309">Le righe in arancione sono incerte: controllale.</span>' : ''}</p>
+    <div class="ocr-rows"><div class="ocr-row ocr-h"><span></span><span>Giorno</span><span>Entrata</span><span>Uscita</span></div>
+      ${ocr.rows.map((r,i)=>`<div class="ocr-row ${r.sure?'':'unsure'}" data-i="${i}">
+        <input type="checkbox" data-o="use" ${r.use?'checked':''} aria-label="Inserisci">
+        <input class="fld" type="number" min="1" max="${daysIn(m)}" data-o="day" value="${r.day??''}" placeholder="—" ${ro}>
+        <input class="fld" type="time" data-o="in" value="${r.in||''}" ${ro}>
+        <input class="fld" type="time" data-o="out" value="${r.out||''}" ${ro}></div>`).join('')}</div>
+    ${ocr.edit ? '<button class="dbtn" id="ocrAdd" style="width:100%;margin-bottom:12px">+ Aggiungi riga</button>' : ''}
+    <div class="mbtns"><button class="btn pri" id="ocrConfirm">Conferma e inserisci</button><button class="btn" id="ocrEdit">${ocr.edit?'Fine correzione':'Correggi'}</button></div>
+    ${ocr.raw ? `<details class="ocr-raw-d"><summary>Vedi il testo letto dalla foto</summary><div class="ocr-raw">${esc(ocr.raw.slice(0,1500))}</div></details>` : ''}`;
+}
+$('ocrBody').addEventListener('input', e=>{
+  const el = e.target, row = el.closest('[data-i]');
+  if(el.id==='ocrMonth'){ ocr.m = +el.value; renderOcrMulti(); return; }
+  if(!row || !el.dataset.o) return;
+  const r = ocr.rows[+row.dataset.i];
+  if(el.dataset.o==='use') r.use = el.checked;
+  else if(el.dataset.o==='day'){ const v = parseInt(el.value,10); r.day = v>=1 && v<=daysIn(ocr.m) ? v : null; if(r.day) r.use = true; }
+  else r[el.dataset.o] = el.value;
+});
+$('ocrBody').addEventListener('click', e=>{
+  if(e.target.id==='ocrEdit'){ ocr.edit = !ocr.edit; renderOcrMulti(); }
+  else if(e.target.id==='ocrAdd'){ ocr.rows.push({ day:null, in:'', out:'', sure:false, use:true }); renderOcrMulti(); }
+  else if(e.target.id==='ocrConfirm'){
+    const todo = ocr.rows.filter(r=>r.use && r.day && (r.in || r.out)), m = ocr.m;
+    if(!todo.length){ toast('Nessuna riga completa da inserire: controlla giorno e orari'); return; }
+    const keys = todo.map(r=>keyOf(m, r.day)), closed = keys.filter(isClosedKey);
+    if(closed.length){ toast(closedMsg); return; }
+    const over = todo.filter(r=>{ const d = DB.days[keyOf(m,r.day)]||{}; return (d.in && d.in!==r.in) || (d.out && d.out!==r.out); });
+    if(over.length && !confirm(`${over.length} ${over.length===1?'giorno ha':'giorni hanno'} già orari diversi (${over.map(r=>r.day).join(', ')}). Sostituirli?`)) return;
+    todo.forEach(r=>setDay(keyOf(m,r.day), { in:r.in||'', out:r.out||'' }));
+    $('ocrModal').classList.remove('on');
+    curMonth = m; renderAll(); toast(`Inseriti ${todo.length} ${todo.length===1?'giorno':'giorni'} dalla foto`);
+  }
+});
 
 /* Toast */
 let tt;
@@ -2237,7 +2539,7 @@ $('bInstall').onclick = doInstall; $('bInstall2').onclick = doInstall;
 /* =========================== AVVIO =========================== */
 load();
 (function(){ const n=new Date(); YEAR = n.getFullYear()<2026 ? 2026 : n.getFullYear(); curMonth = n.getFullYear()<2026 ? 11 : n.getMonth(); })();
-applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderPinState(); renderAll(); showInstall(); lockNow();
+applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderPinState(); renderAll(); showInstall(); lockNow();
 if(!canSave) toast('Attenzione: questo browser non permette il salvataggio');
 </script>
 </body>
