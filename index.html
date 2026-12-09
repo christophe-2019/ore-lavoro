@@ -716,11 +716,11 @@ details.more .g2{margin-top:10px}
 @media(min-width:640px){.prform{grid-template-columns:150px 1fr auto auto;align-items:center}}
 .prchk{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
 .prchk input{width:18px;height:18px;accent-color:#0077FF}
-.pri{display:grid;grid-template-columns:34px 1fr 36px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #E3F2FF}
-.pri .pic{font-size:22px}
-.pri small{display:block;color:var(--muted);font-size:12.5px}
-.pri.soon{background:#FFF8EC;border-radius:12px;padding:9px 8px}
-.pri.old{opacity:.5}
+.pritem{display:grid;grid-template-columns:34px 1fr 36px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #E3F2FF}
+.pritem .pic{font-size:22px}
+.pritem small{display:block;color:var(--muted);font-size:12.5px}
+.pritem.soon{background:#FFF8EC;border-radius:12px;padding:9px 8px}
+.pritem.old{opacity:.5}
 #famView{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
 #famView.fv-work{background:linear-gradient(160deg,#0077FF,#00C2FF);color:#fff}
 #famView.fv-home{background:linear-gradient(160deg,#00B8A6,#34D399);color:#fff}
@@ -736,7 +736,7 @@ details.more .g2{margin-top:10px}
 #printArea table.off th,#printArea table.off td{font-size:10.5pt;padding:5px 7px}
 [data-theme=dark] .tipcard{background:var(--card)}
 [data-theme=dark] .cdcode{background:var(--field)}
-[data-theme=dark] .pri.soon{background:#33260B}
+[data-theme=dark] .pritem.soon{background:#33260B}
 
 /* ===================== v12: parte 6 ===================== */
 .watchwrap{display:flex;flex-direction:column;align-items:center;margin:14px 0 4px}
@@ -864,6 +864,9 @@ td .fld.mood{width:130px}
 [data-theme=dark] .drawer{background:#06122F}
 [data-theme=dark] .fabhelp{background:#0077FF}
 .helpbox p{margin:0 0 10px;line-height:1.55;font-size:14.5px}
+.qbtns .big{white-space:nowrap;padding:0 12px;gap:8px}
+.qbtns .big .qsm{font-size:15px;font-weight:800;opacity:1;color:inherit;margin-left:0;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:999px}
+#auto .tbtns .btn{white-space:normal;line-height:1.25;padding:10px 16px;font-size:15px}
 .pgoff{display:none!important}
 .pghead{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
 .pghead h2{margin:0;font-family:'Sora',sans-serif;font-size:24px;font-weight:800}
@@ -1916,8 +1919,8 @@ function renderQuick(){
   else pt.hidden = true;
   $('bPause').innerHTML = svg('pause') + (d.pIn ? 'Fine pausa' : 'Inizio pausa');
   renderLive(); renderTalk(); renderAppt(); renderWatch();
-  $('bIn').innerHTML  = svg('login')  + (d.in  ? `Modifica entrata <small class="qsm">${d.in}</small>`  : '🟢 Entro ora');
-  $('bOut').innerHTML = svg('logout') + (d.out ? `Modifica uscita <small class="qsm">${d.out}</small>` : '🔴 Esco ora');
+  $('bIn').innerHTML  = svg('login')  + (d.in  ? `<span class="qlab">Entrata</span><small class="qsm">${d.in} ✏️</small>`  : '🟢 Entro ora');
+  $('bOut').innerHTML = svg('logout') + (d.out ? `<span class="qlab">Uscita</span><small class="qsm">${d.out} ✏️</small>` : '🔴 Esco ora');
 }
 
 function renderDash(Y){
@@ -3719,7 +3722,7 @@ function renderPromemoria(){
   const L = DB.reminders.map(r=>({ r, k:nextOcc(r) })).map(x=>({ ...x, n:daysTo(x.k) })).sort((a,b)=>a.k<b.k?-1:1);
   $('prList').innerHTML = L.length ? L.map(({r,k,n})=>{ const [y,m,d] = k.split('-');
     const when = n<0 ? 'passato' : n===0 ? '<b class="neg">oggi</b>' : n===1 ? '<b>domani</b>' : `tra ${n} giorni`;
-    return `<div class="pri ${n<0?'old':''} ${n>=0&&n<=3?'soon':''}"><span class="pic">${prIcon(r.text)}</span>
+    return `<div class="pritem ${n<0?'old':''} ${n>=0&&n<=3?'soon':''}"><span class="pic">${prIcon(r.text)}</span>
       <div><b>${esc(r.text)}</b><small>${+d} ${MESI[+m-1].toLowerCase()}${r.yearly?' · ogni anno':' '+y} · ${when}</small></div>
       <button class="ib" data-prdel="${r.id}" title="Elimina">${svg('reset')}</button></div>`; }).join('')
     : '<div class="muted">Nessun promemoria. Aggiungi per esempio "Compleanno collega" o "Scade permesso".</div>';
