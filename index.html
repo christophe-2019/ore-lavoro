@@ -883,6 +883,16 @@ td .fld.mood{width:130px}
 .qbtns .big .qsm{font-size:15px;font-weight:800;opacity:1;color:inherit;margin-left:0;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:999px}
 #auto .tbtns .btn{white-space:normal;line-height:1.25;padding:10px 16px;font-size:15px}
 .pgoff{display:none!important}
+.gpsbox{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
+.gpsbox .gh{font-weight:800;font-size:15px}
+.gpsbox .btn{width:100%;justify-content:center}
+.gpsrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gpsrow .btn{flex:1;width:auto;min-width:130px}
+.gdist{font-family:'Sora',sans-serif;font-size:22px;font-weight:800}
+.gdist.in{color:#059669}.gdist.out{color:#EA580C}
+.gpsdot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#94A3B8;margin-right:6px;vertical-align:middle}
+.gpsdot.on{background:#10B981;box-shadow:0 0 0 4px rgba(16,185,129,.2);animation:gpul 1.6s infinite}
+@keyframes gpul{50%{box-shadow:0 0 0 8px rgba(16,185,129,0)}}
 .dlang button.on{background:#E6B53A;color:#0B1F5C}
 .pghead{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
 .pghead h2{margin:0;font-family:'Sora',sans-serif;font-size:24px;font-weight:800}
@@ -1012,9 +1022,10 @@ td .fld.mood{width:130px}
       <div class="pnote" id="qrLast"></div>
     </div>
     <div class="card pad progress" id="auto" data-pg="timbra">
-      <div class="ptop"><span class="t">🚗 In auto</span><span class="n">simulazione, senza GPS</span></div>
+      <div class="ptop"><span class="t">🚗 In auto</span><span class="n" id="gpsState">GPS</span></div>
       <div class="tbtns" style="margin-top:10px"><button class="btn pri" data-au="go">🚗 Sto andando al lavoro</button><button class="btn" data-au="home">🏠 Sto tornando a casa</button></div>
       <div id="autoConf"></div>
+      <div class="gpsbox" id="gpsBox"></div>
     </div>
     <div class="card pad progress tipcard" id="tips" data-pg="home"></div>
     <span id="anchorTop"></span>
@@ -2279,7 +2290,7 @@ function refresh(){
   renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   renderGame(); renderFamily(); renderYearMap(); renderYearCmp();
   renderTips(); renderPromemoria(); renderFamView(); renderCong();
-  renderHello(); renderHomeCards(Y); renderQrLast();
+  renderHello(); renderHomeCards(Y); renderQrLast(); renderGps();
   renderYPhrase(Y); renderMood(); renderSleep(); renderLife(); renderAlt(Y);
   if($('v-archivio').classList.contains('on')) renderArchive();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
@@ -3920,6 +3931,126 @@ $('langSel').addEventListener('change', e=>setLang(e.target.value));
 const _confirm = window.confirm.bind(window), _alert = window.alert.bind(window);
 window.confirm = m => _confirm(trStr(String(m))); window.alert = m => _alert(trStr(String(m)));
 
+
+/* =========================== GPS: TIMBRATURA CON LA POSIZIONE ===========================
+   1) Salvi la posizione del lavoro (una volta, quando sei lì).
+   2) "Dove sono?" misura la distanza e propone la timbratura giusta.
+   3) Timbratura automatica: con l'app aperta, quando entri nel raggio del lavoro segna l'entrata,
+      quando ti allontani segna l'uscita. Sempre con "Annulla". Le app web non possono usare il GPS
+      con l'app chiusa: è un limite del telefono. Avvisi mai bloccanti. */
+Object.assign(I18N, {
+ "GPS":["GPS","GPS"], "GPS attivo":["GPS actif","GPS on"],
+ "📍 Timbra con il GPS":["📍 Pointer avec le GPS","📍 Clock in with GPS"],
+ "Quando sei al lavoro salva qui la posizione: poi l'app capisce da sola se sei arrivato o se sei uscito.":["Quand tu es au travail, enregistre ici la position : ensuite l'app comprend toute seule si tu es arrivé ou sorti.","When you're at work save the position here: then the app works out by itself if you've arrived or left."],
+ "📍 Sono al lavoro: salva posizione":["📍 Je suis au travail : enregistrer la position","📍 I'm at work: save position"],
+ "📍 Dove sono?":["📍 Où suis-je ?","📍 Where am I?"],
+ "🛰️ Timbratura automatica GPS":["🛰️ Pointage automatique GPS","🛰️ Automatic GPS clock-in"],
+ "Raggio":["Rayon","Radius"], "# m":["# m","# m"],
+ "Lavoro salvato":["Travail enregistré","Work saved"], "precisione # m":["précision # m","accuracy # m"],
+ "🔄 Cambia posizione":["🔄 Changer la position","🔄 Change position"], "🗑️ Elimina":["🗑️ Supprimer","🗑️ Delete"],
+ "dal lavoro":["du travail","from work"], "Sei al lavoro ✅":["Tu es au travail ✅","You're at work ✅"], "Sei fuori dal lavoro":["Tu es hors du travail","You're away from work"],
+ "🟢 Timbra entrata ora":["🟢 Pointer l'entrée maintenant","🟢 Clock in now"], "🔴 Timbra uscita ora":["🔴 Pointer la sortie maintenant","🔴 Clock out now"],
+ "Cerco la posizione…":["Je cherche la position…","Getting your position…"],
+ "Posizione non disponibile: attiva il GPS e consenti la posizione all'app.":["Position indisponible : active le GPS et autorise la position pour l'app.","Position not available: turn on GPS and allow location for the app."],
+ "Segnale GPS debole (# m): riprova all'aperto.":["Signal GPS faible (# m) : réessaie à l'extérieur.","Weak GPS signal (# m): try again outdoors."],
+ "Posizione del lavoro salvata":["Position du travail enregistrée","Work position saved"],
+ "Eliminare la posizione del lavoro?":["Supprimer la position du travail ?","Delete the work position?"],
+ "Funziona con l'app aperta (anche in sottofondo per poco): il telefono non permette alle app web di usare il GPS quando sono chiuse. La posizione resta solo sul tuo telefono.":["Fonctionne avec l'app ouverte : le téléphone ne permet pas aux apps web d'utiliser le GPS quand elles sont fermées. La position reste seulement sur ton téléphone.","Works while the app is open: the phone doesn't let web apps use GPS when they're closed. The position stays only on your phone."],
+ "In attesa: entra nel raggio del lavoro per timbrare l'entrata.":["En attente : entre dans le rayon du travail pour pointer l'entrée.","Waiting: enter the work radius to clock in."],
+ "In attesa: esci dal raggio del lavoro per timbrare l'uscita.":["En attente : sors du rayon du travail pour pointer la sortie.","Waiting: leave the work radius to clock out."],
+ "Oggi entrata e uscita sono già segnate.":["Aujourd'hui l'entrée et la sortie sont déjà notées.","Today's clock-in and clock-out are already recorded."],
+ "Timbratura salvata con GPS":["Pointage enregistré avec GPS","Clock-in saved with GPS"],
+ "Arrivato al lavoro · # m":["Arrivé au travail · # m","Arrived at work · # m"], "Uscito dal lavoro · # m":["Sorti du travail · # m","Left work · # m"]
+});
+const gpsDist = (a, b) => { const R = 6371000, r = x => x*Math.PI/180, dLa = r(b.lat-a.lat), dLo = r(b.lon-a.lon);
+  const h = Math.sin(dLa/2)**2 + Math.cos(r(a.lat))*Math.cos(r(b.lat))*Math.sin(dLo/2)**2; return Math.round(2*R*Math.asin(Math.sqrt(h))); };
+const gpsR = () => Number(DB.settings.gpsR) || 150;
+const fmtM = m => m >= 1000 ? (m/1000).toFixed(1).replace('.',',') + ' km' : m + ' m';
+let gpsWatch = null, gpsLast = null, gpsInside = null;
+function gpsGet(){ return new Promise((ok, ko)=>{ if(!navigator.geolocation) return ko(new Error('no'));
+  navigator.geolocation.getCurrentPosition(p=>ok(p), ko, { enableHighAccuracy:true, timeout:20000, maximumAge:15000 }); }); }
+function gpsStamp(which, dist){
+  const tk = nowKey(), d = DB.days[tk] || {}, now = toHHMM(nowMin());
+  if(isClosedKey(tk)){ toast(closedMsg); return; }
+  qrUndo = { k:tk, prev:{ in:d.in||'', out:d.out||'' } };
+  setDay(tk, which==='in' ? { in:now, gIn:dist } : { out:now, gOut:dist });
+  const [y,m] = tk.split('-').map(Number);
+  if(y===YEAR && m-1===curMonth){ const box = document.getElementById('d-'+tk); if(box) redrawDay(box); }
+  refresh(); applyFilter(); if(navigator.vibrate) navigator.vibrate([120,60,120]);
+  showQrOk(which==='in' ? '🟢' : '🔴', `${which==='in' ? 'Entrata' : 'Uscita'} ${now}`, which==='in' ? `Arrivato al lavoro · ${dist} m` : `Uscito dal lavoro · ${dist} m`, true);
+  renderGps();
+}
+/* Controlla la posizione (manuale o automatica) */
+function gpsCheck(pos, auto){
+  const W = DB.settings.gpsWork; if(!W) return;
+  const acc = Math.round(pos.coords.accuracy), here = { lat:pos.coords.latitude, lon:pos.coords.longitude };
+  const dist = gpsDist(here, W), R = gpsR();
+  gpsLast = { dist, acc, at:Date.now() };
+  if(auto && acc <= 120){
+    const tk = nowKey(), d = DB.days[tk] || {}, info = dayInfo(tk);
+    const inside = dist <= R, farOut = dist > R + Math.max(80, acc);
+    if(inside && !d.in && !d.stato && info.work) gpsStamp('in', dist);
+    else if(farOut && d.in && !d.out && gpsInside===true && ((nowMin() - toMin(d.in) + 1440) % 1440) >= 10) gpsStamp('out', dist);   // almeno 10 min dopo l'entrata
+    if(inside) gpsInside = true; else if(farOut) gpsInside = false;
+  }
+  renderGps();
+}
+function gpsStart(){
+  if(gpsWatch!=null || !navigator.geolocation || !DB.settings.gpsAuto || !DB.settings.gpsWork) return;
+  gpsInside = null;
+  gpsWatch = navigator.geolocation.watchPosition(p=>gpsCheck(p, true), ()=>{ gpsLast = { err:true }; renderGps(); }, { enableHighAccuracy:true, maximumAge:30000, timeout:60000 });
+}
+function gpsStop(){ if(gpsWatch!=null){ navigator.geolocation.clearWatch(gpsWatch); gpsWatch = null; } }
+document.addEventListener('visibilitychange', ()=>{ if(document.visibilityState==='visible') gpsStart(); });
+function renderGps(){
+  const W = DB.settings.gpsWork, box = $('gpsBox'); if(!box) return;
+  $('gpsState').innerHTML = gpsWatch!=null ? '<span class="gpsdot on"></span>GPS attivo' : 'GPS';
+  if(!W){
+    box.innerHTML = `<div class="gh">📍 Timbra con il GPS</div>
+      <div class="pnote">Quando sei al lavoro salva qui la posizione: poi l'app capisce da sola se sei arrivato o se sei uscito.</div>
+      <button class="btn pri" data-gp="save">📍 Sono al lavoro: salva posizione</button>`;
+    return;
+  }
+  const tk = nowKey(), d = DB.days[tk] || {}, R = gpsR();
+  let st = '';
+  if(gpsLast && gpsLast.err) st = `<div class="pnote">Posizione non disponibile: attiva il GPS e consenti la posizione all'app.</div>`;
+  else if(gpsLast && gpsLast.dist!=null){
+    const inside = gpsLast.dist <= R;
+    st = `<div><span class="gdist ${inside?'in':'out'}">${fmtM(gpsLast.dist)}</span> <span class="muted">dal lavoro</span> · <span class="muted">precisione ${gpsLast.acc} m</span></div>
+      <div class="pnote"><b>${inside ? 'Sei al lavoro ✅' : 'Sei fuori dal lavoro'}</b></div>`;
+    if(!DB.settings.gpsAuto){
+      if(inside && !d.in) st += `<button class="btn pri" data-gp="in">🟢 Timbra entrata ora</button>`;
+      else if(!inside && d.in && !d.out) st += `<button class="btn pri" data-gp="out">🔴 Timbra uscita ora</button>`;
+    }
+  }
+  const wait = DB.settings.gpsAuto ? `<div class="pnote">${!d.in ? 'In attesa: entra nel raggio del lavoro per timbrare l\'entrata.' : !d.out ? 'In attesa: esci dal raggio del lavoro per timbrare l\'uscita.' : 'Oggi entrata e uscita sono già segnate.'}</div>` : '';
+  box.innerHTML = `<div class="gh">📍 Timbra con il GPS</div>
+    <div class="pnote">✅ <span>Lavoro salvato</span> · <span>Raggio</span> <select class="fld sel" id="gpsRsel" style="display:inline-block;width:auto;min-height:34px;padding:0 30px 0 10px">${[100,150,250,500].map(v=>`<option value="${v}" ${v===R?'selected':''}>${v} m</option>`).join('')}</select></div>
+    <label class="sw">🛰️ Timbratura automatica GPS<input type="checkbox" id="gpsAutoChk" ${DB.settings.gpsAuto?'checked':''}></label>
+    ${wait}${st}
+    <button class="btn" data-gp="check">📍 Dove sono?</button>
+    <div class="gpsrow"><button class="btn" data-gp="save">🔄 Cambia posizione</button><button class="btn" data-gp="del">🗑️ Elimina</button></div>
+    <div class="pnote" style="font-size:12.5px">Funziona con l'app aperta (anche in sottofondo per poco): il telefono non permette alle app web di usare il GPS quando sono chiuse. La posizione resta solo sul tuo telefono.</div>`;
+}
+$('gpsBox').addEventListener('click', async e=>{
+  const b = e.target.closest('[data-gp]'); if(!b) return; const a = b.dataset.gp;
+  if(a==='in' || a==='out'){ gpsStamp(a, gpsLast ? gpsLast.dist : 0); return; }
+  if(a==='del'){ if(!confirm('Eliminare la posizione del lavoro?')) return; DB.settings.gpsWork = null; DB.settings.gpsAuto = false; save(); gpsStop(); gpsLast = null; renderGps(); return; }
+  toast('Cerco la posizione…');
+  try{
+    const p = await gpsGet(), acc = Math.round(p.coords.accuracy);
+    if(a==='save'){
+      if(acc > 150){ toast(`Segnale GPS debole (${acc} m): riprova all'aperto.`); return; }
+      DB.settings.gpsWork = { lat:p.coords.latitude, lon:p.coords.longitude, acc }; save(); toast('Posizione del lavoro salvata');
+      gpsLast = { dist:0, acc, at:Date.now() }; renderGps();
+    } else gpsCheck(p, false);
+  }catch(err){ gpsLast = { err:true }; renderGps(); toast('Posizione non disponibile: attiva il GPS e consenti la posizione all\'app.'); }
+});
+$('gpsBox').addEventListener('change', e=>{
+  if(e.target.id==='gpsRsel'){ DB.settings.gpsR = Number(e.target.value); save(); renderGps(); }
+  if(e.target.id==='gpsAutoChk'){ DB.settings.gpsAuto = e.target.checked; save(); if(DB.settings.gpsAuto) gpsStart(); else gpsStop(); renderGps(); }
+});
+
 /* =========================== APPUNTAMENTO DI OGGI =========================== */
 function renderAppt(){
   const tk = nowKey(), d = DB.days[tk] || {}, c = calcDay(tk), viaggio = num(DB.settings.viaggioMin) ?? 30;
@@ -4351,7 +4482,7 @@ $('bInstall').onclick = doInstall; $('bInstall2').onclick = doInstall;
 /* =========================== AVVIO =========================== */
 load();
 (function(){ const n=new Date(); YEAR = n.getFullYear()<2026 ? 2026 : n.getFullYear(); curMonth = n.getFullYear()<2026 ? 11 : n.getMonth(); })();
-applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderCongSet(); renderPinState(); renderAll(); showInstall(); lockNow(); applyLang(); handleQrUrl();
+applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderCongSet(); renderPinState(); renderAll(); showInstall(); lockNow(); applyLang(); handleQrUrl(); gpsStart();
 if(!canSave) toast('Attenzione: questo browser non permette il salvataggio');
 </script>
 </body>
