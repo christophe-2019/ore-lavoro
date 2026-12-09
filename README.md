@@ -1,4 +1,6 @@
-# Ore Lavoro
+# Ore Lavoro · by OBtec
+
+<img src="icons/icon-192.png" width="96" alt="Logo OBtec">
 
 App per registrare le ore di lavoro dai cartellini: entrata, uscita, pause, straordinari, ritardi, ferie, permessi, banca ore e buoni pasto.
 Si installa su **Android, iPhone e PC** e funziona anche senza internet.
@@ -16,6 +18,10 @@ Si installa su **Android, iPhone e PC** e funziona anche senza internet.
 - Controllo errori, promemoria delle uscite dimenticate e calendario a colori
 - PDF del mese da stampare o condividere, esportazione Excel (CSV) e riepiloghi in testo
 - Chiusura del mese, annulla modifica, blocco con PIN, tema scuro, backup e ripristino
+- **Timbratura con QR**: QR di entrata, uscita o unico da stampare e attaccare all'ingresso
+- **Lingue**: italiano, francese e inglese
+- Grafica OBtec: pagine separate, barra in basso e menu laterale con preferiti
+- Congedo parentale, turni, due lavori, trasferte, modalità famiglia e PDF ufficiale per l'azienda
 
 ## Privacy
 
@@ -32,7 +38,7 @@ Per passare i dati da un dispositivo all'altro: *Impostazioni → Scarica backup
 | `icons/` | Icone dell'app |
 
 ### Aggiornare l'app
-Dopo aver modificato `index.html`, cambia la versione in `sw.js` (`ore-lavoro-v1` → `ore-lavoro-v2`) così i dispositivi scaricano l'aggiornamento.
+Dopo aver modificato `index.html`, cambia la versione in `sw.js` (es. `ore-lavoro-v14` → `ore-lavoro-v15`) così i dispositivi scaricano l'aggiornamento.
 
 ---
 © ASSI CHRISTOPHE
