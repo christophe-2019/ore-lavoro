@@ -551,6 +551,27 @@ td{border-bottom-color:#E3F2FF}
 [data-theme=dark] .warn,[data-theme=dark] .remind{background:#33260B;border-color:#5C4510;color:#FBBF24}
 [data-theme=dark] .hero{background:linear-gradient(135deg,#0057C8 0%,#0077FF 55%,#00A6E0 100%)}
 [data-theme=dark] .bar{background:#18406A}
+
+/* ===================== v7 ===================== */
+@media(min-width:1024px){.grid.one3{grid-template-columns:repeat(5,1fr)}}
+.qsm{font-size:.8em;opacity:.85;font-weight:700;margin-left:2px}
+.day.inc{border:2px solid #FB923C;box-shadow:0 0 0 4px rgba(251,146,60,.12)}
+tr.inc td{border-top:2px solid #FB923C;border-bottom:2px solid #FB923C}
+.ctr{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.ctr div{background:#F3FAFF;border:1.5px solid #DDEFFF;border-radius:14px;padding:10px 12px;min-width:0}
+.ctr span{display:block;font-size:10.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.ctr b{display:block;font-family:'Sora',sans-serif;font-size:clamp(15px,4.4vw,20px);font-weight:800;margin-top:2px;white-space:nowrap}
+.ctr small{font-size:11.5px;color:var(--muted);font-weight:600}
+#azTable{min-width:0}
+#azTable td,#azTable th{white-space:nowrap}
+@media(max-width:520px){#azTable td,#azTable th{padding:8px 5px;font-size:12.5px}#azTable .muted{display:none}.seg button{padding:0 10px;font-size:12.5px}}
+#azTable tfoot td{position:static;font-size:15px}
+.az-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:12px}
+.az-head b{font-family:'Sora',sans-serif;font-size:16px}
+.az-sign{margin:16px 0 0;padding-top:14px;border-top:2px solid var(--ink)}
+.hk2{display:block;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+#impTxt{font-family:ui-monospace,Menlo,monospace}
+[data-theme=dark] .ctr div{background:var(--field);border-color:var(--line)}
 </style>
 </head>
 <body>
@@ -607,6 +628,7 @@ td{border-bottom-color:#E3F2FF}
     <div class="seg" id="seg">
       <button data-view="mese" class="on">Mese</button>
       <button data-view="anno">Riepilogo anno</button>
+      <button data-view="azienda">Per l'azienda</button>
       <button data-view="impostazioni">Impostazioni</button>
     </div>
     <span class="autosave">Salvataggio automatico · Tutti i 12 mesi</span>
@@ -645,6 +667,7 @@ td{border-bottom-color:#E3F2FF}
     <div class="sec">
       <h2 id="yTitle">Dashboard annuale</h2>
       <div class="grid g3 g6" id="kpiYear"></div>
+      <h2 style="margin-top:24px">Ferie &amp; Permessi</h2>
       <div class="grid one3" id="kpiBal"></div>
       <div class="card strip" id="yStrip"></div>
     </div>
@@ -657,6 +680,7 @@ td{border-bottom-color:#E3F2FF}
         <div class="bar"><div id="pBar" style="width:0"></div></div>
         <div class="pnote" id="pNote"></div>
       </div>
+      <div class="card pad progress" id="contract"></div>
       <div class="card pad checks" id="checks"></div>
 
       <div class="acts">
@@ -754,7 +778,7 @@ td{border-bottom-color:#E3F2FF}
       </div>
     </div>
     <div class="sec">
-      <h2>Statistiche personali</h2>
+      <h2>Le mie statistiche</h2>
       <p class="sub" id="statSub"></p>
       <div class="grid g3 g6" id="stats"></div>
     </div>
@@ -765,10 +789,29 @@ td{border-bottom-color:#E3F2FF}
   </section>
 
   <!-- ===================== VISTA IMPOSTAZIONI ===================== -->
+  <!-- ===================== VISTA PER L'AZIENDA ===================== -->
+  <section class="view" id="v-azienda">
+    <div class="sec">
+      <h2 id="azTitle">Riepilogo per l'azienda</h2>
+      <p class="sub">Tabella pulita da consegnare o copiare. Cambia mese dai pulsanti in alto.</p>
+      <div class="card pad">
+        <div class="az-head"><div><span class="hk2">Dipendente</span><b>ASSI CHRISTOPHE</b></div><div style="text-align:right"><span class="hk2">Periodo</span><b id="azPer"></b></div></div>
+        <div class="tbl"><table id="azTable"><thead><tr><th>Data</th><th>Entrata</th><th>Uscita</th><th>Totale</th><th>Straord.</th></tr></thead><tbody id="azBody"></tbody><tfoot id="azFoot"></tfoot></table></div>
+        <div class="az-head az-sign"><div><span class="hk2">Firma</span><b id="azFirma"></b></div><div style="text-align:right"><span class="hk2">Data</span><b id="azData"></b></div></div>
+      </div>
+      <div class="acts">
+        <button class="btn pri" id="bAzCopy"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copia riepilogo</button>
+        <button class="btn" id="bAzPdf">PDF del mese</button>
+        <button class="btn" id="bAzShare">Condividi PDF</button>
+      </div>
+    </div>
+  </section>
+
   <section class="view" id="v-impostazioni">
     <div class="sec">
       <h2>Orari</h2>
       <div class="card pad"><div class="form">
+        <div><label class="lab">Ore contratto settimanali</label><input class="fld" type="number" step="0.5" min="0" data-s="oreSett"><div class="hint">Collegate alle ore giornaliere: 40h ÷ 5 giorni = 8h al giorno.</div></div>
         <div><label class="lab">Ore standard giornaliere</label><input class="fld" type="number" step="0.25" min="0" data-s="std"></div>
         <div><label class="lab">Pausa pranzo predefinita (minuti)</label><input class="fld" type="number" min="0" data-s="pausa"><div class="hint">Usata nei giorni con il campo Pausa vuoto.</div></div>
         <div><label class="lab">Orario standard – entrata</label><input class="fld" type="time" data-s="stdIn"></div>
@@ -801,8 +844,8 @@ td{border-bottom-color:#E3F2FF}
     <div class="sec">
       <h2>Ferie, permessi e banca ore</h2>
       <div class="card pad"><div class="form">
-        <div><label class="lab">Ore di ferie spettanti nell'anno</label><input class="fld" type="number" min="0" step="0.5" data-s="ferieOre" placeholder="es. 160 (= 20 giorni × 8h)"></div>
-        <div><label class="lab">Ore di permesso (ROL/ex festività) nell'anno</label><input class="fld" type="number" min="0" step="0.5" data-s="permOre" placeholder="es. 72"></div>
+        <div><label class="lab">Giorni di ferie spettanti nell'anno</label><input class="fld" type="number" min="0" step="0.5" data-s="ferieGg" placeholder="es. 26"></div>
+        <div><label class="lab">Ore di permesso (ROL/ex festività) nell'anno</label><input class="fld" type="number" min="0" step="0.5" data-s="permOre" placeholder="es. 32"></div>
         <div><label class="lab">Saldo iniziale banca ore (ore)</label><input class="fld" type="number" step="0.25" data-s="bancaStart" placeholder="es. 0 oppure -2,5"><div class="hint">Ore già accumulate prima di usare l'app (anche negative).</div></div>
         <label class="sw">Avvisami se manca la pausa su turni oltre 6 ore<input type="checkbox" data-s="checkPausa"></label>
       </div>
@@ -865,6 +908,8 @@ td{border-bottom-color:#E3F2FF}
         <button class="btn" id="bBackup"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Scarica backup</button>
         <button class="btn" id="bRestore"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Ripristina backup</button>
         <input type="file" id="fRestore" accept=".json,application/json" hidden>
+        <button class="btn" id="bBackupTxt">Copia backup (testo)</button>
+        <button class="btn" id="bImportTxt">Incolla backup (testo)</button>
       </div>
     </div>
   </section>
@@ -884,6 +929,14 @@ td{border-bottom-color:#E3F2FF}
 </div>
 
 <!-- Modale foto cartellino -->
+<div class="modal" id="impModal">
+  <div class="box">
+    <div class="mrow"><h3>Importa backup da testo</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <textarea id="impTxt" placeholder="Incolla qui tutto il testo del backup"></textarea>
+    <div class="mbtns"><button class="btn pri" id="bImpGo">Importa</button><button class="btn" data-close>Annulla</button></div>
+  </div>
+</div>
+
 <div class="modal" id="ocrModal">
   <div class="box">
     <div class="mrow"><h3>Foto cartellino (beta)</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -915,7 +968,7 @@ const STATI_MANUALI = ['Assenza','Ferie','Ferie ½','Ferie ore','Malattia','Perm
 const DEFAULT_SETTINGS = {
   std:8, pausa:0, goal:176, start:'08:30', stdIn:'08:30', stdOut:'16:30', round:'0',
   autoGoal:true, sabato:false, patrono:'',
-  ferieOre:'', permOre:'', bancaStart:'', checkPausa:false,
+  ferieGg:26, ferieOre:'', permOre:32, oreSett:40, bancaStart:'', checkPausa:false,
   rate:'', pStr:25, pSab:0, pDom:50, pNot:0, firma:'',
   flex:true, week:{}, bpVal:'', bpMin:6, pin:'', pinLen:0, theme:'auto'
 };
@@ -955,6 +1008,10 @@ function load(){
   DB.settings = { ...DEFAULT_SETTINGS, ...DB.settings };
   DB.monthNotes = DB.monthNotes || {};
   DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {};
+  // v7: contatori ferie in giorni, permessi 32h, ore contratto settimanali
+  if(!DB.settings.v7){ const st=DB.settings; if(st.permOre===''||st.permOre==null) st.permOre=32;
+    if(num(st.ferieOre)!=null && !st.ferieGgSet) st.ferieGg = +(num(st.ferieOre)/(Number(st.std)||8)).toFixed(1);
+    st.oreSett = (Number(st.std)||8)*(st.sabato?6:5); st.v7 = true; }
   // Orario di contratto 08:30–16:30 (aggiornamento una sola volta)
   if(!DB.settings.orario830){ Object.assign(DB.settings, { start:'08:30', stdIn:'08:30', stdOut:'16:30', orario830:true }); }
   // Migrazione note del mese dalla versione precedente ("11" → "2026-11")
@@ -1174,13 +1231,15 @@ function yearKpiHTML(Y){
        + kpi('chart','green','Mese migliore', Y.best<0?'—':MESI[Y.best], Y.best<0?'nessun dato':fmt(Y.months[Y.best].tot));
 }
 function balanceHTML(Y){
-  const s = DB.settings, fT = num(s.ferieOre), pT = num(s.permOre), r = Y.months[curMonth];
+  const s = DB.settings, fG = num(s.ferieGg), pT = num(s.permOre), r = Y.months[curMonth];
+  const dayMin = (Number(s.std)||8)*60, usedGg = Y.ferieMin/dayMin, gg = n => String(Math.round(n*10)/10).replace('.',',');
   const bar = (used, tot, cls) => `<div class="bar ${cls}"><div style="width:${tot?Math.min(100,used/tot*100):0}%"></div></div>`;
   const banca = bancaUntil(curMonth);
-  return kpi('sun','blue','Ferie residue', fT==null?'—':fmt(fT*60 - Y.ferieMin),
-            fT==null?'Imposta le ore spettanti in Impostazioni':`usate ${fmt(Y.ferieMin)} (${String(Y.ferie).replace('.',',')} gg) su ${fT}h`, fT==null?'':bar(Y.ferieMin,fT*60,'blue'))
-       + kpi('key','orange','Permessi residui', pT==null?'—':fmt(pT*60 - Y.permMin),
+  return kpi('sun','blue','Ferie rimaste', fG==null?'—':`${gg(fG - usedGg)} gg`,
+            fG==null?'Imposta i giorni spettanti in Impostazioni':`usate ${gg(usedGg)} su ${gg(fG)} giorni`, fG==null?'':bar(usedGg,fG,'blue'))
+       + kpi('key','orange','Permessi rimasti', pT==null?'—':fmt(pT*60 - Y.permMin),
             pT==null?'Imposta le ore spettanti in Impostazioni':`usati ${fmt(Y.permMin)} su ${pT}h`, pT==null?'':bar(Y.permMin,pT*60,'purple'))
+       + kpi('cal','purple','Malattia', `${Y.malattia} gg`, `nel ${YEAR}${r.malattia?` · ${r.malattia} a ${mLow()}`:''}`)
        + `<div class="card kpi"><div class="ico ${banca>=0?'green':'red'}">${svg('bank')}</div><div class="l">Banca ore a fine ${mLow()}</div>
           <div class="v ${banca>0?'pos':banca<0?'neg':''}">${fmtS(banca)}</div><div class="h">straordinari meno ore mancanti, solo giorni compilati</div></div>`
        + kpi('euro','amber',`Buoni pasto ${mLow()}`, `${r.bp}${r.bpEuro!=null?` <span style="font-size:.6em">${euro(r.bpEuro)}</span>`:''}`,
@@ -1217,7 +1276,8 @@ function renderReminder(){
   const past = Object.keys(DB.days).filter(k=>k<tk && calcDay(k).stato==='Incompleto').sort();
   if(past.length){
     const lab = past.slice(0,3).map(k=>{ const [,m,d]=k.split('-'); return `${+d} ${MESI_B[+m-1].toLowerCase()}`; }).join(', ');
-    items.push({ txt:`${past.length===1?'Un giorno passato è':past.length+' giorni passati sono'} senza uscita: ${lab}${past.length>3?'…':''}`, btn:'Sistema', act:'go:'+past[0] });
+    const cosa = k => (DB.days[k]||{}).in ? "l'uscita" : "l'entrata";
+    items.push({ txt: past.length===1 ? `Manca ${cosa(past[0])} del ${lab}. Inseriscila ora.` : `Mancano orari in ${past.length} giorni: ${lab}${past.length>3?'…':''}. Inseriscili ora.`, btn:'Completa ora', act:'go:'+past[0] });
   }
   if(Object.keys(DB.days).length){
     const lb = DB.lastBackup, days = lb ? Math.floor((new Date(nowKey()) - new Date(lb))/864e5) : null;
@@ -1238,6 +1298,8 @@ function renderQuick(){
   else if(c.pausaSet && c.pausa){ pt.hidden = false; pt.innerHTML = `Pausa di oggi: <b>${c.pausa} min</b>`; }
   else pt.hidden = true;
   $('bPause').innerHTML = svg('pause') + (d.pIn ? 'Fine pausa' : 'Inizio pausa');
+  $('bIn').innerHTML  = svg('login')  + (d.in  ? `Modifica entrata <small class="qsm">${d.in}</small>`  : '🟢 Entro ora');
+  $('bOut').innerHTML = svg('logout') + (d.out ? `Modifica uscita <small class="qsm">${d.out}</small>` : '🔴 Esco ora');
 }
 
 function renderDash(Y){
@@ -1337,7 +1399,7 @@ function cardHTML(d){
     </div>
     <div class="g2">
       <div><span class="lab">Stato</span>${statoSelect(data)}</div>
-      <div><span class="lab">Nota</span><input class="fld note" data-f="note" value="${esc(data.note||'')}" placeholder="Nota"></div>
+      <div><span class="lab">Nota</span><input class="fld note" data-f="note" value="${esc(data.note||'')}" placeholder="${info.hol?esc(info.hol):'Nota'}"></div>
     </div>
     <div class="g3b">
       <button class="dbtn" data-a="copy">${svg('copy')}Copia ieri</button>
@@ -1354,7 +1416,7 @@ function rowHTML(d){
     <td><input class="fld p" type="number" min="0" inputmode="numeric" data-f="pausa" value="${data.pausa??''}" placeholder="${DB.settings.pausa}"> <span style="font-size:13px;color:var(--muted)">min</span></td>
     <td class="c-tot"></td><td class="c-str"></td><td class="c-rit"></td><td class="c-ant"></td>
     <td><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${statoSelect(data)}<span class="c-pill"></span></div></td>
-    <td><input class="fld note" data-f="note" value="${esc(data.note||'')}" placeholder="Nota"></td>
+    <td><input class="fld note" data-f="note" value="${esc(data.note||'')}" placeholder="${info.hol?esc(info.hol):'Nota'}"></td>
     <td style="white-space:nowrap"><button class="ib" data-a="copy" title="Copia giorno precedente">${svg('copy')}</button>
       <button class="ib" data-a="std" title="Orario standard">${svg('clock')}</button>
       <button class="ib" data-a="clear" title="Azzera giorno">${svg('reset')}</button></td></tr>`;
@@ -1372,6 +1434,7 @@ function updateDay(el){
   set('.c-ant', antTxt); set('.c-ant2', antTxt + (rec>0 ? ` (${rec} recuperati)` : ''));
   const ca = el.querySelector('.c-ant'); if(ca) ca.style.color = c.anticipo ? '' : 'var(--muted)';
   el.querySelector('.c-pill').innerHTML = pillHTML(c.stato);
+  el.classList.toggle('inc', c.stato==='Incompleto');
   el.querySelector('[data-f=in]').classList.toggle('missing', c.stato==='Incompleto' && !data.in);
   el.querySelector('[data-f=out]').classList.toggle('missing', c.stato==='Incompleto' && !data.out);
 }
@@ -1461,13 +1524,14 @@ function renderYear(Y){
 
 /* Statistiche personali dell'anno */
 function renderStats(){
-  const ins=[], outs=[], byDow={}; let antN=0, antM=0, late=null, longest=null, puntuali=0, conEntrata=0, ritMese=Array(12).fill(0);
+  const ins=[], outs=[], byDow={}; let antN=0, antM=0, maxStr=null, late=null, longest=null, puntuali=0, conEntrata=0, ritMese=Array(12).fill(0);
   for(const k of Object.keys(DB.days)){
     if(!k.startsWith(YEAR+'-')) continue;
     const c = calcDay(k); if(c.tin==null) continue;
     conEntrata++; ins.push(c.tin); if(c.tout!=null) outs.push(c.tout);
     if(!c.ritardo) puntuali++;
     if(c.anticipo){ antN++; antM+=c.anticipo; }
+    if(c.straord && (!maxStr || c.straord>maxStr.v)) maxStr = { v:c.straord, k };
     if(!late || c.tin>late.v) late = { v:c.tin, k };
     if(c.tot && (!longest || c.tot>longest.v)) longest = { v:c.tot, k };
     if(c.info.work){ const b = byDow[c.info.dow] || (byDow[c.info.dow]={s:0,n:0}); b.s+=c.ritardo; b.n++; }
@@ -1485,6 +1549,8 @@ function renderStats(){
     + kpi('cal','purple','Giorno con più ritardo', worstDow&&worstDow.v>0?GIORNI[worstDow.d]:'—', worstDow&&worstDow.v>0?`media ${Math.round(worstDow.v)} min`:'nessun ritardo')
     + kpi('check','green','Puntualità entrata', Math.round(puntuali/conEntrata*100)+'%', `${puntuali} giorni su ${conEntrata} entro le ${DB.settings.start}`)
     + kpi('logout','orange','Uscite anticipate', antN, antN?`${antM} min in totale`:'nessuna')
+    + kpi('trend','orange','Giorno con più straordinario', maxStr?fmt(maxStr.v):'—', maxStr?lab(maxStr.k):'nessuno')
+    + kpi('hour','orange',`Ritardi di ${mLow()}`, `${monthStats(curMonth).rit} min`, `entrata dopo le ${DB.settings.start}`)
     + kpi('trend','sky','Giornata più lunga', longest?fmt(longest.v):'—', longest?lab(longest.k):'—')
     + (ritMese[wm]>0 ? kpi('hour','amber','Mese con più ritardi', MESI[wm], `${ritMese[wm]} min in totale`) : '');
 }
@@ -1492,7 +1558,7 @@ function renderStats(){
 /* Ricalcola tutto tranne la lista giorni */
 function refresh(){
   const Y = yearStats();
-  renderHeader(Y); renderHero(Y); renderReminder(); renderQuick(); renderDash(Y); renderChecks(); renderCalendar(); renderWeeks(); renderPayslip(Y);
+  renderHeader(Y); renderHero(Y); renderReminder(); renderQuick(); renderDash(Y); renderChecks(); renderCalendar(); renderWeeks(); renderPayslip(Y); renderContract(Y.months[curMonth]); renderAzienda(Y.months[curMonth]);
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
   updUndo();
   renderFilters(); renderDaysFoot(Y.months[curMonth]); renderSign(Y); renderYear(Y);
@@ -1594,11 +1660,11 @@ function stamp(which){
   if(isClosedKey(tk)){ toast(closedMsg); return; }
   if(which==='in'){
     if(d.in && !confirm(`Entrata già segnata alle ${d.in}. Sostituire con ${t}?`)) return;
-    setDay(tk, { in:t }); toast(`Entrata segnata: ${t}`);
+    setDay(tk, { in:t }); toast(`Timbratura salvata alle ${t}`);
   } else {
     if(!d.in && !confirm("Non c'è l'entrata di oggi. Segno lo stesso l'uscita?")) return;
     if(d.out && !confirm(`Uscita già segnata alle ${d.out}. Sostituire con ${t}?`)) return;
-    setDay(tk, { out:t }); toast(`Uscita segnata: ${t}`);
+    setDay(tk, { out:t }); toast(`Timbratura salvata alle ${t}`);
   }
   const [y,m] = tk.split('-').map(Number);
   if(y===YEAR && m-1===curMonth){ const box=document.getElementById('d-'+tk); if(box) redrawDay(box); }
@@ -1641,6 +1707,11 @@ function loadSettings(){
 document.querySelectorAll('[data-s]').forEach(el=>{
   el.addEventListener(el.type==='checkbox'||el.tagName==='SELECT'?'change':'input', ()=>{
     DB.settings[el.dataset.s] = el.type==='checkbox' ? el.checked : el.value;
+    // ore settimanali <-> ore giornaliere (5 o 6 giorni)
+    const key = el.dataset.s, gs = DB.settings.sabato ? 6 : 5, syncIn = (k,v)=>{ const i=document.querySelector(`[data-s=${k}]`); if(i && i!==el) i.value=v; };
+    if(key==='oreSett' && num(el.value)!=null){ DB.settings.std = +(num(el.value)/gs).toFixed(2); syncIn('std', DB.settings.std); }
+    if(key==='std' || key==='sabato'){ DB.settings.oreSett = +((Number(DB.settings.std)||0)*gs).toFixed(2); syncIn('oreSett', DB.settings.oreSett); }
+    if(key==='ferieGg') DB.settings.ferieGgSet = true;
     save(); applyTheme(); renderWeekSet(); renderAll();
   });
 });
@@ -1674,12 +1745,12 @@ function exportYear(){
   const Y = yearStats(), L = [`RIEPILOGO ANNO ${YEAR} – ASSI CHRISTOPHE`, '='.repeat(52)];
   Y.months.forEach((r,i)=>L.push(`${MESI[i].padEnd(10)} ${String(r.giorni).padStart(2)} gg  ${fmt(r.tot).padStart(9)}  str. ${fmt(r.str).padStart(8)}  banca ${fmtS(r.saldo).padStart(9)}`
     + (r.ferie||r.malattia||r.assenze||r.permMin?`  F${r.ferie} M${r.malattia} A${r.assenze} P${fmt(r.permMin)}`:'') + (r.pay!=null?`  ${euro(r.pay)}`:'')));
-  const fT = num(DB.settings.ferieOre), pT = num(DB.settings.permOre);
+  const fG = num(DB.settings.ferieGg), pT = num(DB.settings.permOre), dayMin = (Number(DB.settings.std)||8)*60, gg = n => String(Math.round(n*10)/10).replace('.',',');
   L.push('-'.repeat(52), `Giorni lavorati:  ${Y.giorni}`, `Ore totali:       ${fmt(Y.tot)}`, `Ore ordinarie:    ${fmt(Y.ord)}`,
     `Straordinario:    ${fmt(Y.str)}`, `Media/giorno:     ${fmt(Y.media)}`,
     `Mese migliore:    ${Y.best<0?'—':MESI[Y.best]+' ('+fmt(Y.months[Y.best].tot)+')'}`,
     `Banca ore fine anno: ${fmtS(bancaUntil(11))}`,
-    `Ferie usate: ${fmt(Y.ferieMin)}${fT!=null?` · residue ${fmt(fT*60-Y.ferieMin)}`:''}`,
+    `Ferie usate: ${gg(Y.ferieMin/dayMin)} gg${fG!=null?` · rimaste ${gg(fG-Y.ferieMin/dayMin)} gg`:''}`,
     `Permessi usati: ${fmt(Y.permMin)}${pT!=null?` · residui ${fmt(pT*60-Y.permMin)}`:''}`,
     `Assenze: ${Y.assenze} · Malattia: ${Y.malattia}`, `Buoni pasto: ${Y.bp}${Y.bpEuro!=null?' ('+euro(Y.bpEuro)+')':''}`);
   if(Y.pay!=null) L.push(`Compenso stimato anno: ${euro(Y.pay)}`);
@@ -2057,6 +2128,89 @@ $('bTheme').onclick = ()=>{
   save(); applyTheme(); loadSettings();
 };
 if(darkMq.addEventListener) darkMq.addEventListener('change', applyTheme);
+
+/* =========================== CONFRONTO CON IL CONTRATTO =========================== */
+function renderContract(r){
+  const tk = nowKey(), fk = firstDataKey(); let exp = 0;
+  // ore che il contratto chiede fino a oggi (giorni lavorativi già passati, esclusi ferie/malattia/festivi)
+  for(let d=1; d<=daysIn(curMonth); d++){
+    const k = keyOf(curMonth,d), c = calcDay(k);
+    if(!c.info.work || ['Ferie','Malattia','Festivo'].includes(c.manual)) continue;
+    if(fk && k < fk) continue;
+    if(k < tk || (k===tk && c.stato==='Completo'))
+      exp += c.stdMin - c.perm - (['Ferie ½','Ferie ore'].includes(c.manual) ? c.ferie : 0);
+  }
+  const diff = r.tot - exp, diffM = r.tot - r.goal, sett = num(DB.settings.oreSett);
+  const col = v => v>0 ? 'pos' : v<0 ? 'neg' : '';
+  $('contract').innerHTML = `
+    <div class="ptop"><span class="t">Confronto con il contratto</span><span class="n">${sett!=null?`${String(sett).replace('.',',')}h a settimana`:''}</span></div>
+    <div class="ctr">
+      <div><span>Ore da contratto</span><b>${fmt(r.goal)}</b><small>tutto il mese</small></div>
+      <div><span>Ore fatte</span><b>${fmt(r.tot)}</b><small>fino a oggi</small></div>
+      <div><span>Differenza</span><b class="${col(diff)}">${fmtS(diff)}</b><small>rispetto a oggi</small></div>
+    </div>
+    <div class="pnote">${diffM<0 ? `<b class="neg">Mancano ${fmt(-diffM)}</b> per completare le ore del mese.` : `<b class="pos">Hai fatto +${fmt(diffM)}</b> oltre le ore del contratto.`}
+      ${exp ? `Ad oggi il contratto chiede <b>${fmt(exp)}</b>: ${diff>=0 ? `<span class="pos">sei in pari o avanti</span>` : `<span class="neg">sei indietro di ${fmt(-diff)}</span>`}${monthChecks(curMonth).some(i=>i.txt==='Giorno lavorativo senza dati')?' (i giorni lavorativi vuoti contano come non lavorati).':'.'}` : ''}</div>`;
+}
+
+/* =========================== RIEPILOGO PER L'AZIENDA =========================== */
+function azRows(m){
+  const rows = [];
+  for(let d=1; d<=daysIn(m); d++){
+    const k = keyOf(m,d), c = calcDay(k), dd = DB.days[k] || {};
+    if(!dd.in && !dd.out && !c.manual) continue;               // solo i giorni con dati
+    rows.push({ d, k, c, dd });
+  }
+  return rows;
+}
+function renderAzienda(r){
+  $('azTitle').textContent = `Riepilogo per l'azienda · ${MESI[curMonth]}`;
+  $('azPer').textContent = `${MESI[curMonth]} ${YEAR}`;
+  const rows = azRows(curMonth);
+  $('azBody').innerHTML = rows.length ? rows.map(({d,c,dd})=>`<tr><td><b>${pad(d)}/${pad(curMonth+1)}</b> <span class="muted">${GIORNI_B[c.info.dow]}</span></td>
+      <td>${c.manual && !dd.in ? `<span class="pill p-${c.manual.split(' ')[0]}">${c.manual}</span>` : (dd.in||'—')}</td><td>${dd.out||'—'}</td>
+      <td><b>${c.tot?fmt(c.tot):'—'}</b></td><td>${c.straord?fmt(c.straord):'—'}</td></tr>`).join('')
+    : `<tr><td colspan="5" class="muted" style="text-align:center;padding:20px">Nessun giorno inserito in ${mLow()}</td></tr>`;
+  $('azFoot').innerHTML = `<tr><td colspan="3">Totale mese</td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td></tr>`;
+  $('azFirma').textContent = DB.settings.firma || 'ASSI CHRISTOPHE';
+  $('azData').textContent = new Date().toLocaleDateString('it-IT');
+}
+function azText(m){
+  const r = monthStats(m), L = [`RIEPILOGO ORE – ASSI CHRISTOPHE`, `${MESI[m]} ${YEAR}`, '',
+    `${'Data'.padEnd(10)}${'Entrata'.padEnd(10)}${'Uscita'.padEnd(9)}${'Totale'.padEnd(10)}Straordinario`, '-'.repeat(50)];
+  for(const {d,c,dd} of azRows(m))
+    L.push(`${(pad(d)+'/'+pad(m+1)+' '+GIORNI_B[c.info.dow]).padEnd(10)}${((c.manual&&!dd.in)?c.manual:(dd.in||'—')).padEnd(10)}${(dd.out||'—').padEnd(9)}${(c.tot?fmt(c.tot):'—').padEnd(10)}${c.straord?fmt(c.straord):'—'}`);
+  L.push('-'.repeat(50), `Totale mese:          ${fmt(r.tot)}`, `Totale straordinario: ${fmt(r.str)}`, '',
+    `Firma: ${DB.settings.firma || 'ASSI CHRISTOPHE'}`, `Data: ${new Date().toLocaleDateString('it-IT')}`);
+  return L.join('\n');
+}
+async function copyText(txt, title, file){
+  try{ await navigator.clipboard.writeText(txt); toast('Riepilogo copiato: incollalo dove vuoi'); }
+  catch(e){ openModal(title, txt, file); }
+}
+$('bAzCopy').onclick = ()=>copyText(azText(curMonth), `Riepilogo per l'azienda · ${MESI[curMonth]} ${YEAR}`, `Riepilogo_${MESI[curMonth]}_${YEAR}.txt`);
+$('bAzPdf').onclick = ()=>$('bPdf').click();
+$('bAzShare').onclick = ()=>$('bSharePdf').click();
+
+/* =========================== BACKUP COME TESTO =========================== */
+function restoreFrom(o){
+  if(!o || !o.days) throw new Error('formato');
+  if(!confirm('Sostituire i dati attuali con quelli del backup?')) return false;
+  localStorage.setItem(KEY, JSON.stringify(o));
+  load(); applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderPinState(); renderAll();
+  toast('Backup ripristinato'); return true;
+}
+$('bBackupTxt').onclick = async ()=>{
+  const txt = JSON.stringify(DB);
+  DB.lastBackup = nowKey(); save(); renderReminder();
+  try{ await navigator.clipboard.writeText(txt); toast('Backup copiato: incollalo in una nota o in una mail'); }
+  catch(e){ openModal('Backup (testo)', txt, `Backup_Ore_Lavoro_${nowKey()}.txt`); }
+};
+$('bImportTxt').onclick = ()=>{ $('impTxt').value = ''; $('impModal').classList.add('on'); setTimeout(()=>$('impTxt').focus(), 50); };
+$('bImpGo').onclick = ()=>{
+  try{ if(restoreFrom(JSON.parse($('impTxt').value.trim()))) $('impModal').classList.remove('on'); }
+  catch(e){ toast('Testo non valido: incolla tutto il backup, dalla prima all\'ultima parentesi'); }
+};
 
 /* Toast */
 let tt;
