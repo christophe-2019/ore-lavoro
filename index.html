@@ -704,6 +704,39 @@ details.more .g2{margin-top:10px}
 [data-theme=dark] .langsw button{background:var(--card);border-color:var(--line)}
 [data-theme=dark] .langsw button.on{background:var(--blue);color:#fff}
 [data-theme=dark] .m-e,[data-theme=dark] .m-f{background:#12304F!important}
+
+/* ===================== v11: parte 5 ===================== */
+.linkbtn{background:none;border:0;color:var(--blue-d);font-weight:800;font-size:13px;padding:6px 0;text-align:left;margin-top:6px;word-break:break-all}
+.linkbtn[hidden]{display:none}
+.appt{margin-top:12px}
+.appt .fld{max-width:160px}
+.tipcard .tip{font-size:15px;line-height:1.5;margin-top:8px;font-weight:600}
+.tipcard{background:linear-gradient(135deg,#FFFFFF,#F0F8FF)}
+.prform{display:grid;grid-template-columns:1fr;gap:8px;margin:10px 0}
+@media(min-width:640px){.prform{grid-template-columns:150px 1fr auto auto;align-items:center}}
+.prchk{font-size:13px;font-weight:700;color:var(--muted);display:flex;align-items:center;gap:6px}
+.prchk input{width:18px;height:18px;accent-color:#0077FF}
+.pri{display:grid;grid-template-columns:34px 1fr 36px;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #E3F2FF}
+.pri .pic{font-size:22px}
+.pri small{display:block;color:var(--muted);font-size:12.5px}
+.pri.soon{background:#FFF8EC;border-radius:12px;padding:9px 8px}
+.pri.old{opacity:.5}
+#famView{position:fixed;inset:0;z-index:150;display:flex;align-items:center;justify-content:center;padding:24px;text-align:center}
+#famView.fv-work{background:linear-gradient(160deg,#0077FF,#00C2FF);color:#fff}
+#famView.fv-home{background:linear-gradient(160deg,#00B8A6,#34D399);color:#fff}
+.fvbox{max-width:420px}
+.fvdate{margin-top:14px;font-weight:700;opacity:.9}
+.fvicon{font-size:84px;margin:18px 0 6px}
+.fvtxt{font-family:'Sora',sans-serif;font-size:clamp(26px,8vw,38px);font-weight:800;line-height:1.15}
+.fvsub{font-size:17px;font-weight:600;margin-top:10px;opacity:.95}
+#famView .lforgot{color:#fff;opacity:.85;margin-top:40px}
+.cdqr{display:flex;justify-content:center;margin:16px 0 8px;min-height:20px}
+.cdqr svg{width:220px;height:220px;background:#fff;border-radius:12px}
+.cdcode{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:clamp(15px,4.6vw,20px);font-weight:800;letter-spacing:.04em;background:#F3FAFF;border:2px dashed #9ED4FF;border-radius:14px;padding:14px;margin:8px 0;word-break:break-all}
+#printArea table.off th,#printArea table.off td{font-size:10.5pt;padding:5px 7px}
+[data-theme=dark] .tipcard{background:var(--card)}
+[data-theme=dark] .cdcode{background:var(--field)}
+[data-theme=dark] .pri.soon{background:#33260B}
 </style>
 </head>
 <body>
@@ -785,6 +818,8 @@ details.more .g2{margin-top:10px}
       </div>
       <div class="qlive" id="qLive"></div>
       <div class="talk" id="qTalk" hidden></div>
+      <div class="appt"><label class="lab" for="apptIn">📅 Appuntamento oggi alle</label><input class="fld" type="time" id="apptIn"><div class="pnote" id="apptRes"></div></div>
+      <button class="linkbtn" id="bCode">🔳 Codice timbratura di oggi</button>
       <div class="qbtns">
         <button class="btn pri big" id="bIn"><svg class="i" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg>Entro ora</button>
         <button class="btn green big" id="bOut"><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Esco ora</button>
@@ -798,6 +833,8 @@ details.more .g2{margin-top:10px}
       </div>
       <div class="pnote" id="qPauseTxt" hidden></div>
     </div>
+
+    <div class="card pad progress tipcard" id="tips"></div>
 
     <div class="sec">
       <h2 id="yTitle">Dashboard annuale</h2>
@@ -823,6 +860,13 @@ details.more .g2{margin-top:10px}
       <div class="card pad progress" id="health"></div>
       <div class="card pad progress" id="game"></div>
       <div class="card pad progress" id="family"></div>
+      <div class="card pad progress" id="promemoria">
+        <div class="ptop"><span class="t">🔔 Promemoria</span><span class="n">compleanni, scadenze</span></div>
+        <div class="prform"><input class="fld" type="date" id="prDate"><input class="fld" id="prTxt" placeholder="es. Compleanno collega / Scade permesso">
+          <label class="prchk"><input type="checkbox" id="prYear"> ogni anno</label><button class="btn pri" id="bPrAdd">Aggiungi</button></div>
+        <div id="prList"></div>
+        <div class="pnote">L'avviso compare in alto 3 giorni prima e il giorno stesso.</div>
+      </div>
       <div class="card pad checks" id="checks"></div>
 
       <div class="acts">
@@ -965,6 +1009,7 @@ details.more .g2{margin-top:10px}
         <button class="btn" id="bSigRedo" hidden style="width:100%;margin-top:10px">✍️ Rifai la firma</button>
       </div>
       <div class="acts">
+        <button class="btn pri" id="bAzOff">📄 Genera PDF riepilogo mese</button>
         <button class="btn pri" id="bAzCopy"><svg class="i" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copia riepilogo</button>
         <button class="btn" id="bAzPdf">PDF del mese</button>
         <button class="btn" id="bAzShare">Condividi PDF</button>
@@ -1038,6 +1083,16 @@ details.more .g2{margin-top:10px}
     </div>
 
     <div class="sec">
+      <h2>👨‍👩‍👧 Modalità famiglia e appuntamenti</h2>
+      <div class="card pad"><div class="form">
+        <label class="sw">Modalità famiglia: mostra solo "è al lavoro / è a casa"<input type="checkbox" data-s="famMode"></label>
+        <div><label class="lab">Minuti di viaggio per gli appuntamenti</label><input class="fld" type="number" min="0" step="5" data-s="viaggioMin" placeholder="30"></div>
+      </div>
+      <p class="small">Con la modalità famiglia attiva chi prende il telefono vede solo se sei al lavoro o a casa e l'ora d'uscita prevista: stipendio, straordinari, note e storico restano nascosti. Per uscirne serve il PIN (se l'hai impostato).</p>
+      <button class="btn" id="bFamOn" style="width:100%;margin-top:6px">👨‍👩‍👧 Attiva ora la modalità famiglia</button></div>
+    </div>
+
+    <div class="sec">
       <h2>💼 Due lavori</h2>
       <p class="sub">Se hai un secondo lavoro scrivi il suo nome: in ogni giorno potrai scegliere Lavoro 1, Lavoro 2 o Entrambi.</p>
       <div class="card pad"><div class="form">
@@ -1100,12 +1155,17 @@ details.more .g2{margin-top:10px}
     <div class="sec">
       <h2>Backup dati</h2>
       <p class="sub">I dati restano solo in questo browser, su questo dispositivo. Fai un backup ogni tanto: se cambi telefono o cancelli i dati del browser lo ripristini da qui. Il backup contiene tutti gli anni.</p>
+      <div class="card pad howto" style="margin-bottom:12px"><b>📱 Telefono ↔ computer</b>
+        <ol><li>Sul dispositivo con i dati tocca <b>Copia backup (testo)</b> e mandatelo (WhatsApp, email…).</li>
+        <li>Sull'altro dispositivo apri l'app, vai qui e tocca <b>Incolla backup (testo)</b>.</li>
+        <li>Fatto: hai le stesse ore. Ripeti quando cambi dispositivo (i due non si aggiornano da soli).</li></ol></div>
       <div class="acts" style="margin-top:0">
         <button class="btn" id="bBackup"><svg class="i" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>Scarica backup</button>
         <button class="btn" id="bRestore"><svg class="i" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Ripristina backup</button>
         <input type="file" id="fRestore" accept=".json,application/json" hidden>
         <button class="btn" id="bBackupTxt">Copia backup (testo)</button>
         <button class="btn" id="bImportTxt">Incolla backup (testo)</button>
+        <button class="btn pri" id="bWeekBk">📧 Prepara backup settimanale</button>
       </div>
     </div>
   </section>
@@ -1147,7 +1207,8 @@ details.more .g2{margin-top:10px}
     <div class="mrow"><h3 id="msgTitle">Messaggio</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
     <textarea id="msgTxt" class="msgta"></textarea>
     <div class="mbtns"><button class="btn pri" id="msgCopy">Copia messaggio</button><button class="btn" id="msgEdit">✏️ Modifica testo</button>
-      <button class="btn" id="msgShare" hidden style="grid-column:1/-1">Condividi (WhatsApp, mail…)</button></div>
+      <button class="btn" id="msgShare" hidden style="grid-column:1/-1">Condividi (WhatsApp, mail…)</button>
+      <a class="btn" id="msgMail" hidden style="grid-column:1/-1;text-decoration:none">📧 Apri email</a></div>
   </div>
 </div>
 
@@ -1195,6 +1256,25 @@ details.more .g2{margin-top:10px}
   </div>
 </div>
 
+<div id="famView" hidden>
+  <div class="fvbox">
+    <div class="avatar" style="width:64px;height:64px;font-size:22px;margin:0 auto">AC</div>
+    <div class="fvdate" id="fvDate"></div>
+    <div class="fvicon" id="fvIcon">🏠</div>
+    <div class="fvtxt" id="fvTxt"></div>
+    <div class="fvsub" id="fvSub"></div>
+    <button class="lforgot" id="fvExit">Esci dalla modalità famiglia</button>
+  </div>
+</div>
+<div class="modal" id="codeModal">
+  <div class="box" style="text-align:center">
+    <div class="mrow"><h3 id="cdTitle">Codice timbratura</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div id="cdQr" class="cdqr"></div>
+    <div class="cdcode" id="cdCode"></div>
+    <p class="pnote">Le ultime 4 cifre sono un controllo: se gli orari del giorno cambiano, cambia anche il codice.</p>
+    <div class="mbtns"><button class="btn pri" id="cdCopy">Copia codice</button><button class="btn" data-close>Chiudi</button></div>
+  </div>
+</div>
 <div id="lock" hidden><div class="lbox">
   <div class="kicker">Ore lavoro</div><div class="lname">ASSI CHRISTOPHE</div>
   <div class="lmsg" id="lockMsg">Inserisci il PIN</div>
@@ -1220,7 +1300,7 @@ const DEFAULT_SETTINGS = {
   std:8, pausa:0, goal:176, start:'08:30', stdIn:'08:30', stdOut:'16:30', round:'0',
   autoGoal:true, sabato:false, patrono:'',
   ferieGg:26, ferieOre:'', permOre:32, oreSett:40, bancaStart:'', checkPausa:false,
-  rateOT:'', euroKm:0.40, objStr:'', job1Name:'Lavoro 1', job2Name:'', azLang:'it', turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
+  rateOT:'', euroKm:0.40, objStr:'', job1Name:'Lavoro 1', job2Name:'', azLang:'it', famMode:false, viaggioMin:30, turni:{ Mattina:{in:'06:00',out:'14:00'}, Pomeriggio:{in:'14:00',out:'22:00'}, Notte:{in:'22:00',out:'06:00'} },
   rate:'', pStr:25, pSab:0, pDom:50, pNot:0, firma:'',
   flex:true, week:{}, bpVal:'', bpMin:6, pin:'', pinLen:0, theme:'auto'
 };
@@ -1259,7 +1339,7 @@ function load(){
   if(!DB || !DB.days){ DB = { settings:{...DEFAULT_SETTINGS}, days: JSON.parse(JSON.stringify(PRELOAD)), monthNotes:{} }; }
   DB.settings = { ...DEFAULT_SETTINGS, ...DB.settings };
   DB.monthNotes = DB.monthNotes || {};
-  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || []; DB.swaps = DB.swaps || []; DB.signs = DB.signs || {};
+  DB.closed = DB.closed || {}; DB.payslip = DB.payslip || {}; DB.log = DB.log || []; DB.swaps = DB.swaps || []; DB.signs = DB.signs || {}; DB.reminders = DB.reminders || [];
   DB.settings.turni = JSON.parse(JSON.stringify(DB.settings.turni || DEFAULT_SETTINGS.turni));
   // v7: contatori ferie in giorni, permessi 32h, ore contratto settimanali
   if(!DB.settings.v7){ const st=DB.settings; if(st.permOre===''||st.permOre==null) st.permOre=32;
@@ -1553,6 +1633,8 @@ function renderReminder(){
   { const n = new Date(), tm = new Date(n); tm.setDate(n.getDate()+1);
     [[nowKey(),'Oggi'],[ymd(tm),'Domani']].forEach(([k,lab])=>{ const d = DB.days[k]||{};
       if(d.fam || d.famOut) items.push({ txt:`👨‍👧 ${lab}${d.famOut?` esci alle ${d.famOut}`:''}: ${d.fam||'impegno di famiglia'}`, btn:'Vedi', act:'go:'+k }); }); }
+  (DB.reminders||[]).forEach(r=>{ const k = nextOcc(r), n = daysTo(k); if(n<0 || n>3 || r.seen===k) return;
+    items.push({ txt:`${prIcon(r.text)} ${n===0?'Oggi':n===1?'Domani':`Tra ${n} giorni`}: ${esc(r.text)}`, btn:'Ok', act:`prok:${r.id}:${k}` }); });
   if(Object.keys(DB.days).length){
     const lb = DB.lastBackup, days = lb ? Math.floor((new Date(nowKey()) - new Date(lb))/864e5) : null;
     if(days==null || days>=7) items.push({ txt: days==null ? 'Non hai ancora fatto un backup dei dati: se cambi telefono li perdi.' : `Ultimo backup ${days} giorni fa: fanne uno nuovo.`, btn:'Backup', act:'backup' });
@@ -1572,7 +1654,7 @@ function renderQuick(){
   else if(c.pausaSet && c.pausa){ pt.hidden = false; pt.innerHTML = `Pausa di oggi: <b>${c.pausa} min</b>`; }
   else pt.hidden = true;
   $('bPause').innerHTML = svg('pause') + (d.pIn ? 'Fine pausa' : 'Inizio pausa');
-  renderLive(); renderTalk();
+  renderLive(); renderTalk(); renderAppt();
   $('bIn').innerHTML  = svg('login')  + (d.in  ? `Modifica entrata <small class="qsm">${d.in}</small>`  : '🟢 Entro ora');
   $('bOut').innerHTML = svg('logout') + (d.out ? `Modifica uscita <small class="qsm">${d.out}</small>` : '🔴 Esco ora');
 }
@@ -1679,6 +1761,7 @@ function cardHTML(d){
     ${jobBlock(data)}
     <div class="prev c-prev"></div>
     <div class="cwarn c-warn"></div>
+    <button class="linkbtn c-code" data-a="code"></button>
     <div class="diary-box"><span class="lab">📝 Diario del giorno</span>
       <textarea class="fld note diary" data-f="note" rows="2" placeholder="${info.hol?esc(info.hol)+' · ':''}Cosa hai fatto oggi?">${esc(data.note||'')}</textarea>
       <div class="tags">${tagsHTML(data)}</div></div>
@@ -1705,11 +1788,13 @@ function rowHTML(d){
     <td class="c-tot"></td><td class="c-str"></td><td class="c-rit"></td><td class="c-ant"></td>
     <td><div style="display:flex;flex-direction:column;gap:4px;align-items:flex-start">${statoSelect(data)}<span class="c-pill"></span></div></td>
     <td><input class="fld p" type="number" min="0" step="0.1" data-f="km" value="${data.km??''}" placeholder="0" title="Km trasferta${data.sede?' · '+esc(data.sede):''}"></td>
+    <td class="c-sp"></td>
     <td><button class="notebtn" data-a="note" title="Apri il diario del giorno">${noteBtnHTML(data, info)}</button></td>
     <td style="white-space:nowrap"><button class="ib" data-a="copy" title="Copia giorno precedente">${svg('copy')}</button>
       <button class="ib" data-a="std" title="Orario standard / del turno">${svg('clock')}</button>
       <button class="ib" data-a="clear" title="Azzera giorno">${svg('reset')}</button>
-      <button class="ib" data-a="swap" title="Chiedi cambio">🔁</button></td></tr>`;
+      <button class="ib" data-a="swap" title="Chiedi cambio">🔁</button>
+      <button class="ib" data-a="code" title="Codice timbratura">🔳</button></td></tr>`;
 }
 /* Aggiorna solo i valori calcolati (non perde il focus) */
 function updateDay(el){
@@ -1730,6 +1815,8 @@ function updateDay(el){
     else if(c.info.work) pv.innerHTML = `Previsto <b>${c.ds.in}–${c.ds.out}</b>${data.in||data.out?` · reale <b>${data.in||'--:--'}–${data.out||'--:--'}</b>`:''}${c.tot?` · diff. <b class="${c.tot-c.stdMin>=0?'pos':'neg'}">${fmtS(c.tot-c.stdMin)}</b>`:''}`;
     else pv.innerHTML = ''; }
   const nb = el.querySelector('.notebtn'); if(nb) nb.innerHTML = noteBtnHTML(data, c.info);
+  const csp = el.querySelector('.c-sp'); if(csp) csp.innerHTML = spDay(data) ? euro(spDay(data)) : '<span class="muted">—</span>';
+  const cc = el.querySelector('.c-code'); if(cc){ const code = stampCode(el.dataset.k); cc.hidden = !code; cc.textContent = code ? '🔳 ' + code : ''; }
   const cf = el.querySelector('.c-fam'); if(cf){ const r = famRec(el.dataset.k, c), sp = spDay(data); cf.innerHTML = (r?`👨‍👧 Esci ${fmt(r)} prima del previsto: da recuperare.`:'') + (sp?` 💶 Spese del giorno: <b>${euro(sp)}</b>`:''); }
   const t2 = el.querySelector('.c-tot2'); if(t2) t2.textContent = c.tot2 ? `💼 ${j2()}: ${fmt(c.tot2)}` : '';
   const cw = el.querySelector('.c-warn'); if(cw) cw.innerHTML = dayWarns(el.dataset.k, c).map(w=>`<div class="wi ${w.lvl}">⚠️ ${w.txt}${w.okin?' <button class="okin" data-a="okin">Sì, confermo</button>':''}</div>`).join('');
@@ -1775,7 +1862,7 @@ function renderDays(){
   if(mq.matches){
     for(let d=1; d<=n; d++) h += rowHTML(d);
     $('daysBox').innerHTML = `<div class="card tbl"><table><thead><tr><th>Data</th><th>Turno</th><th>Entrata</th><th>Uscita</th><th>Pausa</th>
-      <th>Totale</th><th>Straord.</th><th>Ritardo</th><th>Anticipo</th><th>Stato</th><th>Km</th><th>Diario</th><th>Azioni</th></tr></thead>
+      <th>Totale</th><th>Straord.</th><th>Ritardo</th><th>Anticipo</th><th>Stato</th><th>Km</th><th>Spese</th><th>Diario</th><th>Azioni</th></tr></thead>
       <tbody>${h}</tbody><tfoot id="tfoot"></tfoot></table></div>`;
   } else {
     for(let d=1; d<=n; d++) h += cardHTML(d);
@@ -1789,7 +1876,7 @@ function renderDaysFoot(r){
   $('dFootNote').innerHTML = `Totale ${mLow()}: <b>${fmt(r.tot)}</b> · Ordinarie <b>${fmt(r.ord)}</b> · Straordinario <b>${fmt(r.str)}</b> · Ritardi <b>${r.rit} min</b> · Uscite anticipate <b>${r.ant} min</b> · Banca ore mese <b>${fmtS(r.saldo)}</b> · Buoni pasto <b>${r.bp}</b>${r.km?` · Trasferte <b>${kmF(r.km)} km</b> = <b>${euro(r.km*eurKm())}</b>`:''}`;
   const tf = $('tfoot');
   if(tf) tf.innerHTML = `<tr><td>Totale · ${r.giorni} gg</td><td></td><td></td><td></td><td></td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td>
-    <td class="c-rit">${r.rit} min</td><td class="c-ant">${r.ant} min</td><td></td><td>${r.km?kmF(r.km):''}</td><td colspan="2" style="font-weight:600;color:var(--muted)">Ord. ${fmt(r.ord)} · Banca ${fmtS(r.saldo)}${r.pay!=null?' · '+euro(r.pay):''}</td></tr>`;
+    <td class="c-rit">${r.rit} min</td><td class="c-ant">${r.ant} min</td><td></td><td>${r.km?kmF(r.km):''}</td><td>${r.spese?euro(r.spese):''}</td><td colspan="2" style="font-weight:600;color:var(--muted)">Ord. ${fmt(r.ord)} · Banca ${fmtS(r.saldo)}${r.pay!=null?' · '+euro(r.pay):''}</td></tr>`;
 }
 
 function renderSign(Y){
@@ -1861,6 +1948,7 @@ function refresh(){
   renderSalary(Y); renderObj(Y.months[curMonth]); renderLog();
   renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   renderGame(); renderFamily(); renderYearMap(); renderYearCmp();
+  renderTips(); renderPromemoria(); renderFamView();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
   updUndo();
   renderFilters(); renderDaysFoot(Y.months[curMonth]); renderSign(Y); renderYear(Y);
@@ -1901,14 +1989,16 @@ $('chart').addEventListener('click', openFromYear);
 $('checks').addEventListener('click', e=>{ const b=e.target.closest('[data-go]'); if(b) goDay(b.dataset.go); });
 $('reminder').addEventListener('click', e=>{
   const b=e.target.closest('[data-r]'); if(!b) return;
-  const a=b.dataset.r; if(a==='out') stamp('out'); else if(a==='backup') $('bBackup').click(); else goDay(a.slice(3));
+  const a=b.dataset.r; if(a==='out') stamp('out'); else if(a==='backup') $('bBackup').click();
+  else if(a.startsWith('prok:')){ const [,id,k] = a.split(':'); const r = DB.reminders.find(x=>x.id===+id); if(r){ r.seen = k; save(); renderReminder(); } }
+  else goDay(a.slice(3));
 });
 $('filters').addEventListener('click', e=>{ const b=e.target.closest('[data-fl]'); if(!b) return; filt=b.dataset.fl; renderFilters(); applyFilter(); });
 $('search').addEventListener('input', e=>{ query=e.target.value; applyFilter(); });
 
 /* Salva un valore di un giorno */
 const isEmpty = d => !d.in && !d.out && (d.pausa===''||d.pausa==null) && !d.stato && !d.note && !d.pIn && !d.turno && !d.km && !d.sede && !(d.tags||[]).length
-  && !d.in2 && !d.out2 && (d.job||'1')==='1' && !d.fam && !d.famOut && !SPESE.some(([f])=>d[f]);
+  && !d.in2 && !d.out2 && (d.job||'1')==='1' && !d.fam && !d.famOut && !SPESE.some(([f])=>d[f]) && !d.appt;
 function setDay(k, patch){
   snap(k);
   // Storico: registra i cambi di entrata/uscita/stato/turno su un giorno già salvato
@@ -1956,6 +2046,7 @@ $('daysBox').addEventListener('click', e=>{
   const box = b.closest('[data-k]'), k = box.dataset.k, a = b.dataset.a;
   if(a==='note'){ openDiary(k); return; }
   if(a==='swap'){ openSwap(k); return; }
+  if(a==='code'){ openCode(k); return; }
   if(isClosedKey(k)){ toast(closedMsg); return; }
   if(a==='okin'){ setDay(k, { okIn:true }); redrawDay(box); refresh(); applyFilter(); toast('Ok, orario confermato'); return; }
   if(a==='clear'){
@@ -1999,7 +2090,7 @@ $('bStdToday').onclick = ()=>{
   const box=document.getElementById('d-'+tk); if(box) redrawDay(box);
   refresh(); applyFilter(); toast(`Oggi: ${ds.in}–${ds.out}`);
 };
-setInterval(()=>{ renderQuick(); renderReminder(); }, 30000);
+setInterval(()=>{ renderQuick(); renderReminder(); renderFamView(); }, 30000);
 
 /* Vai a oggi / Azzera mese */
 $('bToday').onclick = ()=>goDay(nowKey());
@@ -2910,7 +3001,7 @@ function capoText(m){
 }
 function openMsgModal(title, text){
   $('msgTitle').textContent = title; $('msgTxt').value = text; $('msgTxt').readOnly = true;
-  $('msgEdit').textContent = '✏️ Modifica testo'; $('msgShare').hidden = !navigator.share; $('msgModal').classList.add('on');
+  $('msgEdit').textContent = '✏️ Modifica testo'; $('msgShare').hidden = !navigator.share; $('msgMail').hidden = true; $('msgModal').classList.add('on');
 }
 $('bCapo').onclick = ()=>openMsgModal(`💬 Messaggio per il capo · ${MESI[curMonth]}`, capoText(curMonth));
 $('msgEdit').onclick = ()=>{ const t = $('msgTxt'); t.readOnly = !t.readOnly; $('msgEdit').textContent = t.readOnly ? '✏️ Modifica testo' : '✓ Fatto'; if(!t.readOnly) t.focus(); };
@@ -3133,6 +3224,161 @@ $('vOk').onclick = ()=>{
   const patch = {}; if(a) patch.in = a; if(b) patch.out = b;
   setDay(k, patch); $('voiceModal').classList.remove('on'); goDay(k); toast('Orari inseriti a voce');
 };
+
+/* =========================== PARTE 5: CODICE TIMBRATURA =========================== */
+/* Codice leggibile del giorno + numero di controllo: se gli orari cambiano, cambia anche il codice */
+function stampCode(k){
+  const d = DB.days[k] || {}; if(!d.in && !d.out) return '';
+  const base = `TIMBRA-${k}-${(d.in||'----').replace(':','')}${d.out ? '-' + d.out.replace(':','') : ''}`;
+  let h = 7; for(const ch of base) h = (h*31 + ch.charCodeAt(0)) % 9973;
+  return `${base}-${String(h).padStart(4,'0')}`;
+}
+function openCode(k){
+  const code = stampCode(k), i = dayInfo(k);
+  $('cdTitle').textContent = `🔳 Codice timbratura · ${i.d} ${MESI[i.m].toLowerCase()}`;
+  $('cdCode').textContent = code || 'Nessun orario in questo giorno';
+  $('cdQr').innerHTML = '';
+  $('codeModal').classList.add('on');
+  if(!code) return;
+  const draw = () => { try{ const q = qrcode(0,'M'); q.addData(code); q.make(); $('cdQr').innerHTML = q.createSvgTag(6, 2); }catch(e){} };
+  if(window.qrcode) draw();
+  else { const s = document.createElement('script'); s.src = 'https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js';
+    s.onload = draw; s.onerror = ()=>{ $('cdQr').innerHTML = '<span class="muted">Senza internet il QR non si può creare: mostra il codice qui sotto.</span>'; }; document.head.appendChild(s); }
+}
+$('cdCopy').onclick = async ()=>{ try{ await navigator.clipboard.writeText($('cdCode').textContent); toast('Codice copiato'); }catch(e){} };
+$('bCode').onclick = ()=>openCode(nowKey());
+
+/* =========================== APPUNTAMENTO DI OGGI =========================== */
+function renderAppt(){
+  const tk = nowKey(), d = DB.days[tk] || {}, c = calcDay(tk), viaggio = num(DB.settings.viaggioMin) ?? 30;
+  if(document.activeElement !== $('apptIn')) $('apptIn').value = d.appt || '';
+  if(!d.appt){ $('apptRes').innerHTML = ''; return; }
+  const leave = (toMin(d.appt) - viaggio + 1440) % 1440;
+  const std = c.stdMin || 480, p = Math.max(Number(d.pausa)||0, Number(DB.settings.pausa)||0);
+  const exitAt = d.in ? (toMin(d.in) + std + p) % 1440 : toMin(c.ds.out);
+  let t = `🚗 Devi uscire entro le <b>${toHHMM(leave)}</b> per arrivare in tempo (${viaggio} min di viaggio).`;
+  if(exitAt!=null && leave < exitAt) t += ` <span class="neg">Sono <b>${fmt(exitAt-leave)}</b> prima dell'uscita prevista (${toHHMM(exitAt)}): da recuperare.</span>`;
+  else if(exitAt!=null) t += ' <span class="pos">Ci stai dentro con l\'orario ✓</span>';
+  $('apptRes').innerHTML = t;
+}
+$('apptIn').addEventListener('change', e=>{ const tk = nowKey(); if(isClosedKey(tk)){ toast(closedMsg); return; } setDay(tk, { appt:e.target.value }); renderAppt(); });
+
+/* =========================== CONSIGLI INTELLIGENTI =========================== */
+let tipIdx = 0;
+function buildTips(){
+  const T = [], tk = nowKey(), n = new Date();
+  const mon = new Date(n); mon.setDate(n.getDate() - ((n.getDay()+6)%7));
+  let wTot = 0, wRit = 0, wDays = 0;
+  for(let i=0; i<7; i++){ const dd = new Date(mon); dd.setDate(mon.getDate()+i); const k = ymd(dd); if(k>tk) break; const c = calcDay(k); wTot += c.tot + c.tot2; if(c.ritardo) wRit++; if(c.tot) wDays++; }
+  // giorno della settimana con più ritardi nelle ultime 4 settimane
+  const byDow = Array(7).fill(0); for(let i=0; i<28; i++){ const dd = new Date(n); dd.setDate(n.getDate()-i); if(calcDay(ymd(dd)).ritardo) byDow[dd.getDay()]++; }
+  const wd = byDow.indexOf(Math.max(...byDow));
+  if(wTot > 48*60) T.push(`😮‍💨 Settimana pesante (${hShort(wTot)}): riposati, il recupero conta quanto il lavoro.`);
+  if(wRit >= 3) T.push(`⏰ Questa settimana ${wRit} ritardi. Di solito il <b>${GIORNI[wd].toLowerCase()}</b> arrivi tardi: vuoi mettere la sveglia 10 minuti prima il ${GIORNI[wd].toLowerCase()}?`);
+  const r = monthStats(n.getMonth(), n.getFullYear()), manca = r.goal - r.tot;
+  if(manca > 0 && manca <= 16*60) T.push(`💪 Ti mancano solo <b>${hShort(manca)}</b> all'obiettivo di ${MESI[n.getMonth()].toLowerCase()}: puoi farcela!`);
+  if(wDays >= 3 && wRit === 0) T.push('🌟 Settimana perfetta, zero ritardi! Continua così.');
+  const inc = Object.keys(DB.days).filter(k=>k<tk && calcDay(k).stato==='Incompleto').sort();
+  if(inc.length){ const [,m,d] = inc[0].split('-'); T.push(`✏️ Completa gli orari del <b>${+d} ${MESI_B[+m-1].toLowerCase()}</b>: i totali saranno giusti.`); }
+  const lb = DB.lastBackup; if(!lb || (new Date(tk) - new Date(lb))/864e5 >= 7) T.push('💾 Prepara il backup settimanale da Impostazioni: se cambi telefono non perdi niente.');
+  if(r.saldo < -60) T.push(`🏦 La banca ore di ${MESI[n.getMonth()].toLowerCase()} è a <b>${fmtS(r.saldo)}</b>: qualche minuto in più nei prossimi giorni e torni in pari.`);
+  if(!T.length) T.push('👍 Tutto in ordine: timbra entrata e uscita ogni giorno e l\'app fa il resto.');
+  return T;
+}
+function renderTips(){
+  const T = buildTips(), t = T[tipIdx % T.length];
+  $('tips').innerHTML = `<div class="ptop"><span class="t">💡 Consigli per te</span>${T.length>1?`<span class="n">${(tipIdx % T.length)+1}/${T.length}</span>`:''}</div>
+    <div class="tip">${t}</div>${T.length>1?'<button class="linkbtn" id="bTipNext">Un altro consiglio ›</button>':''}`;
+}
+$('tips').addEventListener('click', e=>{ if(e.target.id==='bTipNext'){ tipIdx++; renderTips(); } });
+
+/* =========================== PROMEMORIA (compleanni, scadenze) =========================== */
+const prIcon = t => /compleann/i.test(t) ? '🎂' : /scad/i.test(t) ? '⏳' : '🔔';
+function nextOcc(r){
+  if(!r.yearly) return r.date;
+  const [, m, d] = r.date.split('-'), y = new Date().getFullYear(); let k = `${y}-${m}-${d}`;
+  return k < nowKey() ? `${y+1}-${m}-${d}` : k;
+}
+const daysTo = k => Math.round((new Date(k+'T12:00:00') - new Date(nowKey()+'T12:00:00')) / 864e5);
+function renderPromemoria(){
+  const L = DB.reminders.map(r=>({ r, k:nextOcc(r) })).map(x=>({ ...x, n:daysTo(x.k) })).sort((a,b)=>a.k<b.k?-1:1);
+  $('prList').innerHTML = L.length ? L.map(({r,k,n})=>{ const [y,m,d] = k.split('-');
+    const when = n<0 ? 'passato' : n===0 ? '<b class="neg">oggi</b>' : n===1 ? '<b>domani</b>' : `tra ${n} giorni`;
+    return `<div class="pri ${n<0?'old':''} ${n>=0&&n<=3?'soon':''}"><span class="pic">${prIcon(r.text)}</span>
+      <div><b>${esc(r.text)}</b><small>${+d} ${MESI[+m-1].toLowerCase()}${r.yearly?' · ogni anno':' '+y} · ${when}</small></div>
+      <button class="ib" data-prdel="${r.id}" title="Elimina">${svg('reset')}</button></div>`; }).join('')
+    : '<div class="muted">Nessun promemoria. Aggiungi per esempio "Compleanno collega" o "Scade permesso".</div>';
+}
+$('bPrAdd').onclick = ()=>{
+  const date = $('prDate').value, text = $('prTxt').value.trim();
+  if(!date || !text){ toast('Scrivi la data e il testo'); return; }
+  DB.reminders.push({ id: Date.now(), date, text, yearly: $('prYear').checked });
+  save(); $('prTxt').value = ''; renderPromemoria(); renderReminder(); toast('Promemoria aggiunto');
+};
+$('prList').addEventListener('click', e=>{ const b = e.target.closest('[data-prdel]'); if(!b) return; DB.reminders = DB.reminders.filter(r=>r.id!==+b.dataset.prdel); save(); renderPromemoria(); renderReminder(); });
+
+/* =========================== MODALITÀ FAMIGLIA =========================== */
+function famStatus(){
+  const tk = nowKey(), d = DB.days[tk] || {}, c = calcDay(tk);
+  if(d.in && !d.out){
+    const std = c.stdMin || 480, p = Math.max(Number(d.pausa)||0, Number(DB.settings.pausa)||0);
+    let exit = (toMin(d.in) + std + p) % 1440; if(d.famOut && toMin(d.famOut) < exit) exit = toMin(d.famOut);
+    return { icon:'🏭', txt:`${NOME} è al lavoro`, sub:`Entrato alle ${d.in} · uscita prevista alle ${toHHMM(exit)}`, cls:'work' };
+  }
+  if(d.out) return { icon:'🏠', txt:`${NOME} è a casa`, sub:`Uscito dal lavoro alle ${d.out}`, cls:'home' };
+  if(c.info.work) return { icon:'🏠', txt:`${NOME} è a casa`, sub:`Oggi il lavoro inizia alle ${c.ds.in}`, cls:'home' };
+  return { icon:'🏖️', txt:`${NOME} è a casa`, sub: c.info.hol ? `Oggi è festa: ${c.info.hol}` : 'Oggi è giorno di riposo', cls:'home' };
+}
+function renderFamView(){
+  const on = !!DB.settings.famMode; $('famView').hidden = !on; if(!on) return;
+  const s = famStatus(), n = new Date();
+  $('famView').className = 'fv-' + s.cls; $('fvIcon').textContent = s.icon; $('fvTxt').textContent = s.txt; $('fvSub').textContent = s.sub;
+  $('fvDate').textContent = `${GIORNI[n.getDay()]} ${n.getDate()} ${MESI[n.getMonth()].toLowerCase()} · ${toHHMM(nowMin())}`;
+}
+$('fvExit').onclick = ()=>{
+  if(DB.settings.pin){ const v = prompt('PIN per uscire dalla modalità famiglia'); if(v==null) return; if(hashPin(v) !== DB.settings.pin){ toast('PIN sbagliato'); return; } }
+  else if(!confirm('Uscire dalla modalità famiglia?')) return;
+  DB.settings.famMode = false; save(); loadSettings(); renderFamView();
+};
+$('bFamOn').onclick = ()=>{ DB.settings.famMode = true; save(); loadSettings(); renderFamView(); };
+
+/* =========================== BACKUP SETTIMANALE =========================== */
+function weekBackupText(){
+  const n = new Date(), mon = new Date(n); mon.setDate(n.getDate() - ((n.getDay()+6)%7));
+  const sun = new Date(mon); sun.setDate(mon.getDate()+6);
+  const L = [`BACKUP SETTIMANALE ORE – ASSI CHRISTOPHE`, `Settimana ${mon.toLocaleDateString('it-IT')} – ${sun.toLocaleDateString('it-IT')} · creato il ${n.toLocaleDateString('it-IT')} alle ${toHHMM(nowMin())}`, ''];
+  let tot = 0, str = 0, gg = 0;
+  for(let i=0; i<7; i++){ const dd = new Date(mon); dd.setDate(mon.getDate()+i); const k = ymd(dd), c = calcDay(k), d = DB.days[k] || {};
+    tot += c.tot; str += c.straord; if(c.tot) gg++;
+    L.push(`${GIORNI_B[dd.getDay()]} ${pad(dd.getDate())}/${pad(dd.getMonth()+1)}  ${d.in||'--:--'} – ${d.out||'--:--'}  ${c.tot?fmt(c.tot):'—'}${c.manual?'  ['+c.manual+']':''}${c.info.hol?'  '+c.info.hol:''}`); }
+  L.push('', `Giorni lavorati: ${gg}`, `Ore totali: ${fmt(tot)}`, `Straordinario: ${fmt(str)}`, `Banca ore (fine mese corrente): ${fmtS(bancaUntil(n.getMonth(), n.getFullYear()))}`);
+  const summary = L.join('\n');
+  return { summary, full: summary + '\n\n--- BACKUP COMPLETO (Impostazioni → Incolla backup) ---\n' + JSON.stringify(DB) };
+}
+$('bWeekBk').onclick = ()=>{
+  const w = weekBackupText(); DB.lastBackup = nowKey(); save(); renderReminder();
+  openMsgModal('📧 Backup settimanale', w.full);
+  const body = w.full.length < 1800 ? w.full : w.summary + '\n\n(Il backup completo è nel testo copiato: incollalo qui sotto.)';
+  $('msgMail').href = `mailto:?subject=${encodeURIComponent('Backup ore lavoro – ' + new Date().toLocaleDateString('it-IT'))}&body=${encodeURIComponent(body)}`;
+  $('msgMail').hidden = false;
+};
+
+/* =========================== PDF UFFICIALE (riepilogo azienda) =========================== */
+function printAzienda(){
+  const m = curMonth, r = monthStats(m), L = azL(), rows = azRows(m), sg = DB.signs[`${YEAR}-${m}`];
+  $('printArea').innerHTML = `
+    <div class="ph"><div><div style="font-size:8pt;letter-spacing:.15em;color:#555">${L.head}</div><h1>ASSI CHRISTOPHE</h1></div>
+      <div style="text-align:right;font-size:14pt;font-weight:700">${L.months[m]} ${YEAR}</div></div>
+    <table class="off"><thead><tr><th>${L.date}</th><th>${L.in}</th><th>${L.out}</th><th>${L.tot}</th><th>${L.strL}</th></tr></thead>
+    <tbody>${rows.map(({d,c,dd})=>`<tr><td>${pad(d)}/${pad(m+1)} ${L.days[c.info.dow]}</td><td>${c.manual&&!dd.in?(L.st[c.manual]||c.manual):(dd.in||'—')}</td><td>${dd.out||'—'}</td><td>${c.tot?fmt(c.tot):'—'}</td><td>${c.straord?fmt(c.straord):'—'}</td></tr>`).join('') || `<tr><td colspan="5">${L.none}</td></tr>`}</tbody>
+    <tfoot><tr class="tot"><td colspan="3">${L.totM}</td><td>${fmt(r.tot)}</td><td>${fmt(r.str)}</td></tr></tfoot></table>
+    ${r.km?`<p style="margin-top:8px">${L.trips}: ${kmF(r.km)} km × ${euro(eurKm())} = <b>${euro(r.km*eurKm())}</b></p>`:''}
+    <div class="sig"><div>${sg?`<img src="${sg}" style="height:52px;display:block">`:''}${L.sign}<br><b>${esc(DB.settings.firma || 'ASSI CHRISTOPHE')}</b></div>
+      <div>${L.date}<br><b>${new Date().toLocaleDateString('it-IT')}</b></div></div>`;
+  const old = document.title; document.title = `Riepilogo_${MESI[m]}_${YEAR}_ASSI_CHRISTOPHE`;
+  setTimeout(()=>{ window.print(); document.title = old; }, 60);
+}
+$('bAzOff').onclick = printAzienda;
 
 /* Toast */
 let tt;
