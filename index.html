@@ -864,6 +864,11 @@ td .fld.mood{width:130px}
 [data-theme=dark] .drawer{background:#06122F}
 [data-theme=dark] .fabhelp{background:#0077FF}
 .helpbox p{margin:0 0 10px;line-height:1.55;font-size:14.5px}
+.pgoff{display:none!important}
+.pghead{display:flex;align-items:center;gap:12px;margin:4px 0 16px}
+.pghead h2{margin:0;font-family:'Sora',sans-serif;font-size:24px;font-weight:800}
+.pghead button{width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--card,#fff);display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+[data-theme=dark] .pghead button{background:var(--card)}
 </style>
 </head>
 <body>
@@ -899,7 +904,7 @@ td .fld.mood{width:130px}
 
 <main class="wrap">
   <!-- Riepilogo del mese (hero) -->
-  <section class="hero">
+  <section class="hero" id="hero" data-pg="home">
     <div class="hero-in">
       <div class="hero-txt">
         <div class="hk">Riepilogo mese</div>
@@ -929,9 +934,10 @@ td .fld.mood{width:130px}
 
   <!-- ===================== VISTA MESE ===================== -->
   <section class="view on" id="v-mese">
+    <div class="pghead" id="pgHead" hidden><button id="pgBack" aria-label="Torna alla Home"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6"/></svg></button><h2 id="pgTitle"></h2></div>
 
     <!-- Saluto e azioni rapide (stile OBtec) -->
-    <div class="card hello" id="hello">
+    <div class="card hello" id="hello" data-pg="home">
       <div class="hd" id="hiDate"></div>
       <div class="hh"><h3 id="hiTxt">Buongiorno, Chris 👋</h3><span class="em">⏰</span></div>
       <div class="hacts" id="hActs">
@@ -943,13 +949,13 @@ td .fld.mood{width:130px}
         <button data-a="pdf"><i>📄</i>PDF</button>
       </div>
     </div>
-    <div class="stats" id="statGrid"></div>
+    <div class="stats" id="statGrid" data-pg="home"></div>
 
     <!-- Promemoria (uscite dimenticate) -->
-    <div id="reminder"></div>
+    <div id="reminder" data-pg="home timbra"></div>
 
     <!-- Timbratura veloce -->
-    <div class="card pad quick">
+    <div class="card pad quick" data-pg="timbra">
       <div class="qhead">
         <div><div class="kicker">Timbratura veloce</div><div class="qdate" id="qDate"></div><div class="qhol" id="qHol"></div></div>
         <div class="qclock" id="qClock">--:--</div>
@@ -978,15 +984,15 @@ td .fld.mood{width:130px}
       <div class="pnote" id="qPauseTxt" hidden></div>
     </div>
 
-    <div class="card pad progress" id="auto">
+    <div class="card pad progress" id="auto" data-pg="timbra">
       <div class="ptop"><span class="t">🚗 In auto</span><span class="n">simulazione, senza GPS</span></div>
       <div class="tbtns" style="margin-top:10px"><button class="btn pri" data-au="go">🚗 Sto andando al lavoro</button><button class="btn" data-au="home">🏠 Sto tornando a casa</button></div>
       <div id="autoConf"></div>
     </div>
-    <div class="card pad progress tipcard" id="tips"></div>
+    <div class="card pad progress tipcard" id="tips" data-pg="home"></div>
     <span id="anchorTop"></span>
 
-    <div class="sec">
+    <div class="sec" data-pg="ferie">
       <h2 id="yTitle">Dashboard annuale</h2>
       <p class="yphrase" id="yPhrase"></p>
       <div class="grid g3 g6" id="kpiYear"></div>
@@ -1001,23 +1007,23 @@ td .fld.mood{width:130px}
     </div>
 
     <div class="sec">
-      <h2 id="mTitle">Dashboard</h2>
-      <div class="grid g3 g6" id="kpiMonth"></div>
-      <div class="card pad progress">
+      <h2 id="mTitle" data-pg="dash">Dashboard</h2>
+      <div class="grid g3 g6" id="kpiMonth" data-pg="dash"></div>
+      <div class="card pad progress" data-pg="dash">
         <div class="ptop"><span class="t">Avanzamento verso l'obiettivo del mese</span><span class="n" id="pTxt"></span></div>
         <div class="bar"><div id="pBar" style="width:0"></div></div>
         <div class="pnote" id="pNote"></div>
       </div>
-      <div class="card pad progress" id="forecast"></div>
-      <div class="card pad progress" id="contract"></div>
-      <div class="card pad progress" id="salary"></div>
-      <div class="card pad progress" id="objStr"></div>
-      <div class="card pad progress" id="jobs" hidden></div>
-      <div class="card pad progress" id="health"></div>
-      <div class="card pad progress" id="game"></div>
-      <div class="card pad progress" id="moodCard"></div>
-      <div class="card pad progress" id="sleepCard"></div>
-      <div class="card pad progress" id="lifeCard">
+      <div class="card pad progress" id="forecast" data-pg="dash"></div>
+      <div class="card pad progress" id="contract" data-pg="dash"></div>
+      <div class="card pad progress" id="salary" data-pg="busta"></div>
+      <div class="card pad progress" id="objStr" data-pg="obiettivi"></div>
+      <div class="card pad progress" id="jobs" data-pg="dash" hidden></div>
+      <div class="card pad progress" id="health" data-pg="benessere"></div>
+      <div class="card pad progress" id="game" data-pg="benessere"></div>
+      <div class="card pad progress" id="moodCard" data-pg="benessere"></div>
+      <div class="card pad progress" id="sleepCard" data-pg="benessere"></div>
+      <div class="card pad progress" id="lifeCard" data-pg="obiettivi">
         <div class="ptop"><span class="t">🎯 Il mio obiettivo vita</span></div>
         <div class="form" style="margin-top:10px">
           <div><label class="lab">Cosa vuoi comprare?</label><input class="fld" data-s="lifeWhat" placeholder="es. Macchina"></div>
@@ -1027,17 +1033,17 @@ td .fld.mood{width:130px}
         </div>
         <div class="pnote" id="lifeRes"></div>
       </div>
-      <div class="card pad progress" id="family"></div>
-      <div class="card pad progress" id="promemoria">
+      <div class="card pad progress" id="family" data-pg="promemoria"></div>
+      <div class="card pad progress" id="promemoria" data-pg="promemoria">
         <div class="ptop"><span class="t">🔔 Promemoria</span><span class="n">compleanni, scadenze</span></div>
         <div class="prform"><input class="fld" type="date" id="prDate"><input class="fld" id="prTxt" placeholder="es. Compleanno collega / Scade permesso">
           <label class="prchk"><input type="checkbox" id="prYear"> ogni anno</label><button class="btn pri" id="bPrAdd">Aggiungi</button></div>
         <div id="prList"></div>
         <div class="pnote">L'avviso compare in alto 3 giorni prima e il giorno stesso.</div>
       </div>
-      <div class="card pad checks" id="checks"></div>
+      <div class="card pad checks" id="checks" data-pg="home dash"></div>
 
-      <div class="acts">
+      <div class="acts" data-pg="dash">
         <button class="btn pri" id="bToday"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>Vai a oggi</button>
         <button class="btn pri" id="bPdf"><svg class="i" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 15h6M9 18h4"/></svg>PDF del mese</button>
         <button class="btn pri" id="bSharePdf"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.6 13.5 6.8 4M15.4 6.5l-6.8 4"/></svg>Condividi PDF</button>
@@ -1051,7 +1057,7 @@ td .fld.mood{width:130px}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-pg="cal">
       <h2 id="calTitle">Calendario</h2>
       <div class="card pad">
         <div class="cal" id="cal"></div>
@@ -1059,18 +1065,18 @@ td .fld.mood{width:130px}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-pg="cal">
       <h2>🔁 Richieste di cambio</h2>
       <p class="sub">Prepara il messaggio con «🔁 Chiedi cambio» sul giorno e segui qui com'è andata.</p>
       <div class="card pad"><div id="swList"></div></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-pg="sett">
       <h2 id="wTitle">Riepilogo settimanale</h2>
       <div class="weeks" id="weeks"></div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-pg="giorni">
       <h2 id="dTitle">Tutti i giorni</h2>
       <p class="sub" id="dSub"></p>
       <div class="filters" id="filters"></div>
@@ -1079,7 +1085,7 @@ td .fld.mood{width:130px}
       <p class="tfoot-note" id="dFootNote"></p>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-pg="busta">
       <h2 id="psTitle">Confronto con la busta paga</h2>
       <p class="sub">Scrivi le ore che trovi nel cedolino (es. 168 oppure 160:30): l'app ti dice se tornano.</p>
       <div class="card pad">
@@ -1091,7 +1097,7 @@ td .fld.mood{width:130px}
       </div>
     </div>
 
-    <div class="sec">
+    <div class="sec" data-pg="firma">
       <div class="card pad">
         <h2 style="margin-bottom:18px" id="fTitle">Firma e note</h2>
         <div class="sign">
@@ -2219,7 +2225,7 @@ function refresh(){
   renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   renderGame(); renderFamily(); renderYearMap(); renderYearCmp();
   renderTips(); renderPromemoria(); renderFamView(); renderCong();
-  renderHello(); renderStats(Y);
+  renderHello(); renderHomeCards(Y);
   renderYPhrase(Y); renderMood(); renderSleep(); renderLife(); renderAlt(Y);
   if($('v-archivio').classList.contains('on')) renderArchive();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
@@ -2234,7 +2240,7 @@ function renderHello(){
   $('hiDate').textContent = n.toLocaleDateString('it-IT',{weekday:'long', day:'numeric', month:'long'});
   $('hiTxt').textContent = `${h<13?'Buongiorno':h<18?'Buon pomeriggio':'Buonasera'}, Chris 👋`;
 }
-function renderStats(Y){
+function renderHomeCards(Y){
   const r = Y.months[curMonth], b = bancaUntil(curMonth), mm = mLow();
   const card = (c,ic,l,v,sub,go) => `<button class="stat" data-go="${go}"><div class="ic ${c}">${svg(ic)}</div><div class="l">${l}</div><div class="v">${v}</div><div class="s">${sub}</div></button>`;
   $('statGrid').innerHTML =
@@ -2255,17 +2261,34 @@ $('hActs').addEventListener('click', e=>{
   else if(a==='pdf'){ const p=$('bPdf'); if(p) p.click(); }
 });
 
-/* Voci del menu: [id, emoji, titolo, parole per la ricerca] */
+/* Voci del menu: [id, emoji, titolo, parole per la ricerca]. Ogni voce apre una PAGINA separata. */
 const NAV = [
-  ['home','🏠','Home','inizio mese riepilogo'], ['timbra','⏱️','Timbratura','entrata uscita entro esco pausa'],
-  ['dash','📈','Dashboard del mese','ore obiettivo straordinari banca'], ['cal','📅','Calendario','giorni mese'],
+  ['home','🏠','Home','inizio mese riepilogo'], ['timbra','⏱️','Timbratura','entrata uscita entro esco pausa auto'],
+  ['dash','📈','Dashboard del mese','ore obiettivo straordinari previsione avvisi pdf esporta'], ['cal','📅','Calendario','giorni mese cambi turno'],
   ['giorni','📋','Tutti i giorni','elenco orari modifica'], ['sett','🗓️','Riepilogo settimanale','settimana'],
-  ['busta','💶','Busta paga','stipendio confronto netto'], ['firma','✍️','Firma e note','firma note mese'],
+  ['busta','💶','Busta paga e stipendio','stipendio confronto netto'], ['ferie','🏖️','Ferie e permessi','ferie permessi congedo residui'],
+  ['obiettivi','🎯','Obiettivi','straordinario obiettivo vita risparmio'], ['benessere','💚','Benessere','salute umore sonno sfide gioco'],
+  ['promemoria','🔔','Promemoria e famiglia','compleanni scadenze famiglia'], ['firma','✍️','Firma e note','firma note mese'],
   ['anno','📊','Riepilogo anno','anno statistiche mappa'], ['azienda','🏢','Per l\'azienda','pdf ufficiale azienda storico'],
-  ['archivio','📚','Tutto l\'anno','archivio'], ['cong','👶','Congedo parentale','congedo inps figlio'],
+  ['archivio','📚','Tutto l\'anno','archivio'], ['cong','👶','Congedo (impostazioni)','congedo inps figlio periodi'],
   ['backup','💾','Backup dati','salva ripristina esporta'], ['set','⚙️','Impostazioni','orari turni ferie pin']
 ];
+const PAGES = ['home','timbra','dash','cal','giorni','sett','busta','ferie','obiettivi','benessere','promemoria','firma'];
+let curPage = 'home';
+/* Mostra solo gli elementi della pagina scelta */
+function applyPage(p, view){
+  if(p) curPage = p;
+  const show = view===undefined || view==='mese' ? curPage : '#';
+  document.querySelectorAll('[data-pg]').forEach(el=>el.classList.toggle('pgoff', !el.dataset.pg.split(' ').includes(show)));
+  const it = NAV.find(x=>x[0]===curPage);
+  $('pgHead').hidden = show==='#' || curPage==='home';
+  $('pgTitle').textContent = it ? it[1]+' '+it[2] : '';
+  const bn = view==='anno' ? 'anno' : show==='#' ? '' : curPage;
+  document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on', b.dataset.n===bn));
+  curNav = view==='anno' ? 'anno' : view==='azienda' ? 'azienda' : view==='impostazioni' ? (curNav==='cong'||curNav==='backup'?curNav:'set') : view==='archivio' ? 'archivio' : curPage;
+}
 let curNav = 'home';
+applyPage('home', 'mese');
 function favs(){ if(!Array.isArray(DB.settings.fav)) DB.settings.fav = ['home','timbra','cal','giorni']; return DB.settings.fav; }
 function renderDrawer(){
   const q = ($('dSearch').value||'').trim().toLowerCase(), F = favs();
@@ -2304,16 +2327,15 @@ $('dList').addEventListener('click', e=>{
 function scrollToEl(el){ if(!el) return; setTimeout(()=>{ const hh = document.querySelector('header').offsetHeight;
   window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - hh - 10, behavior:'smooth'}); }, 40); }
 function navTo(n){
+  if(PAGES.includes(n)){ showView('mese', n); return; }
   curNav = n;
+  if(n==='archivio'){ showView('archivio'); renderArchive(); return; }
   const V = {anno:'anno', azienda:'azienda', set:'impostazioni', cong:'impostazioni', backup:'impostazioni', inst:'impostazioni'};
-  if(n==='archivio'){ showView('archivio'); renderArchive(); }
-  else showView(V[n] || 'mese');
-  const T = {timbra:document.querySelector('.quick'), dash:$('mTitle'), cal:$('calTitle'), giorni:$('dTitle'), sett:$('wTitle'), busta:$('psTitle'),
-             firma:$('fTitle'), cong:$('congSet'), backup:$('bkTitle'), inst:$('installState')};
+  showView(V[n] || 'mese');
+  const T = {cong:$('congSet'), backup:$('bkTitle'), inst:$('installState')};
   if(T[n]) scrollToEl(T[n]);
-  const bn = {home:'home', timbra:'timbra', cal:'cal', anno:'anno'}[n];
-  document.querySelectorAll('#bnav button').forEach(b=>b.classList.toggle('on', b.dataset.n===bn));
 }
+$('pgBack').onclick = ()=>navTo('home');
 $('bnav').addEventListener('click', e=>{ const b=e.target.closest('[data-n]'); if(!b) return; if(b.dataset.n==='menu') openDrawer(); else navTo(b.dataset.n); });
 
 /* Aiuto della pagina aperta */
@@ -2348,18 +2370,19 @@ $('mChips').addEventListener('click', e=>{ const b=e.target.closest('[data-m]');
 function goMonth(m){ curMonth = m; filt='tutti'; renderAll(); }
 function goDay(k){
   const [y,m] = k.split('-').map(Number);
-  showView('mese');
+  showView('mese', 'giorni');
   if(y!==YEAR || m-1!==curMonth){ YEAR=y; curMonth=m-1; fillYears(); }
   filt='tutti'; query=''; $('search').value=''; renderAll();
   setTimeout(()=>{ const el=document.getElementById('d-'+k); if(el) el.scrollIntoView({behavior:'smooth',block:'center'}); },60);
 }
 
-function showView(v){
+function showView(v, pg){
   document.querySelectorAll('#seg button').forEach(b=>b.classList.toggle('on', b.dataset.view===v));
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on', s.id==='v-'+v));
+  applyPage(v==='mese' ? (pg || curPage) : null, v);
   window.scrollTo({top:0});
 }
-$('seg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) showView(b.dataset.view); });
+$('seg').addEventListener('click', e=>{ const b=e.target.closest('button'); if(b) showView(b.dataset.view, 'home'); });
 $('bSet').onclick = ()=>showView('impostazioni');
 function openFromYear(e){ const t=e.target.closest('[data-m]'); if(t){ curMonth=+t.dataset.m; renderAll(); showView('mese'); } }
 $('yBody').addEventListener('click', openFromYear);
