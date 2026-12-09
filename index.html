@@ -864,6 +864,21 @@ td .fld.mood{width:130px}
 [data-theme=dark] .drawer{background:#06122F}
 [data-theme=dark] .fabhelp{background:#0077FF}
 .helpbox p{margin:0 0 10px;line-height:1.55;font-size:14.5px}
+.qrscan{width:100%;margin-top:12px;justify-content:center}
+.scanbox{position:relative;width:100%;max-width:360px;aspect-ratio:1;margin:6px auto 0;border-radius:22px;overflow:hidden;background:#061426}
+.scanbox video{width:100%;height:100%;object-fit:cover}
+.scanframe{position:absolute;inset:16%;border:4px solid #00C2FF;border-radius:20px;box-shadow:0 0 0 999px rgba(6,20,38,.35)}
+.qrgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:10px}
+.qrgrid .q{border:1px solid var(--line);border-radius:18px;padding:12px;text-align:center;background:#fff;color:#0A2A4D}
+.qrgrid .q svg{width:100%;height:auto;max-width:200px}
+.qrgrid .q b{display:block;font-family:'Sora',sans-serif;font-size:18px;margin-top:4px}
+.qrgrid .q.in b{color:#0077FF}.qrgrid .q.out b{color:#00A38F}.qrgrid .q.auto b{color:#7C3AED}
+.qrgrid .q a{display:inline-block;margin-top:6px;font-size:13px;font-weight:700;color:var(--blue)}
+.qrok{position:fixed;inset:0;z-index:80;display:none;align-items:center;justify-content:center;background:rgba(6,20,38,.55)}
+.qrok.on{display:flex}
+.qrokin{background:#fff;color:#0A2A4D;border-radius:28px;padding:26px 30px;text-align:center;min-width:260px;display:flex;flex-direction:column;gap:6px;align-items:center}
+.qrokin .big{font-size:56px;line-height:1}.qrokin b{font-family:'Sora',sans-serif;font-size:26px}.qrokin span{color:#5B7493}
+.qrokin .btn{margin-top:10px;min-height:42px;padding:0 22px}
 .qbtns .big{white-space:nowrap;padding:0 12px;gap:8px}
 .qbtns .big .qsm{font-size:15px;font-weight:800;opacity:1;color:inherit;margin-left:0;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:999px}
 #auto .tbtns .btn{white-space:normal;line-height:1.25;padding:10px 16px;font-size:15px}
@@ -946,6 +961,7 @@ td .fld.mood{width:130px}
       <div class="hacts" id="hActs">
         <button data-a="in"><i><svg class="i" viewBox="0 0 24 24"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4M10 17l5-5-5-5M15 12H3"/></svg></i>Entro</button>
         <button data-a="out"><i><svg class="i" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></i>Esco</button>
+        <button data-a="qr"><i>🔳</i>QR</button>
         <button data-a="foto"><i>📸</i>Cartellino</button>
         <button data-a="voce"><i>🎤</i>Parla</button>
         <button data-a="cal"><i><svg class="i" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></i>Calendario</button>
@@ -987,6 +1003,13 @@ td .fld.mood{width:130px}
       <div class="pnote" id="qPauseTxt" hidden></div>
     </div>
 
+    <div class="card pad progress qrcard" id="qrCard" data-pg="timbra">
+      <div class="ptop"><span class="t">📷 Timbra con QR</span><span class="n">entrata e uscita</span></div>
+      <p class="pnote" style="margin-top:6px">Attacca i QR all'ingresso: inquadrali con il telefono e l'ora viene salvata da sola.</p>
+      <button class="btn pri big qrscan" id="bQrScan">📷 Scansiona QR</button>
+      <button class="btn" id="bQrMake" style="width:100%;margin-top:10px">🖨️ Crea e stampa i miei QR</button>
+      <div class="pnote" id="qrLast"></div>
+    </div>
     <div class="card pad progress" id="auto" data-pg="timbra">
       <div class="ptop"><span class="t">🚗 In auto</span><span class="n">simulazione, senza GPS</span></div>
       <div class="tbtns" style="margin-top:10px"><button class="btn pri" data-au="go">🚗 Sto andando al lavoro</button><button class="btn" data-au="home">🏠 Sto tornando a casa</button></div>
@@ -1492,6 +1515,31 @@ td .fld.mood{width:130px}
     <div class="mbtns"><button class="btn" id="phRedo">📸 Sostituisci</button><button class="btn dan" id="phDel">Elimina</button></div>
   </div>
 </div>
+<!-- Modale scanner QR -->
+<div class="modal" id="scanModal">
+  <div class="box" style="text-align:center">
+    <div class="mrow"><h3>📷 Inquadra il QR</h3><button class="ib" id="scanX" aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="scanbox"><video id="scanVid" playsinline muted></video><div class="scanframe"></div></div>
+    <p class="pnote" id="scanMsg">Avvicina il telefono al QR di entrata o di uscita.</p>
+    <div class="mbtns"><button class="btn" id="scanX2" style="grid-column:1/-1">Chiudi</button></div>
+  </div>
+</div>
+
+<!-- Modale crea QR -->
+<div class="modal" id="qrMakeModal">
+  <div class="box">
+    <div class="mrow"><h3>🖨️ I miei QR di timbratura</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <p class="pnote">Stampali e attaccali all'ingresso del lavoro. Puoi usare i due QR (entrata e uscita) oppure il QR unico, che capisce da solo se entri o esci.</p>
+    <div class="qrgrid" id="qrGrid"></div>
+    <div class="mbtns" style="margin-top:12px"><button class="btn pri" id="qrPrint">🖨️ Stampa</button><button class="btn" id="qrNewKey">🔑 Nuovi QR</button></div>
+    <p class="pnote">Funzionano anche con la fotocamera normale del telefono: si apre l'app e timbra. I QR vecchi smettono di funzionare se premi "Nuovi QR".</p>
+  </div>
+</div>
+
+<!-- Conferma timbratura QR -->
+<div class="qrok" id="qrOk"><div class="qrokin"><div class="big" id="qrOkIc">✅</div><b id="qrOkT"></b><span id="qrOkS"></span>
+  <button class="btn" id="qrOkUndo">Annulla</button></div></div>
+
 <div class="modal" id="codeModal">
   <div class="box" style="text-align:center">
     <div class="mrow"><h3 id="cdTitle">Codice timbratura</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
@@ -2228,7 +2276,7 @@ function refresh(){
   renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   renderGame(); renderFamily(); renderYearMap(); renderYearCmp();
   renderTips(); renderPromemoria(); renderFamView(); renderCong();
-  renderHello(); renderHomeCards(Y);
+  renderHello(); renderHomeCards(Y); renderQrLast();
   renderYPhrase(Y); renderMood(); renderSleep(); renderLife(); renderAlt(Y);
   if($('v-archivio').classList.contains('on')) renderArchive();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
@@ -2261,12 +2309,13 @@ $('hActs').addEventListener('click', e=>{
   if(a==='in') $('bIn').click(); else if(a==='out') $('bOut').click();
   else if(a==='foto') $('bPhoto').click(); else if(a==='voce') $('bVoice').click();
   else if(a==='cal') navTo('cal');
+  else if(a==='qr') openScan();
   else if(a==='pdf'){ const p=$('bPdf'); if(p) p.click(); }
 });
 
 /* Voci del menu: [id, emoji, titolo, parole per la ricerca]. Ogni voce apre una PAGINA separata. */
 const NAV = [
-  ['home','🏠','Home','inizio mese riepilogo'], ['timbra','⏱️','Timbratura','entrata uscita entro esco pausa auto'],
+  ['home','🏠','Home','inizio mese riepilogo'], ['timbra','⏱️','Timbratura','entrata uscita entro esco pausa auto qr'], ['qr','🔳','Timbra con QR','qr codice scansiona stampa ingresso'],
   ['dash','📈','Dashboard del mese','ore obiettivo straordinari previsione avvisi pdf esporta'], ['cal','📅','Calendario','giorni mese cambi turno'],
   ['giorni','📋','Tutti i giorni','elenco orari modifica'], ['sett','🗓️','Riepilogo settimanale','settimana'],
   ['busta','💶','Busta paga e stipendio','stipendio confronto netto'], ['ferie','🏖️','Ferie e permessi','ferie permessi congedo residui'],
@@ -2330,6 +2379,7 @@ $('dList').addEventListener('click', e=>{
 function scrollToEl(el){ if(!el) return; setTimeout(()=>{ const hh = document.querySelector('header').offsetHeight;
   window.scrollTo({top: el.getBoundingClientRect().top + window.scrollY - hh - 10, behavior:'smooth'}); }, 40); }
 function navTo(n){
+  if(n==='qr'){ showView('mese','timbra'); scrollToEl($('qrCard')); return; }
   if(PAGES.includes(n)){ showView('mese', n); return; }
   curNav = n;
   if(n==='archivio'){ showView('archivio'); renderArchive(); return; }
@@ -3666,6 +3716,122 @@ function openCode(k){
 $('cdCopy').onclick = async ()=>{ try{ await navigator.clipboard.writeText($('cdCode').textContent); toast('Codice copiato'); }catch(e){} };
 $('bCode').onclick = ()=>openCode(nowKey());
 
+
+/* =========================== TIMBRA CON QR ===========================
+   QR stampati all'ingresso: ENTRATA, USCITA o UNICO (automatico).
+   Il QR contiene l'indirizzo dell'app + una chiave personale: funziona sia con lo
+   scanner dell'app sia con la fotocamera normale del telefono. Avvisi mai bloccanti. */
+const APP_URL = 'https://christophe-2019.github.io/ore-lavoro/';
+function qrKey(){ if(!DB.settings.qrKey){ DB.settings.qrKey = Math.random().toString(36).slice(2,8).toUpperCase(); save(); } return DB.settings.qrKey; }
+function qrBase(){ return location.protocol.startsWith('http') ? location.origin + location.pathname : APP_URL; }
+const qrUrl = t => `${qrBase()}?qr=${t}&k=${qrKey()}`;
+function loadLib(url, test){ return new Promise((ok,ko)=>{ if(test()) return ok(); const s=document.createElement('script'); s.src=url; s.onload=ok; s.onerror=ko; document.head.appendChild(s); }); }
+const loadQrGen = () => loadLib('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js', ()=>!!window.qrcode);
+
+/* Legge il testo del QR e timbra */
+function parseQr(txt){
+  const m = String(txt).match(/[?&]qr=(in|out|auto)\b.*?[?&]k=([A-Z0-9]+)/i) || String(txt).match(/ORE:(IN|OUT|AUTO):([A-Z0-9]+)/i);
+  return m ? { t:m[1].toLowerCase(), k:m[2].toUpperCase() } : null;
+}
+let qrUndo = null;
+function qrStamp(t, k){
+  if(k !== qrKey()){ toast('⚠️ Questo QR non è tuo (o è un QR vecchio)'); return false; }
+  const tk = nowKey(), d = DB.days[tk]||{}, now = toHHMM(nowMin()), nm = nowMin();
+  if(isClosedKey(tk)){ toast(closedMsg); return false; }
+  let which = t;
+  if(t==='auto') which = !d.in ? 'in' : 'out';
+  const near = hh => hh && Math.abs(toMin(hh) - nm) < 3;           // doppia scansione entro 3 minuti
+  let msg = '';
+  if(which==='in'){
+    if(d.in){ showQrOk('ℹ️', `Entrata già segnata`, `alle ${d.in} · nessuna modifica`, false); return true; }
+  } else {
+    if(near(d.out)){ showQrOk('ℹ️', `Uscita già segnata`, `alle ${d.out}`, false); return true; }
+    if(!d.in) msg = 'Attenzione: manca l\'entrata di oggi';
+    else if(d.out) msg = `Uscita aggiornata (prima ${d.out})`;
+  }
+  qrUndo = { k:tk, prev:{ in:d.in||'', out:d.out||'' } };
+  setDay(tk, which==='in' ? { in:now } : { out:now });
+  DB.settings.qrLast = `${which==='in'?'Entrata':'Uscita'} ${now} · ${fmtDate(tk)}`; save();
+  const [y,m] = tk.split('-').map(Number);
+  if(y===YEAR && m-1===curMonth){ const box=document.getElementById('d-'+tk); if(box) redrawDay(box); }
+  refresh(); applyFilter();
+  if(navigator.vibrate) navigator.vibrate(120);
+  showQrOk(which==='in'?'🟢':'🔴', `${which==='in'?'Entrata':'Uscita'} ${now}`, msg || 'Timbratura salvata con QR', true);
+  return true;
+}
+let qrOkT;
+function showQrOk(ic, t, sub, undo){
+  $('qrOkIc').textContent = ic; $('qrOkT').textContent = t; $('qrOkS').textContent = sub; $('qrOkUndo').hidden = !undo;
+  $('qrOk').classList.add('on'); clearTimeout(qrOkT); qrOkT = setTimeout(()=>$('qrOk').classList.remove('on'), 3500);
+}
+$('qrOk').onclick = e=>{ if(e.target.id!=='qrOkUndo') $('qrOk').classList.remove('on'); };
+$('qrOkUndo').onclick = ()=>{ if(!qrUndo) return; setDay(qrUndo.k, qrUndo.prev); qrUndo=null; $('qrOk').classList.remove('on'); renderAll(); toast('Timbratura annullata'); };
+function renderQrLast(){ $('qrLast').textContent = DB.settings.qrLast ? 'Ultima con QR: ' + DB.settings.qrLast : ''; }
+
+/* Scanner: BarcodeDetector del telefono, altrimenti jsQR da internet */
+let scanStream = null, scanRun = false;
+async function openScan(){
+  $('scanModal').classList.add('on'); $('scanMsg').textContent = 'Avvio fotocamera…';
+  try{
+    scanStream = await navigator.mediaDevices.getUserMedia({ video:{ facingMode:'environment' }, audio:false });
+  }catch(e){ $('scanMsg').textContent = 'Fotocamera non disponibile: consenti l\'accesso alla fotocamera, oppure inquadra il QR con la fotocamera normale del telefono.'; return; }
+  const v = $('scanVid'); v.srcObject = scanStream; await v.play().catch(()=>{});
+  $('scanMsg').textContent = 'Inquadra il QR di entrata o di uscita.';
+  let det = null;
+  if('BarcodeDetector' in window){ try{ det = new BarcodeDetector({ formats:['qr_code'] }); }catch(e){} }
+  if(!det){ try{ await loadLib('https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js', ()=>!!window.jsQR); }catch(e){ $('scanMsg').textContent = 'Serve internet la prima volta per leggere i QR. Usa la fotocamera normale del telefono.'; return; } }
+  const c = document.createElement('canvas'), cx = c.getContext('2d', { willReadFrequently:true });
+  scanRun = true;
+  const tick = async ()=>{
+    if(!scanRun) return;
+    if(v.readyState >= 2){
+      let txt = null;
+      try{
+        if(det){ const r = await det.detect(v); if(r.length) txt = r[0].rawValue; }
+        else { c.width = v.videoWidth; c.height = v.videoHeight; cx.drawImage(v,0,0); const im = cx.getImageData(0,0,c.width,c.height); const r = jsQR(im.data, im.width, im.height); if(r) txt = r.data; }
+      }catch(e){}
+      if(txt){
+        const q = parseQr(txt);
+        if(q){ closeScan(); qrStamp(q.t, q.k); return; }
+        $('scanMsg').textContent = '⚠️ Questo non è un QR di timbratura.';
+      }
+    }
+    setTimeout(tick, 250);
+  };
+  tick();
+}
+function closeScan(){ scanRun = false; if(scanStream){ scanStream.getTracks().forEach(t=>t.stop()); scanStream = null; } $('scanModal').classList.remove('on'); }
+$('bQrScan').onclick = openScan; $('scanX').onclick = closeScan; $('scanX2').onclick = closeScan;
+
+/* Crea / stampa i QR */
+const QR_T = [['in','ENTRATA','🟢'],['out','USCITA','🔴'],['auto','UNICO (entra/esci)','🔁']];
+async function openQrMake(){
+  $('qrMakeModal').classList.add('on'); $('qrGrid').innerHTML = '<p class="pnote">Creo i QR…</p>';
+  try{ await loadQrGen(); }catch(e){ $('qrGrid').innerHTML = '<p class="pnote">Serve internet per creare i QR la prima volta.</p>'; return; }
+  $('qrGrid').innerHTML = QR_T.map(([t,l,e])=>{ const q = qrcode(0,'M'); q.addData(qrUrl(t)); q.make();
+    return `<div class="q ${t}">${q.createSvgTag(5,2)}<b>${e} ${l}</b><small>ASSI CHRISTOPHE</small><br><a download="QR_${l.split(' ')[0]}.gif" href="${q.createDataURL(10,4)}">Scarica immagine</a></div>`; }).join('');
+}
+$('bQrMake').onclick = openQrMake;
+$('qrNewKey').onclick = ()=>{ if(!confirm('Creare nuovi QR? Quelli già stampati non funzioneranno più.')) return; DB.settings.qrKey=''; qrKey(); openQrMake(); toast('Nuovi QR creati'); };
+$('qrPrint').onclick = ()=>{
+  const w = window.open('', '_blank'); if(!w){ toast('Consenti le finestre per stampare'); return; }
+  const cards = QR_T.map(([t,l,e])=>{ const q = qrcode(0,'M'); q.addData(qrUrl(t)); q.make();
+    return `<div class="p"><div class="h">Ore Lavoro · by OBtec</div><h1 class="${t}">${e} ${l}</h1>${q.createSvgTag(10,2)}<p>Inquadra con il telefono per timbrare<br><b>ASSI CHRISTOPHE</b></p></div>`; }).join('');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>QR timbratura</title><style>
+    body{font-family:Arial,sans-serif;margin:0;color:#0A2A4D}.p{page-break-after:always;text-align:center;padding:40px 20px}
+    .h{font-size:16px;letter-spacing:.2em;color:#5B7493}h1{font-size:52px;margin:16px 0}h1.in{color:#0077FF}h1.out{color:#00A38F}h1.auto{color:#7C3AED}
+    svg{width:70vmin;height:auto}p{font-size:22px}</style></head><body>${cards}<script>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.close();
+};
+
+/* Apertura dell'app da un QR (fotocamera normale del telefono) */
+function handleQrUrl(){
+  const p = new URLSearchParams(location.search), t = p.get('qr'), k = p.get('k');
+  if(!t) return;
+  history.replaceState(null, '', location.pathname);
+  if(['in','out','auto'].includes(t)){ showView('mese','timbra'); qrStamp(t, (k||'').toUpperCase()); }
+}
+
 /* =========================== APPUNTAMENTO DI OGGI =========================== */
 function renderAppt(){
   const tk = nowKey(), d = DB.days[tk] || {}, c = calcDay(tk), viaggio = num(DB.settings.viaggioMin) ?? 30;
@@ -4097,7 +4263,7 @@ $('bInstall').onclick = doInstall; $('bInstall2').onclick = doInstall;
 /* =========================== AVVIO =========================== */
 load();
 (function(){ const n=new Date(); YEAR = n.getFullYear()<2026 ? 2026 : n.getFullYear(); curMonth = n.getFullYear()<2026 ? 11 : n.getMonth(); })();
-applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderCongSet(); renderPinState(); renderAll(); showInstall(); lockNow();
+applyTheme(); fillYears(); loadSettings(); renderWeekSet(); renderTurniSet(); renderCongSet(); renderPinState(); renderAll(); showInstall(); lockNow(); handleQrUrl();
 if(!canSave) toast('Attenzione: questo browser non permette il salvataggio');
 </script>
 </body>
