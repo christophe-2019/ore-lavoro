@@ -883,6 +883,23 @@ td .fld.mood{width:130px}
 .qbtns .big .qsm{font-size:15px;font-weight:800;opacity:1;color:inherit;margin-left:0;background:rgba(255,255,255,.22);padding:3px 8px;border-radius:999px}
 #auto .tbtns .btn{white-space:normal;line-height:1.25;padding:10px 16px;font-size:15px}
 .pgoff{display:none!important}
+.trform .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.trsub{font-weight:800;font-size:14px;margin-top:6px;color:var(--blue)}
+.trtot{background:linear-gradient(135deg,#0066EE,#00B4FA);color:#fff;border-radius:18px;padding:14px 16px;margin-top:4px}
+.trtot .big{font-family:'Sora',sans-serif;font-size:28px;font-weight:800}
+.trtot .row{display:flex;justify-content:space-between;font-size:13.5px;opacity:.95;gap:10px}
+.trfilt{display:flex;gap:8px;margin:14px 0 10px;overflow-x:auto}
+.trfilt button{border:1px solid var(--line);background:var(--card,#fff);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:13.5px;color:var(--ink);cursor:pointer;white-space:nowrap}
+.trfilt button.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+.tritem{background:var(--card,#fff);border:1px solid var(--line);border-radius:22px;padding:16px;margin-bottom:12px}
+.tritem .h{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+.tritem .h b{font-family:'Sora',sans-serif;font-size:18px}
+.tritem .tot{font-family:'Sora',sans-serif;font-size:20px;font-weight:800;color:var(--blue);white-space:nowrap}
+.tritem .meta{color:var(--muted);font-size:13.5px;margin-top:4px;line-height:1.5}
+.tritem .bdg{display:inline-block;font-size:12px;font-weight:800;border-radius:999px;padding:3px 10px;margin-top:8px}
+.bdg.open{background:#FFF1E0;color:#C2410C}.bdg.paid{background:#DCFCE7;color:#15803D}
+.tritem .acts2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tritem .acts2 .btn{flex:1;min-width:110px;min-height:40px;font-size:13.5px;justify-content:center}
 .gpsbox{margin-top:14px;border-top:1px solid var(--line);padding-top:14px;display:flex;flex-direction:column;gap:10px}
 .gpsbox .gh{font-weight:800;font-size:15px}
 .gpsbox .btn{width:100%;justify-content:center}
@@ -1133,6 +1150,17 @@ td .fld.mood{width:130px}
         </div>
         <div class="pnote" id="psRes"></div>
       </div>
+    </div>
+
+    <!-- ===================== TRASFERTE ===================== -->
+    <div class="sec" data-pg="trasferte">
+      <div class="card pad progress">
+        <div class="ptop"><span class="t">🧳 Trasferte <span id="trYear"></span></span><span class="n">nota spese e rimborsi</span></div>
+        <div class="grid g3 trsum" id="trSum" style="margin-top:12px"></div>
+        <button class="btn pri" id="bTrNew" style="width:100%;margin-top:14px;justify-content:center">➕ Nuova trasferta</button>
+      </div>
+      <div class="trfilt" id="trFilt"><button data-tf="all" class="on">Tutte</button><button data-tf="open">Da rimborsare</button><button data-tf="paid">Rimborsate</button></div>
+      <div id="trList"></div>
     </div>
 
     <div class="sec" data-pg="firma">
@@ -1552,6 +1580,32 @@ td .fld.mood{width:130px}
 <!-- Conferma timbratura QR -->
 <div class="qrok" id="qrOk"><div class="qrokin"><div class="big" id="qrOkIc">✅</div><b id="qrOkT"></b><span id="qrOkS"></span>
   <button class="btn" id="qrOkUndo">Annulla</button></div></div>
+
+<!-- Modale scheda trasferta -->
+<div class="modal" id="trModal">
+  <div class="box">
+    <div class="mrow"><h3 id="trMTitle">🧳 Scheda trasferta</h3><button class="ib" data-close aria-label="Chiudi"><svg class="i" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg></button></div>
+    <div class="form trform">
+      <div class="g2"><div><label class="lab">Dal</label><input class="fld" type="date" id="tr_from"></div><div><label class="lab">Al</label><input class="fld" type="date" id="tr_to"></div></div>
+      <div><label class="lab">📍 Luogo / città</label><input class="fld" id="tr_luogo" placeholder="es. Milano"></div>
+      <div class="g2"><div><label class="lab">🏢 Cliente</label><input class="fld" id="tr_cliente" placeholder="es. Rossi Spa"></div><div><label class="lab">📁 Commessa</label><input class="fld" id="tr_commessa" placeholder="es. C-2026-118"></div></div>
+      <div><label class="lab">🎯 Motivo</label><input class="fld" id="tr_motivo" placeholder="es. installazione quadro elettrico"></div>
+      <div class="g2"><div><label class="lab">🚗 Mezzo</label><select class="fld sel" id="tr_mezzo"><option value="Auto propria">Auto propria</option><option value="Auto aziendale">Auto aziendale</option><option value="Furgone aziendale">Furgone aziendale</option><option value="Treno">Treno</option><option value="Aereo">Aereo</option><option value="Altro">Altro</option></select></div>
+        <div><label class="lab">⏱️ Ore di viaggio</label><input class="fld" type="number" min="0" step="0.25" inputmode="decimal" id="tr_ore" placeholder="0"></div></div>
+      <div class="g2"><div><label class="lab">🛣️ Km percorsi</label><input class="fld" type="number" min="0" step="1" inputmode="decimal" id="tr_km" placeholder="0"></div><div><label class="lab">€ per km</label><input class="fld" type="number" min="0" step="0.01" inputmode="decimal" id="tr_ekm"></div></div>
+      <div class="trsub">💶 Spese</div>
+      <div class="g2"><div><label class="lab">🍝 Vitto (pasti)</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_vitto" placeholder="0"></div><div><label class="lab">🛏️ Alloggio (hotel)</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_alloggio" placeholder="0"></div></div>
+      <div class="g2"><div><label class="lab">⛽ Carburante</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_carb" placeholder="0"></div><div><label class="lab">🛣️ Pedaggi</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_pedaggi" placeholder="0"></div></div>
+      <div class="g2"><div><label class="lab">🅿️ Parcheggi</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_park" placeholder="0"></div><div><label class="lab">🚆 Treno / taxi / bus</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_trasp" placeholder="0"></div></div>
+      <div class="g2"><div><label class="lab">📦 Altre spese</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_altro" placeholder="0"></div><div><label class="lab">💼 Diaria al giorno (€)</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_diaria" placeholder="0"></div></div>
+      <div class="g2"><div><label class="lab">➖ Anticipo ricevuto</label><input class="fld tre" type="number" min="0" step="0.01" inputmode="decimal" id="tr_anticipo" placeholder="0"></div><div><label class="lab">Stato</label><select class="fld sel" id="tr_stato"><option value="open">Da rimborsare</option><option value="paid">Rimborsata</option></select></div></div>
+      <div><label class="lab">📝 Note</label><textarea class="fld" id="tr_note" rows="2" placeholder="es. scontrini consegnati in ufficio"></textarea></div>
+      <label class="sw">Segna questi giorni come «Trasferta» nel calendario<input type="checkbox" id="tr_mark" checked></label>
+      <div class="trtot" id="trTot"></div>
+    </div>
+    <div class="mbtns" style="margin-top:12px"><button class="btn pri" id="trSave">💾 Salva</button><button class="btn" id="trDel">🗑️ Elimina</button></div>
+  </div>
+</div>
 
 <div class="modal" id="codeModal">
   <div class="box" style="text-align:center">
@@ -2105,6 +2159,7 @@ function cardHTML(d){
       <div><span class="lab">🚗 Km trasferta</span><input class="fld" type="number" min="0" step="0.1" inputmode="decimal" data-f="km" value="${data.km??''}" placeholder="0"></div>
       <div><span class="lab">Sede diversa</span><input class="fld note" data-f="sede" value="${esc(data.sede||'')}" placeholder="es. cliente, cantiere"></div>
     </div>
+    <button class="linkbtn c-trasf" data-a="trasf">🧳 Scheda trasferta</button>
     ${moreBlock(data)}
     <div class="g3b g4b">
       <button class="dbtn" data-a="copy">${svg('copy')}Copia ieri</button>
@@ -2155,6 +2210,7 @@ function updateDay(el){
   const nb = el.querySelector('.notebtn'); if(nb) nb.innerHTML = noteBtnHTML(data, c.info);
   const csp = el.querySelector('.c-sp'); if(csp) csp.innerHTML = spDay(data) ? euro(spDay(data)) : '<span class="muted">—</span>';
   const cs = el.querySelector('.c-selfie'); if(cs) cs.textContent = data.foto ? '📸 Foto salvata come prova ✓' : '📸 Selfie prova';
+  const ctr = el.querySelector('.c-trasf'); if(ctr){ const T = trasfFor(k); ctr.textContent = T ? `🧳 Trasferta: ${T.luogo||'senza nome'} ✓` : '🧳 Scheda trasferta'; }
   const cc = el.querySelector('.c-code'); if(cc){ const code = stampCode(el.dataset.k); cc.hidden = !code; cc.textContent = code ? '🔳 ' + code : ''; }
   const cf = el.querySelector('.c-fam'); if(cf){ const r = famRec(el.dataset.k, c), sp = spDay(data); cf.innerHTML = (r?`👨‍👧 Esci ${fmt(r)} prima del previsto: da recuperare.`:'') + (sp?` 💶 Spese del giorno: <b>${euro(sp)}</b>`:''); }
   if(c.congMin && !c.congFull){ const pl = el.querySelector('.c-pill'); if(pl) pl.innerHTML += ` <span class="pill p-Congedo">👶 ${fmt(c.congMin)}</span>`; }
@@ -2290,7 +2346,7 @@ function refresh(){
   renderForecast(Y.months[curMonth]); renderJobs(Y.months[curMonth]); renderHealth(); renderSwaps();
   renderGame(); renderFamily(); renderYearMap(); renderYearCmp();
   renderTips(); renderPromemoria(); renderFamView(); renderCong();
-  renderHello(); renderHomeCards(Y); renderQrLast(); renderGps();
+  renderHello(); renderHomeCards(Y); renderQrLast(); renderGps(); renderTrasf();
   renderYPhrase(Y); renderMood(); renderSleep(); renderLife(); renderAlt(Y);
   if($('v-archivio').classList.contains('on')) renderArchive();
   $('bClose').innerHTML = DB.closed[ck()] ? svg('unlock')+'Riapri mese' : svg('lock')+'Chiudi mese';
@@ -2332,14 +2388,14 @@ const NAV = [
   ['home','🏠','Home','inizio mese riepilogo'], ['timbra','⏱️','Timbratura','entrata uscita entro esco pausa auto qr'], ['qr','🔳','Timbra con QR','qr codice scansiona stampa ingresso'],
   ['dash','📈','Dashboard del mese','ore obiettivo straordinari previsione avvisi pdf esporta'], ['cal','📅','Calendario','giorni mese cambi turno'],
   ['giorni','📋','Tutti i giorni','elenco orari modifica'], ['sett','🗓️','Riepilogo settimanale','settimana'],
-  ['busta','💶','Busta paga e stipendio','stipendio confronto netto'], ['ferie','🏖️','Ferie e permessi','ferie permessi congedo residui'],
+  ['busta','💶','Busta paga e stipendio','stipendio confronto netto'], ['ferie','🏖️','Ferie e permessi','ferie permessi congedo residui'], ['trasferte','🧳','Trasferte','trasferta nota spese rimborso km diaria hotel'],
   ['obiettivi','🎯','Obiettivi','straordinario obiettivo vita risparmio'], ['benessere','💚','Benessere','salute umore sonno sfide gioco'],
   ['promemoria','🔔','Promemoria e famiglia','compleanni scadenze famiglia'], ['firma','✍️','Firma e note','firma note mese'],
   ['anno','📊','Riepilogo anno','anno statistiche mappa'], ['azienda','🏢','Per l\'azienda','pdf ufficiale azienda storico'],
   ['archivio','📚','Tutto l\'anno','archivio'], ['cong','👶','Congedo (impostazioni)','congedo inps figlio periodi'],
   ['backup','💾','Backup dati','salva ripristina esporta'], ['set','⚙️','Impostazioni','orari turni ferie pin']
 ];
-const PAGES = ['home','timbra','dash','cal','giorni','sett','busta','ferie','obiettivi','benessere','promemoria','firma'];
+const PAGES = ['home','timbra','dash','cal','giorni','sett','busta','ferie','trasferte','obiettivi','benessere','promemoria','firma'];
 let curPage = 'home';
 /* Mostra solo gli elementi della pagina scelta */
 function applyPage(p, view){
@@ -2520,6 +2576,7 @@ $('daysBox').addEventListener('click', e=>{
   if(a==='swap'){ openSwap(k); return; }
   if(a==='code'){ openCode(k); return; }
   if(a==='selfie'){ openSelfie(k); return; }
+  if(a==='trasf'){ const T = trasfFor(k); openTrasf(T ? T.id : null, k); return; }
   if(a==='congtog'){ const cb = box.querySelector('.congore'); if(cb){ cb.classList.remove('off'); b.hidden = true; cb.querySelector('input').focus(); } return; }
   if(isClosedKey(k)){ toast(closedMsg); return; }
   if(a==='okin'){ setDay(k, { okIn:true }); redrawDay(box); refresh(); applyFilter(); toast('Ok, orario confermato'); return; }
@@ -4050,6 +4107,157 @@ $('gpsBox').addEventListener('change', e=>{
   if(e.target.id==='gpsRsel'){ DB.settings.gpsR = Number(e.target.value); save(); renderGps(); }
   if(e.target.id==='gpsAutoChk'){ DB.settings.gpsAuto = e.target.checked; save(); if(DB.settings.gpsAuto) gpsStart(); else gpsStop(); renderGps(); }
 });
+
+
+/* =========================== TRASFERTE (scheda, nota spese, rimborsi) ===========================
+   DB.trasf = [{id, from, to, luogo, cliente, commessa, motivo, mezzo, ore, km, ekm, vitto, alloggio,
+                carb, pedaggi, park, trasp, altro, diaria, anticipo, stato:'open'|'paid', note}] */
+Object.assign(I18N, {
+ "🧳 Trasferte":["🧳 Déplacements","🧳 Business trips"], "Trasferte":["Déplacements","Business trips"],
+ "nota spese e rimborsi":["note de frais et remboursements","expense report and refunds"], "➕ Nuova trasferta":["➕ Nouveau déplacement","➕ New business trip"],
+ "Tutte":["Tous","All"], "Da rimborsare":["À rembourser","To be refunded"], "Rimborsate":["Remboursés","Refunded"], "Rimborsata":["Remboursé","Refunded"],
+ "🧳 Scheda trasferta":["🧳 Fiche déplacement","🧳 Business trip sheet"], "🧳 Trasferta:":["🧳 Déplacement :","🧳 Trip:"],
+ "Dal":["Du","From"], "Al":["Au","To"], "📍 Luogo / città":["📍 Lieu / ville","📍 Place / city"], "🏢 Cliente":["🏢 Client","🏢 Customer"], "📁 Commessa":["📁 Commande","📁 Job order"],
+ "🎯 Motivo":["🎯 Motif","🎯 Purpose"], "🚗 Mezzo":["🚗 Moyen de transport","🚗 Transport"], "⏱️ Ore di viaggio":["⏱️ Heures de trajet","⏱️ Travel hours"],
+ "🛣️ Km percorsi":["🛣️ Km parcourus","🛣️ Km driven"], "€ per km":["€ par km","€ per km"], "💶 Spese":["💶 Dépenses","💶 Expenses"],
+ "🍝 Vitto (pasti)":["🍝 Repas","🍝 Meals"], "🛏️ Alloggio (hotel)":["🛏️ Hébergement (hôtel)","🛏️ Lodging (hotel)"], "⛽ Carburante":["⛽ Carburant","⛽ Fuel"],
+ "🛣️ Pedaggi":["🛣️ Péages","🛣️ Tolls"], "🅿️ Parcheggi":["🅿️ Parkings","🅿️ Parking"], "🚆 Treno / taxi / bus":["🚆 Train / taxi / bus","🚆 Train / taxi / bus"],
+ "📦 Altre spese":["📦 Autres dépenses","📦 Other expenses"], "💼 Diaria al giorno (€)":["💼 Indemnité journalière (€)","💼 Daily allowance (€)"],
+ "➖ Anticipo ricevuto":["➖ Avance reçue","➖ Advance received"], "Stato":["État","Status"], "📝 Note":["📝 Notes","📝 Notes"],
+ "Segna questi giorni come «Trasferta» nel calendario":["Marquer ces jours comme «Déplacement» dans le calendrier","Mark these days as «Business trip» in the calendar"],
+ "💾 Salva":["💾 Enregistrer","💾 Save"], "🗑️ Elimina":["🗑️ Supprimer","🗑️ Delete"],
+ "Auto propria":["Voiture personnelle","Own car"], "Auto aziendale":["Voiture de société","Company car"], "Furgone aziendale":["Fourgon de société","Company van"],
+ "Treno":["Train","Train"], "Aereo":["Avion","Plane"], "Altro":["Autre","Other"],
+ "Da ricevere":["À recevoir","To receive"], "Totale spese":["Total dépenses","Total expenses"], "Rimborso km":["Remboursement km","Mileage refund"],
+ "Diaria":["Indemnité","Allowance"], "Anticipo":["Avance","Advance"], "Trasferte nell'anno":["Déplacements dans l'année","Trips this year"],
+ "Giorni in trasferta":["Jours en déplacement","Days away"], "Ancora da ricevere":["Encore à recevoir","Still to receive"],
+ "# giorni":["# jours","# days"], "# giorno":["# jour","# day"], "# km":["# km","# km"],
+ "✏️ Modifica":["✏️ Modifier","✏️ Edit"], "📄 Nota spese":["📄 Note de frais","📄 Expense report"], "✅ Rimborsata":["✅ Remboursé","✅ Refunded"], "↩️ Da rimborsare":["↩️ À rembourser","↩️ To be refunded"],
+ "Nessuna trasferta. Tocca «➕ Nuova trasferta» oppure «🧳 Scheda trasferta» nella scheda del giorno.":["Aucun déplacement. Touche «➕ Nouveau déplacement» ou «🧳 Fiche déplacement» dans la fiche du jour.","No business trips. Tap «➕ New business trip» or «🧳 Business trip sheet» in the day card."],
+ "Eliminare questa trasferta?":["Supprimer ce déplacement ?","Delete this business trip?"], "Trasferta salvata":["Déplacement enregistré","Business trip saved"],
+ "Scrivi le date della trasferta":["Écris les dates du déplacement","Write the trip dates"], "Le date si sovrappongono a un'altra trasferta":["Les dates chevauchent un autre déplacement","The dates overlap another trip"],
+ "senza nome":["sans nom","no name"]
+});
+const trNum = v => { const n = parseFloat(String(v??'').replace(',','.')); return isNaN(n) ? 0 : n; };
+const trDays = T => Math.max(1, Math.round((new Date(T.to||T.from) - new Date(T.from)) / 864e5) + 1);
+function trasfFor(k){ return (Array.isArray(DB.trasf)?DB.trasf:[]).find(T => T.from && k >= T.from && k <= (T.to||T.from)); }
+function trCalc(T){
+  const g = trDays(T), kmEur = trNum(T.km) * trNum(T.ekm);
+  const spese = ['vitto','alloggio','carb','pedaggi','park','trasp','altro'].reduce((a,f)=>a+trNum(T[f]), 0);
+  const diaria = trNum(T.diaria) * g, anticipo = trNum(T.anticipo);
+  return { g, kmEur, spese, diaria, anticipo, tot: kmEur + spese + diaria - anticipo };
+}
+const TRF = ['from','to','luogo','cliente','commessa','motivo','mezzo','ore','km','ekm','vitto','alloggio','carb','pedaggi','park','trasp','altro','diaria','anticipo','stato','note'];
+let trEdit = null;
+function openTrasf(id, dayKey){
+  if(!Array.isArray(DB.trasf)) DB.trasf = [];
+  const T = id ? DB.trasf.find(x=>x.id===id) : null; trEdit = id;
+  const d = dayKey ? (DB.days[dayKey]||{}) : {};
+  const def = { from:dayKey||nowKey(), to:dayKey||nowKey(), luogo:d.sede||'', mezzo:'Auto propria', km:d.km||'', ekm:eurKm(), diaria:DB.settings.trDiaria||'', stato:'open' };
+  TRF.forEach(f=>{ const el = $('tr_'+f); if(el) el.value = (T ? T[f] : def[f]) ?? ''; });
+  $('tr_mark').checked = T ? !!T.mark : true;
+  $('trMTitle').textContent = T ? '🧳 ' + (T.luogo || 'Scheda trasferta') : '🧳 Scheda trasferta';
+  $('trDel').hidden = !T; trTotal();
+  $('trModal').classList.add('on');
+}
+function trRead(){ const o = {}; TRF.forEach(f=>{ const el = $('tr_'+f); if(el) o[f] = el.value.trim(); }); o.mark = $('tr_mark').checked; return o; }
+function trTotal(){
+  const c = trCalc(trRead());
+  $('trTot').innerHTML = `<div class="row"><span>${c.g} ${c.g===1?'giorno':'giorni'}</span><span>Rimborso km ${euro(c.kmEur)}</span></div>
+    <div class="row"><span>Totale spese ${euro(c.spese)}</span><span>Diaria ${euro(c.diaria)}</span></div>
+    ${c.anticipo ? `<div class="row"><span>Anticipo</span><span>− ${euro(c.anticipo)}</span></div>` : ''}
+    <div class="row" style="margin-top:6px;align-items:baseline"><span>Da ricevere</span><span class="big">${euro(c.tot)}</span></div>`;
+}
+$('trModal').addEventListener('input', trTotal);
+$('trModal').addEventListener('change', trTotal);
+function trMarkDays(T, on){
+  for(let t = new Date(T.from+'T12:00'); ; t.setDate(t.getDate()+1)){
+    const k = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+    if(k > (T.to||T.from)) break;
+    const d = DB.days[k] || {}, tags = (d.tags||[]).filter(x=>x!=='Trasferta');
+    if(on) tags.push('Trasferta');
+    const patch = { tags };
+    if(on && !d.sede && T.luogo) patch.sede = T.luogo;
+    if(!on && d.sede && d.sede===T.luogo) patch.sede = '';
+    if(!isClosedKey(k)) setDay(k, patch);
+  }
+}
+$('trSave').onclick = ()=>{
+  if(!Array.isArray(DB.trasf)) DB.trasf = [];
+  const o = trRead();
+  if(!o.from){ toast('Scrivi le date della trasferta'); return; }
+  if(!o.to || o.to < o.from) o.to = o.from;
+  if(DB.trasf.some(T => T.id!==trEdit && T.from <= o.to && (T.to||T.from) >= o.from)) toast('Le date si sovrappongono a un\'altra trasferta');
+  if(o.diaria) DB.settings.trDiaria = o.diaria;
+  const old = trEdit ? DB.trasf.find(x=>x.id===trEdit) : null;
+  if(old && old.mark) trMarkDays(old, false);
+  if(old) Object.assign(old, o); else DB.trasf.push(Object.assign({ id:'t'+Date.now().toString(36) }, o));
+  if(o.mark) trMarkDays(o, true);
+  DB.trasf.sort((a,b)=> a.from < b.from ? 1 : -1);
+  save(); $('trModal').classList.remove('on'); toast('Trasferta salvata'); renderAll();
+};
+$('trDel').onclick = ()=>{
+  if(!trEdit || !confirm('Eliminare questa trasferta?')) return;
+  const T = DB.trasf.find(x=>x.id===trEdit); if(T && T.mark) trMarkDays(T, false);
+  DB.trasf = DB.trasf.filter(x=>x.id!==trEdit); save(); $('trModal').classList.remove('on'); renderAll();
+};
+let trFilter = 'all';
+$('trFilt').addEventListener('click', e=>{ const b = e.target.closest('[data-tf]'); if(!b) return; trFilter = b.dataset.tf;
+  document.querySelectorAll('#trFilt button').forEach(x=>x.classList.toggle('on', x===b)); renderTrasf(); });
+$('bTrNew').onclick = ()=>openTrasf(null, null);
+const trDate = k => { const [y,m,d] = k.split('-'); return `${d}/${m}`; };
+function renderTrasf(){
+  if(!$('trList')) return;
+  const all = (DB.trasf||[]).filter(T => (T.from||'').startsWith(String(YEAR)) || (T.to||'').startsWith(String(YEAR)));
+  let g = 0, km = 0, open = 0;
+  all.forEach(T=>{ const c = trCalc(T); g += c.g; km += trNum(T.km); if(T.stato!=='paid') open += c.tot; });
+  $('trYear').textContent = YEAR;
+  $('trSum').innerHTML = `<div class="kpi"><div class="l">Trasferte nell'anno</div><div class="v">${all.length}</div></div>
+    <div class="kpi"><div class="l">Giorni in trasferta</div><div class="v">${g}</div><div class="s">${Math.round(km)} km</div></div>
+    <div class="kpi"><div class="l">Ancora da ricevere</div><div class="v" style="color:#EA580C">${euro(open)}</div></div>`;
+  const list = all.filter(T => trFilter==='all' || (trFilter==='paid') === (T.stato==='paid'));
+  $('trList').innerHTML = list.length ? list.map(T=>{ const c = trCalc(T);
+    return `<div class="tritem"><div class="h"><div><b>📍 ${esc(T.luogo||'senza nome')}</b>
+        <div class="meta">${trDate(T.from)}${T.to && T.to!==T.from ? ' → '+trDate(T.to) : ''}/${T.to.slice(0,4)} · <span>${c.g} ${c.g===1?'giorno':'giorni'}</span> · <span>${esc(T.mezzo||'')}</span>${trNum(T.km) ? ' · '+Math.round(trNum(T.km))+' km' : ''}
+        ${T.cliente||T.commessa ? '<br>🏢 '+esc([T.cliente,T.commessa].filter(Boolean).join(' · ')) : ''}${T.motivo ? '<br>🎯 '+esc(T.motivo) : ''}</div></div>
+        <div class="tot">${euro(c.tot)}</div></div>
+      <span class="bdg ${T.stato==='paid'?'paid':'open'}">${T.stato==='paid' ? 'Rimborsata' : 'Da rimborsare'}</span>
+      <div class="acts2"><button class="btn" data-tr="edit" data-id="${T.id}">✏️ Modifica</button><button class="btn" data-tr="nota" data-id="${T.id}">📄 Nota spese</button>
+        <button class="btn" data-tr="paid" data-id="${T.id}">${T.stato==='paid' ? '↩️ Da rimborsare' : '✅ Rimborsata'}</button></div></div>`; }).join('')
+    : `<div class="card pad pnote">Nessuna trasferta. Tocca «➕ Nuova trasferta» oppure «🧳 Scheda trasferta» nella scheda del giorno.</div>`;
+}
+$('trList').addEventListener('click', e=>{
+  const b = e.target.closest('[data-tr]'); if(!b) return; const T = DB.trasf.find(x=>x.id===b.dataset.id); if(!T) return;
+  if(b.dataset.tr==='edit') openTrasf(T.id);
+  else if(b.dataset.tr==='paid'){ T.stato = T.stato==='paid' ? 'open' : 'paid'; save(); renderTrasf(); }
+  else if(b.dataset.tr==='nota') printNotaSpese(T);
+});
+/* Nota spese da stampare o salvare in PDF */
+function printNotaSpese(T){
+  const c = trCalc(T), w = window.open('', '_blank'); if(!w){ toast('Consenti le finestre per stampare'); return; }
+  const L = trStr, e = v => euro(v), row = (a,b) => `<tr><td>${L(a)}</td><td class="r">${b}</td></tr>`;
+  const sp = [['🍝 Vitto (pasti)','vitto'],['🛏️ Alloggio (hotel)','alloggio'],['⛽ Carburante','carb'],['🛣️ Pedaggi','pedaggi'],['🅿️ Parcheggi','park'],['🚆 Treno / taxi / bus','trasp'],['📦 Altre spese','altro']]
+    .filter(([,f])=>trNum(T[f])).map(([l,f])=>row(l, e(trNum(T[f])))).join('');
+  const sg = DB.signs[`${T.from.slice(0,4)}-${Number(T.from.slice(5,7))-1}`];
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${L('📄 Nota spese')} – ${esc(T.luogo||'')}</title><style>
+    body{font-family:Arial,sans-serif;color:#0A2A4D;margin:30px;font-size:14px}h1{font-size:24px;margin:0 0 4px}.s{color:#5B7493;margin-bottom:18px}
+    table{width:100%;border-collapse:collapse;margin:10px 0}td{border-bottom:1px solid #DCE7F2;padding:8px 6px}td.r{text-align:right;white-space:nowrap}
+    .tot td{font-weight:800;font-size:17px;border-top:2px solid #0A2A4D}.grid{display:grid;grid-template-columns:1fr 1fr;gap:6px 20px;margin:14px 0}
+    .k{color:#5B7493;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.sig{margin-top:40px;display:flex;justify-content:space-between;gap:30px}
+    .sig div{flex:1;border-top:1px solid #0A2A4D;padding-top:6px;font-size:12px;color:#5B7493}img{max-height:60px}</style></head><body>
+    <h1>${L('📄 Nota spese')} · ${L('🧳 Scheda trasferta').replace('🧳 ','')}</h1><div class="s">ASSI CHRISTOPHE · Ore Lavoro by OBtec</div>
+    <div class="grid"><div><div class="k">${L('Dal')} / ${L('Al')}</div>${T.from.split('-').reverse().join('/')} – ${(T.to||T.from).split('-').reverse().join('/')} (${c.g})</div>
+      <div><div class="k">${L('📍 Luogo / città').replace('📍 ','')}</div>${esc(T.luogo||'')}</div>
+      <div><div class="k">${L('🏢 Cliente').replace('🏢 ','')}</div>${esc(T.cliente||'—')}</div><div><div class="k">${L('📁 Commessa').replace('📁 ','')}</div>${esc(T.commessa||'—')}</div>
+      <div><div class="k">${L('🎯 Motivo').replace('🎯 ','')}</div>${esc(T.motivo||'—')}</div><div><div class="k">${L('🚗 Mezzo').replace('🚗 ','')}</div>${esc(L(T.mezzo||''))}${trNum(T.ore)?' · '+trNum(T.ore)+' h':''}</div></div>
+    <table>${trNum(T.km) ? row('Rimborso km', `${trNum(T.km)} km × ${e(trNum(T.ekm))} = ${e(c.kmEur)}`) : ''}${sp}
+      ${c.diaria ? row('Diaria', `${c.g} × ${e(trNum(T.diaria))} = ${e(c.diaria)}`) : ''}${c.anticipo ? row('Anticipo', '− '+e(c.anticipo)) : ''}
+      <tr class="tot"><td>${L('Da ricevere')}</td><td class="r">${e(c.tot)}</td></tr></table>
+    ${T.note ? `<p><b>${L('📝 Note')}:</b> ${esc(T.note)}</p>` : ''}
+    <div class="sig"><div>${sg ? `<img src="${sg}"><br>` : ''}ASSI CHRISTOPHE</div><div>&nbsp;<br>${L('Rimborsata')} ____/____/______</div></div>
+    <script>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.close();
+}
 
 /* =========================== APPUNTAMENTO DI OGGI =========================== */
 function renderAppt(){
