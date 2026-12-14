@@ -1603,6 +1603,7 @@ td .fld.mood{width:130px}
       <button class="btn" id="trApply" type="button" style="width:100%;justify-content:center">⬇️ Applica a tutti i giorni lavorativi</button>
       <div class="trdays" id="trDays"></div>
       <div class="g2"><div><label class="lab">🏢 Cliente</label><input class="fld" id="tr_cliente" placeholder="es. Rossi Spa"></div><div><label class="lab">📁 Commessa</label><input class="fld" id="tr_commessa" placeholder="es. C-2026-118"></div></div>
+      <div><label class="lab">🗒️ N° foglio di lavoro</label><input class="fld" id="tr_fl" placeholder="es. FLA2026N540"></div>
       <div><label class="lab">🎯 Motivo</label><input class="fld" id="tr_motivo" placeholder="es. installazione quadro elettrico"></div>
       <div class="g2"><div><label class="lab">🚗 Mezzo</label><select class="fld sel" id="tr_mezzo"><option value="Auto propria">Auto propria</option><option value="Auto aziendale">Auto aziendale</option><option value="Furgone aziendale">Furgone aziendale</option><option value="Treno">Treno</option><option value="Aereo">Aereo</option><option value="Altro">Altro</option></select></div>
         <div><label class="lab">⏱️ Ore di viaggio</label><input class="fld" type="number" min="0" step="0.25" inputmode="decimal" id="tr_ore" placeholder="0"></div></div>
@@ -4161,7 +4162,7 @@ function trCalc(T){
   const diaria = trNum(T.diaria) * g, anticipo = trNum(T.anticipo);
   return { g, kmEur, spese, diaria, anticipo, tot: kmEur + spese + diaria - anticipo };
 }
-const TRF = ['from','to','luogo','oin','opa','oout','cliente','commessa','motivo','mezzo','ore','km','ekm','vitto','alloggio','carb','pedaggi','park','trasp','altro','diaria','anticipo','stato','note'];
+const TRF = ['from','to','luogo','fl','oin','opa','oout','cliente','commessa','motivo','mezzo','ore','km','ekm','vitto','alloggio','carb','pedaggi','park','trasp','altro','diaria','anticipo','stato','note'];
 let trEdit = null;
 function openTrasf(id, dayKey){
   if(!Array.isArray(DB.trasf)) DB.trasf = [];
@@ -4238,7 +4239,7 @@ function renderTrasf(){
         ${T.cliente||T.commessa ? '<br>🏢 '+esc([T.cliente,T.commessa].filter(Boolean).join(' · ')) : ''}${T.motivo ? '<br>🎯 '+esc(T.motivo) : ''}</div></div>
         <div class="tot">${euro(c.tot)}</div></div>
       <span class="bdg ${T.stato==='paid'?'paid':'open'}">${T.stato==='paid' ? 'Rimborsata' : 'Da rimborsare'}</span>
-      <div class="acts2"><button class="btn" data-tr="edit" data-id="${T.id}">✏️ Modifica</button><button class="btn" data-tr="nota" data-id="${T.id}">📄 Nota spese</button>
+      <div class="acts2"><button class="btn" data-tr="edit" data-id="${T.id}">✏️ Modifica</button><button class="btn" data-tr="nota" data-id="${T.id}">📄 Nota spese</button><button class="btn" data-tr="fl" data-id="${T.id}">🗒️ Foglio di lavoro</button>
         <button class="btn" data-tr="paid" data-id="${T.id}">${T.stato==='paid' ? '↩️ Da rimborsare' : '✅ Rimborsata'}</button></div></div>`; }).join('')
     : `<div class="card pad pnote">Nessuna trasferta. Tocca «➕ Nuova trasferta» oppure «🧳 Scheda trasferta» nella scheda del giorno.</div>`;
 }
@@ -4247,6 +4248,7 @@ $('trList').addEventListener('click', e=>{
   if(b.dataset.tr==='edit') openTrasf(T.id);
   else if(b.dataset.tr==='paid'){ T.stato = T.stato==='paid' ? 'open' : 'paid'; save(); renderTrasf(); }
   else if(b.dataset.tr==='nota') printNotaSpese(T);
+  else if(b.dataset.tr==='fl') printFoglioLavoro(T);
 });
 
 /* ---- Orari giorno per giorno della trasferta: vanno nelle ore normali dei giorni, segnati «Trasferta» ---- */
@@ -4306,6 +4308,40 @@ function trWriteHours(T){
     setDay(k, { in:r.in, out:r.out, pausa:r.pausa }); n++;
   });
   return n;
+}
+
+
+/* Foglio di lavoro come il modulo dell'azienda: Data · Dalle · Alle · Attività · Totale · Note */
+Object.assign(I18N, {
+ "🗒️ N° foglio di lavoro":["🗒️ N° feuille de travail","🗒️ Work sheet no."], "🗒️ Foglio di lavoro":["🗒️ Feuille de travail","🗒️ Work sheet"],
+ "Foglio di lavoro":["Feuille de travail","Work sheet"], "Dalle":["De","From"], "Alle":["À","To"], "Attività":["Activité","Activity"]
+});
+function printFoglioLavoro(T){
+  const w = window.open('', '_blank'); if(!w){ toast('Consenti le finestre per stampare'); return; }
+  const L = trStr, ks = trRange(T.from, T.to);
+  let tot = 0;
+  const rows = ks.map(k=>{
+    const d = DB.days[k] || {}; if(!d.in && !d.out) return '';
+    const c = calcDay(k); tot += c.tot; const [y,m,dd] = k.split('-');
+    const att = (d.note || T.motivo || '').trim();
+    const note = [d.pausa ? `${L('Pausa (min)').replace(' (min)','')} ${d.pausa} min` : '', T.luogo ? T.luogo : ''].filter(Boolean).join(' · ');
+    return `<tr><td>${dd}/${m}/${y}</td><td>${d.in||''}</td><td>${d.out||''}</td><td class="l">${esc(att)}</td><td>${c.tot ? fmt(c.tot) : ''}</td><td class="l">${esc(note)}</td></tr>`;
+  }).join('');
+  const empty = Array.from({length: Math.max(0, 8 - ks.length)}, ()=>'<tr><td>&nbsp;</td><td></td><td></td><td></td><td></td><td></td></tr>').join('');
+  w.document.write(`<!DOCTYPE html><html><head><meta charset="utf-8"><title>${L('Foglio di lavoro')} ${esc(T.fl||'')}</title><style>
+    @page{size:A4 landscape;margin:12mm}body{font-family:'Times New Roman',serif;color:#000;margin:20px}
+    table{width:100%;border-collapse:collapse}td,th{border:1px solid #000;padding:8px 6px;text-align:center;font-size:14px;height:22px}
+    th{font-weight:bold}td.l{text-align:left}.ti td{font-weight:bold;font-size:15px}.tot td{font-weight:bold}
+    .info{margin:0 0 8px;font-family:Arial,sans-serif;font-size:12px;color:#333}</style></head><body>
+    <table>
+      <tr class="ti"><td style="border-right:none"></td><td colspan="4">${L('Foglio di lavoro')} ${esc(T.fl||'')} - ASSI CHRISTOPHE</td><td style="border-left:none"></td></tr>
+      <tr><td>…</td><td colspan="5" class="l" style="font-family:Arial,sans-serif;font-size:12px">${esc(T.luogo||'')}${T.cliente?' · '+esc(T.cliente):''}${T.commessa?' · '+esc(T.commessa):''}</td></tr>
+      <tr><th style="width:13%">${L('Data')}</th><th style="width:10%">${L('Dalle')}</th><th style="width:10%">${L('Alle')}</th><th style="width:22%">${L('Attività')}</th><th style="width:11%">${L('Totale')}</th><th>${L('Note')}</th></tr>
+      ${rows}${empty}
+      <tr class="tot"><td colspan="4" style="text-align:right">${L('Totale')}</td><td>${fmt(tot)||''}</td><td></td></tr>
+    </table>
+    <script>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.close();
 }
 
 /* Nota spese da stampare o salvare in PDF */
