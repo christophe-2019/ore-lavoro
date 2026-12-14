@@ -885,6 +885,14 @@ td .fld.mood{width:130px}
 .pgoff{display:none!important}
 .trform .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .trsub{font-weight:800;font-size:14px;margin-top:6px;color:var(--blue)}
+.g3t{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.trdays{display:flex;flex-direction:column;gap:6px}
+.trday{display:grid;grid-template-columns:64px minmax(0,1fr) 58px minmax(0,1fr) 54px;gap:6px;align-items:center;font-size:13px}
+.trday .fld{min-height:40px;padding:0 6px;font-size:14px}
+.trday .dn{font-weight:800;line-height:1.15}.trday .dn small{display:block;font-weight:600;color:var(--muted)}
+.trday.we .dn{color:#EA580C}
+.trday .tt{font-weight:800;text-align:right;white-space:nowrap}
+.trdhead{display:grid;grid-template-columns:64px minmax(0,1fr) 58px minmax(0,1fr) 54px;gap:6px;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
 .trtot{background:linear-gradient(135deg,#0066EE,#00B4FA);color:#fff;border-radius:18px;padding:14px 16px;margin-top:4px}
 .trtot .big{font-family:'Sora',sans-serif;font-size:28px;font-weight:800}
 .trtot .row{display:flex;justify-content:space-between;font-size:13.5px;opacity:.95;gap:10px}
@@ -1588,6 +1596,12 @@ td .fld.mood{width:130px}
     <div class="form trform">
       <div class="g2"><div><label class="lab">Dal</label><input class="fld" type="date" id="tr_from"></div><div><label class="lab">Al</label><input class="fld" type="date" id="tr_to"></div></div>
       <div><label class="lab">📍 Luogo / città</label><input class="fld" id="tr_luogo" placeholder="es. Milano"></div>
+      <div class="trsub">🕗 Orari di lavoro in trasferta</div>
+      <div class="g3t"><div><label class="lab">Entrata</label><input class="fld" type="time" id="tr_oin"></div>
+        <div><label class="lab">Pausa (min)</label><input class="fld" type="number" min="0" inputmode="numeric" id="tr_opa" placeholder="0"></div>
+        <div><label class="lab">Uscita</label><input class="fld" type="time" id="tr_oout"></div></div>
+      <button class="btn" id="trApply" type="button" style="width:100%;justify-content:center">⬇️ Applica a tutti i giorni lavorativi</button>
+      <div class="trdays" id="trDays"></div>
       <div class="g2"><div><label class="lab">🏢 Cliente</label><input class="fld" id="tr_cliente" placeholder="es. Rossi Spa"></div><div><label class="lab">📁 Commessa</label><input class="fld" id="tr_commessa" placeholder="es. C-2026-118"></div></div>
       <div><label class="lab">🎯 Motivo</label><input class="fld" id="tr_motivo" placeholder="es. installazione quadro elettrico"></div>
       <div class="g2"><div><label class="lab">🚗 Mezzo</label><select class="fld sel" id="tr_mezzo"><option value="Auto propria">Auto propria</option><option value="Auto aziendale">Auto aziendale</option><option value="Furgone aziendale">Furgone aziendale</option><option value="Treno">Treno</option><option value="Aereo">Aereo</option><option value="Altro">Altro</option></select></div>
@@ -4147,7 +4161,7 @@ function trCalc(T){
   const diaria = trNum(T.diaria) * g, anticipo = trNum(T.anticipo);
   return { g, kmEur, spese, diaria, anticipo, tot: kmEur + spese + diaria - anticipo };
 }
-const TRF = ['from','to','luogo','cliente','commessa','motivo','mezzo','ore','km','ekm','vitto','alloggio','carb','pedaggi','park','trasp','altro','diaria','anticipo','stato','note'];
+const TRF = ['from','to','luogo','oin','opa','oout','cliente','commessa','motivo','mezzo','ore','km','ekm','vitto','alloggio','carb','pedaggi','park','trasp','altro','diaria','anticipo','stato','note'];
 let trEdit = null;
 function openTrasf(id, dayKey){
   if(!Array.isArray(DB.trasf)) DB.trasf = [];
@@ -4157,7 +4171,7 @@ function openTrasf(id, dayKey){
   TRF.forEach(f=>{ const el = $('tr_'+f); if(el) el.value = (T ? T[f] : def[f]) ?? ''; });
   $('tr_mark').checked = T ? !!T.mark : true;
   $('trMTitle').textContent = T ? '🧳 ' + (T.luogo || 'Scheda trasferta') : '🧳 Scheda trasferta';
-  $('trDel').hidden = !T; trTotal();
+  $('trDel').hidden = !T; trRows = {}; renderTrDays(); trTotal();
   $('trModal').classList.add('on');
 }
 function trRead(){ const o = {}; TRF.forEach(f=>{ const el = $('tr_'+f); if(el) o[f] = el.value.trim(); }); o.mark = $('tr_mark').checked; return o; }
@@ -4193,6 +4207,7 @@ $('trSave').onclick = ()=>{
   if(old && old.mark) trMarkDays(old, false);
   if(old) Object.assign(old, o); else DB.trasf.push(Object.assign({ id:'t'+Date.now().toString(36) }, o));
   if(o.mark) trMarkDays(o, true);
+  if(trWriteHours(o)) setTimeout(()=>toast('Gli orari sono stati scritti nei giorni del calendario'), 1600);
   DB.trasf.sort((a,b)=> a.from < b.from ? 1 : -1);
   save(); $('trModal').classList.remove('on'); toast('Trasferta salvata'); renderAll();
 };
@@ -4219,6 +4234,7 @@ function renderTrasf(){
   $('trList').innerHTML = list.length ? list.map(T=>{ const c = trCalc(T);
     return `<div class="tritem"><div class="h"><div><b>📍 ${esc(T.luogo||'senza nome')}</b>
         <div class="meta">${trDate(T.from)}${T.to && T.to!==T.from ? ' → '+trDate(T.to) : ''}/${T.to.slice(0,4)} · <span>${c.g} ${c.g===1?'giorno':'giorni'}</span> · <span>${esc(T.mezzo||'')}</span>${trNum(T.km) ? ' · '+Math.round(trNum(T.km))+' km' : ''}
+        ${(h => h ? `<br>🕗 <span>Ore lavorate in trasferta</span>: <b>${fmt(h)}</b>` : '')(trRange(T.from,T.to).reduce((a,k)=>a+(DB.days[k]?calcDay(k).tot:0),0))}
         ${T.cliente||T.commessa ? '<br>🏢 '+esc([T.cliente,T.commessa].filter(Boolean).join(' · ')) : ''}${T.motivo ? '<br>🎯 '+esc(T.motivo) : ''}</div></div>
         <div class="tot">${euro(c.tot)}</div></div>
       <span class="bdg ${T.stato==='paid'?'paid':'open'}">${T.stato==='paid' ? 'Rimborsata' : 'Da rimborsare'}</span>
@@ -4232,6 +4248,66 @@ $('trList').addEventListener('click', e=>{
   else if(b.dataset.tr==='paid'){ T.stato = T.stato==='paid' ? 'open' : 'paid'; save(); renderTrasf(); }
   else if(b.dataset.tr==='nota') printNotaSpese(T);
 });
+
+/* ---- Orari giorno per giorno della trasferta: vanno nelle ore normali dei giorni, segnati «Trasferta» ---- */
+Object.assign(I18N, {
+ "🕗 Orari di lavoro in trasferta":["🕗 Horaires de travail en déplacement","🕗 Working hours on the trip"],
+ "⬇️ Applica a tutti i giorni lavorativi":["⬇️ Appliquer à tous les jours ouvrés","⬇️ Apply to all working days"],
+ "Giorno":["Jour","Day"], "Ore lavorate in trasferta":["Heures travaillées en déplacement","Hours worked on the trip"],
+ "Scrivi entrata e uscita sopra, poi tocca «Applica».":["Écris l'entrée et la sortie ci-dessus, puis touche «Appliquer».","Write clock-in and clock-out above, then tap «Apply»."],
+ "Orari applicati ai giorni lavorativi":["Horaires appliqués aux jours ouvrés","Times applied to working days"],
+ "Gli orari sono stati scritti nei giorni del calendario":["Les horaires ont été écrits dans les jours du calendrier","The times have been written into the calendar days"]
+});
+let trRows = {};
+function trRange(from, to){
+  const out = []; if(!from) return out; to = (!to || to < from) ? from : to;
+  for(let t = new Date(from+'T12:00'), i = 0; i < 62; t.setDate(t.getDate()+1), i++){
+    const k = `${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,'0')}-${String(t.getDate()).padStart(2,'0')}`;
+    if(k > to) break; out.push(k);
+  }
+  return out;
+}
+function trRowTot(r){
+  if(!r || !r.in || !r.out) return 0;
+  let m = toMin(r.out) - toMin(r.in); if(m < 0) m += 1440;
+  return Math.max(0, m - (Number(r.pausa)||0));
+}
+function renderTrDays(){
+  const ks = trRange($('tr_from').value, $('tr_to').value);
+  ks.forEach(k=>{ if(!trRows[k]){ const d = DB.days[k] || {}; trRows[k] = { in:d.in||'', pausa:d.pausa??'', out:d.out||'' }; } });
+  $('trDays').innerHTML = ks.length ? `<div class="trdhead"><span>Giorno</span><span>Entrata</span><span>Pausa</span><span>Uscita</span><span style="text-align:right">Tot</span></div>`
+    + ks.map(k=>{ const i = dayInfo(k), r = trRows[k], [, m, dd] = k.split('-'), t = trRowTot(r);
+      return `<div class="trday ${i.work?'':'we'}" data-k="${k}"><span class="dn">${GIORNI_B[i.dow]}<small>${dd}/${m}</small></span>
+        <input class="fld" type="time" data-tf="in" value="${r.in}"><input class="fld" type="number" min="0" inputmode="numeric" data-tf="pausa" value="${r.pausa}" placeholder="0">
+        <input class="fld" type="time" data-tf="out" value="${r.out}"><span class="tt">${t ? fmt(t) : '—'}</span></div>`; }).join('')
+    + `<div class="pnote" style="text-align:right"><span>Ore lavorate in trasferta</span>: <b>${fmt(ks.reduce((a,k)=>a+trRowTot(trRows[k]),0)) || '0h'}</b></div>` : '';
+}
+$('trDays').addEventListener('input', e=>{
+  const f = e.target.dataset.tf, row = e.target.closest('[data-k]'); if(!f || !row) return;
+  trRows[row.dataset.k][f] = e.target.value;
+  const t = trRowTot(trRows[row.dataset.k]); row.querySelector('.tt').textContent = t ? fmt(t) : '—';
+});
+$('trDays').addEventListener('change', ()=>renderTrDays());
+['tr_from','tr_to'].forEach(id=>$(id).addEventListener('change', renderTrDays));
+$('trApply').onclick = ()=>{
+  const oin = $('tr_oin').value, oout = $('tr_oout').value, opa = $('tr_opa').value;
+  if(!oin || !oout){ toast('Scrivi entrata e uscita sopra, poi tocca «Applica».'); return; }
+  trRange($('tr_from').value, $('tr_to').value).forEach(k=>{ if(dayInfo(k).work) trRows[k] = { in:oin, pausa:opa, out:oout }; });
+  renderTrDays(); toast('Orari applicati ai giorni lavorativi');
+};
+/* Scrive gli orari nei giorni veri (solo le righe compilate; i giorni chiusi non si toccano) */
+function trWriteHours(T){
+  let n = 0;
+  trRange(T.from, T.to).forEach(k=>{
+    const r = trRows[k]; if(!r || (!r.in && !r.out)) return;
+    if(isClosedKey(k)) return;
+    const d = DB.days[k] || {};
+    if((d.in||'')===r.in && (d.out||'')===r.out && String(d.pausa??'')===String(r.pausa??'')) return;
+    setDay(k, { in:r.in, out:r.out, pausa:r.pausa }); n++;
+  });
+  return n;
+}
+
 /* Nota spese da stampare o salvare in PDF */
 function printNotaSpese(T){
   const c = trCalc(T), w = window.open('', '_blank'); if(!w){ toast('Consenti le finestre per stampare'); return; }
@@ -4250,6 +4326,11 @@ function printNotaSpese(T){
       <div><div class="k">${L('📍 Luogo / città').replace('📍 ','')}</div>${esc(T.luogo||'')}</div>
       <div><div class="k">${L('🏢 Cliente').replace('🏢 ','')}</div>${esc(T.cliente||'—')}</div><div><div class="k">${L('📁 Commessa').replace('📁 ','')}</div>${esc(T.commessa||'—')}</div>
       <div><div class="k">${L('🎯 Motivo').replace('🎯 ','')}</div>${esc(T.motivo||'—')}</div><div><div class="k">${L('🚗 Mezzo').replace('🚗 ','')}</div>${esc(L(T.mezzo||''))}${trNum(T.ore)?' · '+trNum(T.ore)+' h':''}</div></div>
+    ${(()=>{ const ks = trRange(T.from,T.to).filter(k=>DB.days[k] && (DB.days[k].in||DB.days[k].out)); if(!ks.length) return '';
+      let tot = 0; const rr = ks.map(k=>{ const d = DB.days[k], c = calcDay(k); tot += c.tot; const [y,m,dd] = k.split('-');
+        return `<tr><td>${L(GIORNI_B[dayInfo(k).dow])} ${dd}/${m}</td><td>${d.in||''}</td><td>${d.pausa??''}</td><td>${d.out||''}</td><td class="r">${fmt(c.tot)||'—'}</td></tr>`; }).join('');
+      return `<h3 style="margin:18px 0 4px;font-size:16px">${L('🕗 Orari di lavoro in trasferta')}</h3><table><tr><td><b>${L('Giorno')}</b></td><td><b>${L('Entrata')}</b></td><td><b>${L('Pausa (min)')}</b></td><td><b>${L('Uscita')}</b></td><td class="r"><b>${L('Totale')}</b></td></tr>${rr}
+        <tr class="tot"><td colspan="4">${L('Ore lavorate in trasferta')}</td><td class="r">${fmt(tot)}</td></tr></table><h3 style="margin:18px 0 4px;font-size:16px">${L('💶 Spese')}</h3>`; })()}
     <table>${trNum(T.km) ? row('Rimborso km', `${trNum(T.km)} km × ${e(trNum(T.ekm))} = ${e(c.kmEur)}`) : ''}${sp}
       ${c.diaria ? row('Diaria', `${c.g} × ${e(trNum(T.diaria))} = ${e(c.diaria)}`) : ''}${c.anticipo ? row('Anticipo', '− '+e(c.anticipo)) : ''}
       <tr class="tot"><td>${L('Da ricevere')}</td><td class="r">${e(c.tot)}</td></tr></table>
